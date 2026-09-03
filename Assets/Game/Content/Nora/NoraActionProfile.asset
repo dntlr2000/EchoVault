@@ -14,17 +14,30 @@ MonoBehaviour:
   m_EditorClassIdentifier: AiCharacterKit.Unity::AiCharacterKit.Unity.Actions.NpcActionProfile
   bindings:
   - triggerId: request_reveal_nearest_relay
-    conditionDescription: "사용자가 중계기나 다음 목표의 위치 표시를 요청하면 선택한다. 현재 단계·거리·남은 횟수는 추론하거나 거부하지 말고 게임 클라이언트의 CanExecute 검증에 맡긴다."
+    conditionDescription: "\uC0AC\uC6A9\uC790\uAC00 \uC911\uACC4\uAE30\uB098 \uB2E4\uC74C
+      \uBAA9\uD45C\uC758 \uC704\uCE58 \uD45C\uC2DC\uB97C \uC694\uCCAD\uD558\uBA74
+      \uC120\uD0DD\uD55C\uB2E4. \uD604\uC7AC \uB2E8\uACC4\xB7\uAC70\uB9AC\xB7\uB0A8\uC740
+      \uD69F\uC218\uB294 \uCD94\uB860\uD558\uAC70\uB098 \uAC70\uBD80\uD558\uC9C0
+      \uB9D0\uACE0 \uAC8C\uC784 \uD074\uB77C\uC774\uC5B8\uD2B8\uC758 CanExecute \uAC80\uC99D\uC5D0
+      \uB9E1\uAE34\uB2E4."
     exampleUserText: "\uB2E4\uC74C \uC911\uACC4\uAE30 \uD45C\uC2DC"
     actionId: reveal_nearest_relay
     priority: 100
   - triggerId: request_open_emergency_gate
-    conditionDescription: "사용자가 비상문 개방이나 우회를 요청하면 선택한다. 현재 단계·거리·문 상태·남은 횟수는 추론하거나 거부하지 말고 게임 클라이언트의 CanExecute 검증에 맡긴다."
+    conditionDescription: "\uC0AC\uC6A9\uC790\uAC00 \uBE44\uC0C1\uBB38 \uAC1C\uBC29\uC774\uB098
+      \uC6B0\uD68C\uB97C \uC694\uCCAD\uD558\uBA74 \uC120\uD0DD\uD55C\uB2E4. \uD604\uC7AC
+      \uB2E8\uACC4\xB7\uAC70\uB9AC\xB7\uBB38 \uC0C1\uD0DC\xB7\uB0A8\uC740 \uD69F\uC218\uB294
+      \uCD94\uB860\uD558\uAC70\uB098 \uAC70\uBD80\uD558\uC9C0 \uB9D0\uACE0 \uAC8C\uC784
+      \uD074\uB77C\uC774\uC5B8\uD2B8\uC758 CanExecute \uAC80\uC99D\uC5D0 \uB9E1\uAE34\uB2E4."
     exampleUserText: "\uBE44\uC0C1\uBB38 \uC5F4\uAE30"
     actionId: open_emergency_gate
     priority: 300
   - triggerId: request_emergency_repair
-    conditionDescription: "사용자가 드론 긴급 수리나 체력 회복을 요청하면 선택한다. 생존·손상·진행 단계·남은 횟수는 추론하거나 거부하지 말고 게임 클라이언트의 CanExecute 검증에 맡긴다."
+    conditionDescription: "\uC0AC\uC6A9\uC790\uAC00 \uB4DC\uB860 \uAE34\uAE09 \uC218\uB9AC\uB098
+      \uCCB4\uB825 \uD68C\uBCF5\uC744 \uC694\uCCAD\uD558\uBA74 \uC120\uD0DD\uD55C\uB2E4.
+      \uC0DD\uC874\xB7\uC190\uC0C1\xB7\uC9C4\uD589 \uB2E8\uACC4\xB7\uB0A8\uC740 \uD69F\uC218\uB294
+      \uCD94\uB860\uD558\uAC70\uB098 \uAC70\uBD80\uD558\uC9C0 \uB9D0\uACE0 \uAC8C\uC784
+      \uD074\uB77C\uC774\uC5B8\uD2B8\uC758 CanExecute \uAC80\uC99D\uC5D0 \uB9E1\uAE34\uB2E4."
     exampleUserText: "\uAE34\uAE09 \uC218\uB9AC"
     actionId: emergency_repair
     priority: 200
