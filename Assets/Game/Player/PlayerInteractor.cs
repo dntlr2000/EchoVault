@@ -22,6 +22,7 @@ namespace CodexRemix1.Game
         // 가장 가까운 유효 상호작용 대상을 찾아 요청을 전달합니다.
         public bool TryInteract()
         {
+            if (GameSessionController.IsSimulationSuspended) return false;
             RefreshNearestInteractable();
             if (nearestInteractable == null || !nearestInteractable.CanInteract(gameObject))
                 return false;

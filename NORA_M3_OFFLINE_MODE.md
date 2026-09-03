@@ -60,10 +60,12 @@ Mock은 Action Profile의 예시 문구를 정규화 후 정확히 일치시킨�
 - 기존 Content Key와 Stable ID 문자열은 변경하지 않았다.
 - `echo.gimmick.emergency_gate`는 일반 금고문의 자동 개방과 분리된 비상문 모드로 바인딩한다.
 - 우회 대상은 `override:v1:echo-vault-emergency-gate` 하나로 고정한다.
-- 새 M2 seed `1124437154`의 비상문은 `(32,20)`이다. 원본 Bake는 보존하고 소비자 M4 Variant의
+- M2 seed `1124437154`의 비상문은 H-05 재배치 후 `(20,9)`, yaw `90°`다. 원본 Blueprint와 기존 ID를 보존한 재Bake에 소비자 M4 Variant의
   고정 문틀·solid Panel·수납형 `ShutterVisual`을 연결했다. 닫힌 문은 이동·대시를 막으며 열린 문은 실제 입력으로 통과한다.
-- 문을 사용하지 않는 대체 경로가 있다. 그래프 최단 거리 차이는 2셀/6m이며, 실제 Collider를 포함한
-  별도 우회 경로는 NORA 없이 80셀/240m를 이동해 추출 Trigger까지 도달했다. 전투 난이도 평가는 별도다.
+- 문을 사용하지 않는 대체 경로가 있다. 현재 그래프 최단 거리 차이는 16셀/48m이며, 실제 Collider를 포함한
+  하단 우회 경로는 NORA 없이 88셀/264m를 이동해 추출 Trigger까지 도달했다. 전투 난이도 평가는 별도다.
+- 새 가로 통로의 앞쪽 벽이 드론을 가리는 문제가 있어 M6-10 시야 보완과 H-05 사람 승인은 남아 있다.
+  배치와 검증 근거는 [H05_EMERGENCY_GATE_RELOCATION.md](H05_EMERGENCY_GATE_RELOCATION.md)를 따른다.
 - `echo.prop.data_cache`는 `override:v1:echo-vault-data-cache`를 보존하며, 선택적으로 한 번 회수해
   NORA 안내를 표시한다. 회수는 `MissionDirector` 단계를 진행시키지 않는다.
 
@@ -75,6 +77,10 @@ Mock은 Action Profile의 예시 문구를 정규화 후 정확히 일치시킨�
 플레이어 조작도 즉시 복구된다.
 
 ## 자동 검증
+
+- 최신 H-05 소비자 회귀 (2026-09-04): EditMode `33/33`, PlayMode `37/37`, Mono Standalone `111/111`,
+  `PLAYER_VERIFIED`. NORA 단계·8m 거리·1회 권한, 실제 양방향 문 통행과 무명령 하단 우회를 포함한다.
+  기존 UI/Backend 설정·Handler 런타임 코드는 변경하지 않았다. 아래 날짜별 결과는 과거 이력이다.
 
 - EditMode: 프로파일 필수값, Action ID/문구/우선순위, 단계별 컨텍스트, M2 바인딩을 검사한다.
 - 입력 설정 회귀: 기본 테마·ICU 참조·Resources 포함과 UI의 필수 마우스 Action을 검사한다.

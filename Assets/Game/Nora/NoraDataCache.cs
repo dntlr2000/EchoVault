@@ -28,7 +28,7 @@ namespace CodexRemix1.Game
         public bool CanInteract(GameObject interactor)
         {
             ResolveMissionDirector();
-            return !recovered && missionDirector != null && !missionDirector.HasFailed &&
+            return !GameSessionController.IsSimulationSuspended && !recovered && missionDirector != null && !missionDirector.HasFailed &&
                    missionDirector.Phase >= MissionPhase.ActivatingRelays &&
                    missionDirector.Phase <= MissionPhase.AlarmEscape;
         }
@@ -40,6 +40,7 @@ namespace CodexRemix1.Game
                 return;
 
             recovered = true;
+            MissionFeedback.Emit(MissionCue.CacheRecovered, transform.position);
             GetComponent<ScanTarget>()?.Reveal(4f);
             NoraPresentationDriver presentation = FindAnyObjectByType<NoraPresentationDriver>();
             presentation?.PresentDataCacheRecovered(stableId);

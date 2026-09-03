@@ -18,6 +18,8 @@ namespace CodexRemix1.Game
         private void Awake()
         {
             ResolveMissionDirector();
+            if (Application.isPlaying && GetComponent<MissionPresentationBootstrap>() == null)
+                gameObject.AddComponent<MissionPresentationBootstrap>();
         }
 
         // 한 프레임 뒤 브리핑을 시작하고 지정 시간이 지나면 릴레이 단계로 진행합니다.
@@ -41,12 +43,16 @@ namespace CodexRemix1.Game
         public void HandlePlayerFailed()
         {
             ResolveMissionDirector();
+            bool wasFailed = missionDirector != null && missionDirector.HasFailed;
             missionDirector?.FailMission();
+            if (!wasFailed && missionDirector != null && missionDirector.HasFailed)
+                MissionFeedback.Emit(MissionCue.Failure, Vector3.zero);
         }
 
         // 활성 장면을 다시 로드해 모든 런타임 상태를 깨끗하게 초기화합니다.
         public void RestartMission()
         {
+            GameSessionController.Instance?.PrepareToLeave();
             Scene activeScene = SceneManager.GetActiveScene();
             if (activeScene.IsValid())
                 SceneManager.LoadScene(activeScene.buildIndex >= 0 ? activeScene.buildIndex : 0);

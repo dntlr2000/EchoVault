@@ -38,6 +38,7 @@ namespace CodexRemix1.Game
         // 경직, 추적, 순찰과 근접 공격을 매 프레임 갱신합니다.
         private void Update()
         {
+            if (GameSessionController.IsSimulationSuspended) return;
             attackCooldownRemaining = Mathf.Max(0f, attackCooldownRemaining - Time.deltaTime);
             stunnedRemaining = Mathf.Max(0f, stunnedRemaining - Time.deltaTime);
             if (IsStunned)
@@ -109,7 +110,8 @@ namespace CodexRemix1.Game
         {
             attackCooldownRemaining = attackCooldown;
             DamageReceiver receiver = player != null ? player.GetComponentInParent<DamageReceiver>() : null;
-            receiver?.TakeDamage(attackDamage, gameObject);
+            if (receiver != null && receiver.TakeDamage(attackDamage, gameObject))
+                MissionFeedback.Emit(MissionCue.TurretShot, transform.position + Vector3.up * 0.4f, player.position + Vector3.up * 0.4f);
         }
 
         // 현재 순찰 방향과 왕복 상태에서 다음 목표점을 계산합니다.

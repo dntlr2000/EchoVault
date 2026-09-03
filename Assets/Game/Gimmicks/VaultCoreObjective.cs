@@ -58,10 +58,11 @@ namespace CodexRemix1.Game
         // 미션 상태를 경보 탈출로 전환하고 코어 시각을 숨깁니다.
         public bool Acquire()
         {
-            if (acquired || missionDirector == null || !missionDirector.AcquireCore())
+            if (GameSessionController.IsSimulationSuspended || acquired || missionDirector == null || !missionDirector.AcquireCore())
                 return false;
 
             acquired = true;
+            MissionFeedback.Emit(MissionCue.CoreAcquired, transform.position);
             if (visualRoot != null && visualRoot != transform)
                 visualRoot.gameObject.SetActive(false);
             return true;

@@ -1,0 +1,79 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9cb9c6c437613af4b9cea28183b73622, type: 3}
+  m_Name: EchoVault_M5_Presentation
+  m_EditorClassIdentifier: CodexRemix1.Game.Runtime::CodexRemix1.Game.MissionPresentationProfile
+  beamMaterial: {fileID: 2100000, guid: 0d0a6f12b5693e84eaab7e33dbefccc2, type: 2}
+  particleMaterial: {fileID: 2100000, guid: b86a08be85f03ba4cb4fbcc7020f1ecc, type: 2}
+  explorationLoop: {fileID: 8300000, guid: fe0ac3214d0e157419fd33e03609562a, type: 3}
+  alarmLoop: {fileID: 8300000, guid: 1102bad74c1e70048baeb88b9debde31, type: 3}
+  sounds:
+  - cue: 0
+    clip: {fileID: 8300000, guid: e451265143fa79e43898cf606d34dc9f, type: 3}
+    gain: 0.65
+  - cue: 1
+    clip: {fileID: 8300000, guid: 621a6cdde051560418c9fa7f0a6694aa, type: 3}
+    gain: 0.6
+  - cue: 2
+    clip: {fileID: 8300000, guid: 4fef30b94050c394cbff1aff440c6620, type: 3}
+    gain: 0.6
+  - cue: 3
+    clip: {fileID: 8300000, guid: caa67e141d7adfd479da88778d7e32fb, type: 3}
+    gain: 0.6
+  - cue: 4
+    clip: {fileID: 8300000, guid: 3cf90f8cc542f10419b2af9fb360351c, type: 3}
+    gain: 0.5
+  - cue: 5
+    clip: {fileID: 8300000, guid: 283137536253460438d23f40b33bc9d1, type: 3}
+    gain: 0.6
+  - cue: 6
+    clip: {fileID: 8300000, guid: 85a500a74a56fae4287a9b8706c2cb67, type: 3}
+    gain: 0.6
+  - cue: 7
+    clip: {fileID: 8300000, guid: c44574e574f792940b2d072c56784594, type: 3}
+    gain: 0.6
+  - cue: 8
+    clip: {fileID: 8300000, guid: f2878ec308483004f8adb7dfd8c6bbf8, type: 3}
+    gain: 0.6
+  - cue: 9
+    clip: {fileID: 8300000, guid: 414b42359d1e90b428439c66e2a98726, type: 3}
+    gain: 0.6
+  - cue: 10
+    clip: {fileID: 8300000, guid: 99f039a1d870aa146afae66caaa3cfd8, type: 3}
+    gain: 0.6
+  - cue: 11
+    clip: {fileID: 8300000, guid: 07f1690f23e7c89429ab34966bc2f07d, type: 3}
+    gain: 0.6
+  - cue: 12
+    clip: {fileID: 8300000, guid: 7ee6cb96309374242843ebcffaeaf352, type: 3}
+    gain: 0.6
+  - cue: 13
+    clip: {fileID: 8300000, guid: cee91d910a6dfd84c93ff37526c987e6, type: 3}
+    gain: 0.6
+  - cue: 14
+    clip: {fileID: 8300000, guid: 19097587ac117a342a7bbd387a7184e9, type: 3}
+    gain: 0.6
+  - cue: 15
+    clip: {fileID: 8300000, guid: 7fcd821b28a66e844831396c7e19f71f, type: 3}
+    gain: 0.6
+  - cue: 16
+    clip: {fileID: 8300000, guid: 42f269306951808439c6d5776cdfc0c3, type: 3}
+    gain: 0.6
+  - cue: 17
+    clip: {fileID: 8300000, guid: d37d8d4b4de74c248892f0140bd58627, type: 3}
+    gain: 0.6
+  - cue: 18
+    clip: {fileID: 8300000, guid: 72cdd7115353c7942b1211ab07fea78e, type: 3}
+    gain: 0.6
+  effectPoolSize: 32
+  voicePoolSize: 16
+  endingDuration: 24

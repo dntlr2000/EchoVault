@@ -1,11 +1,18 @@
 # ECHO VAULT M2 소비자 통합 인계서
 
 - 재통합 완료일: 2026-09-03
+- H-05 비상문 재배치 반영일: 2026-09-04
 - 소비자 프로젝트: `E:\Unity\Codex_Remix1`
 - 제작 프로젝트: `E:\Unity\LevelMaker`
-- 통합 상태: 새 seed `1124437154`의 M2 자동 완료 게이트 통과. 비상문 실물 기능과 전체 수동 동선 검수는 별도 미완료.
+- 통합 상태: seed `1124437154`와 기존 Blueprint를 보존한 비상문 재배치·물리·Player 검증 통과. M6-10 시야 보완과 수동 승인은 미완료.
 
 ## 1. 반영 결과
+
+2026-09-04 H-05 후속으로 기존 비상문 Override 하나를 `(20,9)`, yaw 90°로 옮기고 재Bake·재Import했다.
+Blueprint 바이트·seed·recipe/catalog/source hash·다른 15개 배치·모든 식별자·재질·설정을 보존했다.
+새 Bake version은 `Version_2daf03ebd0d444d09d9f434f4352a70b`다. 원본 이전 Bake는 삭제하지 않았다.
+소비자 Stage Definition/Override/새 Bake와 고정 hash 기대값만 갱신했으며 M2 Scene과 런타임 Binder/NORA/카메라는 보존했다.
+최신 검증과 남은 시야 문제는 [H-05 보고서](H05_EMERGENCY_GATE_RELOCATION.md)를 따른다. 아래 초기 통합 설명은 이력이다.
 
 LevelMaker Core `0.12.0`을 `Packages/com.dntlr2000.rogue-dungeon-lab.core`에 임베디드 패키지로 설치하고,
 modular unitypackage의 ECHO VAULT Stage 자산만 `Assets/EchoVaultAuthoring`에 가져왔다. modular 배포물에는
@@ -34,7 +41,7 @@ Scene Builder도 하드코딩된 이전 좌표 대신 최종 Blueprint의 Stable
 | 원본 Baked Definition | `E:\Unity\LevelMaker\Assets\EchoVaultAuthoring\Stages\EchoVault_M2_BakedStage.asset` |
 | modular package | `E:\Unity\LevelMaker\Distribution\EchoVault\M2\rogue-dungeon-lab-stage-echo-vault-representative-v1.unitypackage` |
 | 소비자 Definition | `Assets/EchoVaultAuthoring/Stages/EchoVault_M2_BakedStage.asset` |
-| 소비자 Baked Prefab | `Assets/EchoVaultAuthoring/Stages/EchoVault_M2_BakedStage_Bake/Version_d7aa8bc3a06b40e2bc1a424ca93c8f20/Stage.prefab` |
+| 소비자 Baked Prefab | `Assets/EchoVaultAuthoring/Stages/EchoVault_M2_BakedStage_Bake/Version_2daf03ebd0d444d09d9f434f4352a70b/Stage.prefab` |
 | 소비자 통합 씬 | `Assets/Game/Scenes/M2_EchoVault.unity` |
 
 ## 3. 현재 고정 Stage 계약
@@ -48,9 +55,9 @@ Scene Builder도 하드코딩된 이전 좌표 대신 최종 Blueprint의 Stable
 | recipe | `16b088db368ae8f8fe408554485e06e940e0a4c48e04a01431fbb446799f63e7` |
 | catalog | `26bb0ffa1feac6845846d9275fbb75536df66cc2faeeb1fc27d10d1a22cf9c2c` |
 | source | `b9bdb97495d4106c65166cfe3e2edab8531eff8f5c937957739aac7aca25240f` |
-| override | `bd363dbad7f4d583db2fb88bdab9b66d67294ce38bad3aa9e5bdb79be34f8d14` |
-| final | `1b4e8c99951d0f1014d8f88549d583cb6fc6dc34a68d04adae36ddc3ad9862c9` |
-| package SHA-256 | `9055fbd16a2320c344915ce88bbd25c999c7d149cf036cdfd1e615b4787c7c98` |
+| override | `bc4d00f1bc792fa288480fd14de8c78f0bff85f9bc6a24c6552c14dd90f8a2da` |
+| final | `4878e1b4980801068957ee2a95813094a1fe59e7fa2f62609fc8605eb9ca2813` |
+| package SHA-256 | `0cf9f46181f3bc5c24f57ebfa431067b4b912668a196b084a3da9939e2a18fb7` |
 
 Bootstrap은 Stage ID, seed, generator version, source·override·final hash를 모두 검사한다. 하나라도 다르거나
 Saved Blueprint/Baked 모드가 아니면 바인딩을 계속하지 않고 오류를 보고한다.
@@ -58,6 +65,7 @@ Saved Blueprint/Baked 모드가 아니면 바인딩을 계속하지 않고 오�
 이전 seed `42639`의 RunState는 새 Stage와 호환되지 않는다. 같은 Stable ID가 있더라도 이전 제거 상태나
 플레이어 위치를 옮기지 않는다. Core의 기본 `Reject` 정책으로 이전 seed/hash의 상태 로드를 거부하는
 EditMode 및 실제 Player 검증을 추가했다. 기존 저장 파일을 임의 삭제하거나 migration하지 않았다.
+H-05 후에는 동일 seed `1124437154`의 이전 final hash `1b4e8c99951d0f1014d8f88549d583cb6fc6dc34a68d04adae36ddc3ad9862c9`도 거부한다.
 
 ## 4. Content Binder 계약
 
@@ -79,7 +87,7 @@ Content Key는 대소문자를 포함해 정확히 비교한다. 총 16개의 �
 Enemy와 Destructible은 파괴될 때 `RogueDungeonGenerator.RecordSpawnRemoved`를 Stable ID별 정확히 한 번
 호출한다. 재시작은 Baked Stage를 새로 로드해 제거 목록과 목표 진행 상태를 초기화한다.
 
-핵심 배치는 다음과 같다. 16개 전체 배치는 보존된 `AUTHORING_HANDOFF.json`과 EditMode 테스트에서 확인한다.
+핵심 배치는 다음과 같다. 16개 전체 배치는 [최신 AUTHORING_HANDOFF.json](E:/CodexValidation/EchoVaultH05Relocation_20260904/AUTHORING_HANDOFF.json)과 EditMode 테스트에서 확인한다.
 
 | 대상 | 기존 Stable ID 접미사 | room / cell |
 |---|---|---|
@@ -87,7 +95,7 @@ Enemy와 Destructible은 파괴될 때 `RogueDungeonGenerator.RecordSpawnRemoved
 | 중계기 B | `relay-b` | `room:8` / `(36,15)` |
 | 코어 | `vault-core` | `room:7` / `(33,32)` |
 | 추출 | `extraction` | `room:0` / `(14,26)` |
-| 비상문 | `emergency-gate` | corridor / `(32,20)` |
+| 비상문 | `emergency-gate` | corridor / `(20,9)`, yaw `90°` |
 | 데이터 캐시 | `data-cache` | `room:3` / `(7,26)` |
 
 표의 Stable ID 접두사는 기존 `override:v1:echo-vault-`, room 접두사는 `stable-v2:`다.
@@ -123,7 +131,20 @@ Editor에서 실패한 3개는 `ChatInput_ReceivesPointerFocusAndTextEvents`,
 JSON/XML/로그/캡처/시나리오/복원 자료와 재현 스크립트는 남겼으며 상세 내역은 `CLEANUP_REPORT.json`에 기록했다.
 삭제한 검증 사본과 실행 파일은 휴지통 복원 대상이 아니라 보존된 소스로 재생성하는 산출물이다.
 
-## 6. 비상문 배치와 후속 M3/M4 검증
+## 6. 비상문 배치와 검증 이력
+
+### H-05 현재 배치 (2026-09-04)
+
+비상문 `(20,9)`을 차단해도 나머지 445셀과 미션 배치 15개가 모두 연결된다. 코어→추출 바닥 최단 경로는
+개방 73셀/219m, 차단 89셀/267m로 **48m 단축**이다. 물리 Collider·드론 반경을 적용해 Blueprint exit에서
+비교한 경로도 개방 72셀/216m, 차단 88셀/264m로 48m 차이다. 시작 위치가 코어보다 한 셀 가까워 측정값이 다르다.
+NORA 제거 후 하단 방을 통한 실제 CharacterController 88셀/264m 이동·추출과, 문 로컬 축 기준 폐쇄 이동/대시 차단·개방 양방향 통과를 확인했다.
+
+LevelMaker EditMode 112/112, PlayMode 11/11; 소비자 EditMode 33/33, PlayMode 37/37;
+지정 Mono `INSTRUMENTED_STANDALONE` 111/111, `PLAYER_VERIFIED`, 캡처 41/41, 빌드 오류/경고 0이다.
+새 가로 통로에서 앞쪽 벽이 드론을 가리는 문제가 남아 **M6-10 시야 보완과 H-05 사람 승인은 미완료**다.
+
+### 이전 M3/M4 배치·검증 (재배치 전 이력)
 
 새 Blueprint의 446개 바닥 셀이 모두 입구에서 연결된다. 비상문 `(32,20)` 셀을 차단한 4방향 바닥 그래프에서도
 나머지 445셀과 모든 필수 목표에 도달한다. 코어→추출 최단 거리는 개방 가정 `73셀(219m)`, 차단 가정
@@ -139,7 +160,7 @@ NORA 전체 제거 후에는 Collider/드론 반경 기반의 별도 대체 경�
 CharacterController로 이동하고 실제 추출 Trigger에 진입했다. 이 경로는 시설·적 Collider를 포함하므로
 위 단순 바닥 최단 거리와 같은 측정이 아니다. 전투 AI는 동선 검사 중만 격리했고 전투 밸런스는 M6에 남긴다.
 
-### 최신 소비자 회귀 기준
+### M3/M4 당시 소비자 회귀 기준
 
 - EditMode `23/23`, PlayMode `27/27`, Mono `INSTRUMENTED_STANDALONE` `60/60`, `PLAYER_VERIFIED`.
 - 비개발 `BuildOptions.None`, 빌드 오류·경고 `0`; 실제 Player 17장과 M4 Blender 14장 화면 검수.
@@ -147,7 +168,7 @@ CharacterController로 이동하고 실제 추출 Trigger에 진입했다. 이 �
 - M2 Scene, Stage/Bake/배치, Content Key·Stable ID, `EchoVaultStageContract`와 패키지 버전은 유지했다.
 - M4 시각은 Play 시 런타임 연결된다. 기존 Baked Prefab의 정적 Scene View가 회색 상자인 것은 정상이며
   정적 아트 검수에는 `Assets/Game/Scenes/M4_HeroAssetGallery.unity`를 사용한다. 맵을 다시 Bake할 필요가 없다.
-- 최신 증거·전달 자료: [M3_M4_COMPLETION.md](M3_M4_COMPLETION.md).
+- 당시 증거·전달 자료: [M3_M4_COMPLETION.md](M3_M4_COMPLETION.md). 최신 H-05 기준은 위 절을 따른다.
 
 ## 7. 리믹스 후보와 다음 작업
 
@@ -156,6 +177,6 @@ CharacterController로 이동하고 실제 추출 Trigger에 진입했다. 이 �
 - seed `42448`, hash `a3caaff7f4ec9a3858c39ef94e7c12c33fee9da4cd6f3233ec98e06d378b74d4`
 - seed `43318`, hash `5e67cf51db978e9d900cd3609b99d9b2b34fb5144362969b8c16a14f3b5ee7d8`
 
-M3의 NORA/data cache 계약을 유지하며 비상문 실물 기능과 M4 교체를 완료했다. 다음 우선 작업은 M5 폴리시다.
-M6에는 실제 키보드·마우스 전투 완주·OS IME·난이도·성능 승인을 남긴다. 현재 비상문의 6m 단축 이득은 작으므로
-체감 효용을 그때 검수하며, M7 리믹스 후보는 현재 10방 설정으로 다시 선별·검증한다.
+M3/M4, M5/M6 자동 검증과 H-05 재배치는 완료했다. 다음은 M6-10 시야 보완과 실제 키보드·마우스 전투 완주·
+OS IME·난이도·음향·성능 승인이다. 비상문의 48m 단축 이득은 실제 명령 사용/미사용 런에서 체감 효용을 재검수한다.
+M7 리믹스 후보는 현재 10방 설정으로 다시 선별·검증한다.

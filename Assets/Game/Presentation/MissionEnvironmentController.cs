@@ -19,6 +19,16 @@ namespace CodexRemix1.Game
         [SerializeField, Min(0f)] private float alarmLightIntensity = 5f;
 
         private bool alarmActive;
+        private RelayGimmick[] relays;
+        private Light[] restoredLights;
+        private float restoredBlend;
+        private float alarmBlend;
+
+        public bool IsAlarmActive => alarmActive;
+        public string EnvironmentState => alarmActive ? "Alarm" : RestoredRegionCount > 0 ? "Restored" : "Normal";
+        public int RestoredRegionCount => missionDirector != null ? missionDirector.ActivatedRelayCount : 0;
+        public float RestoredBlend => restoredBlend;
+        public int RestoredLightCount => restoredLights != null ? restoredLights.Length : 0;
 
         // 장면의 MissionDirector 참조를 찾습니다.
         private void Awake()
@@ -50,17 +60,26 @@ namespace CodexRemix1.Game
                 missionDirector.PhaseChanged -= HandlePhaseChanged;
         }
 
-        // 경보 중 붉은 비상등의 밝기를 주기적으로 변화시킵니다.
+        // 구역 복구 조명을 순차 점등하고 경보를 완만한 저주파 펄스로 교차 전환합니다.
         private void Update()
         {
-            if (!alarmActive || alarmLights == null)
-                return;
-            float pulse = 0.35f + (Mathf.Sin(Time.time * alarmPulseSpeed) * 0.5f + 0.5f) * 0.65f;
-            for (int i = 0; i < alarmLights.Length; i++)
+            EnsureRestoredLights();
+            float restoredTarget = missionDirector != null
+                ? missionDirector.ActivatedRelayCount / (float)Mathf.Max(1, missionDirector.RequiredRelayCount) : 0f;
+            restoredBlend = Mathf.MoveTowards(restoredBlend, restoredTarget, Time.deltaTime * 0.5f);
+            alarmBlend = Mathf.MoveTowards(alarmBlend, alarmActive ? 1f : 0f, Time.deltaTime);
+            bool reduceFlashes = GameSessionController.Instance != null && GameSessionController.Instance.Options.reduceFlashes;
+            float pulse = reduceFlashes ? 0.7f : 0.6f + (Mathf.Sin(Time.time * Mathf.Min(4f, alarmPulseSpeed)) * 0.5f + 0.5f) * 0.4f;
+            if (alarmLights != null) for (int i = 0; i < alarmLights.Length; i++)
             {
                 if (alarmLights[i] != null)
-                    alarmLights[i].intensity = alarmLightIntensity * pulse;
+                    alarmLights[i].intensity = alarmLightIntensity * pulse * alarmBlend;
             }
+            if (restoredLights != null) for (int index = 0; index < restoredLights.Length; index++)
+                if (restoredLights[index] != null && relays[index] != null)
+                    restoredLights[index].intensity = Mathf.MoveTowards(restoredLights[index].intensity,
+                        relays[index].IsActivated ? (alarmActive ? 0.7f : 2.6f) : 0f, Time.deltaTime * (1.8f + index * 0.4f));
+            ApplyLighting();
         }
 
         // 코어 회수 이후 단계인지 확인해 경보 환경을 전환합니다.
@@ -76,14 +95,7 @@ namespace CodexRemix1.Game
         public void SetAlarmActive(bool active)
         {
             alarmActive = active;
-            RenderSettings.ambientLight = active ? alarmAmbient : normalAmbient;
-            if (keyLight != null)
-            {
-                keyLight.color = active ? alarmKeyColor : normalKeyColor;
-                keyLight.intensity = active ? 1.05f : 1.2f;
-            }
-            if (sceneCamera != null)
-                sceneCamera.backgroundColor = active ? alarmBackground : normalBackground;
+            ApplyLighting();
             if (alarmLights == null)
                 return;
             for (int i = 0; i < alarmLights.Length; i++)
@@ -91,6 +103,58 @@ namespace CodexRemix1.Game
                 if (alarmLights[i] != null)
                     alarmLights[i].gameObject.SetActive(active);
             }
+        }
+
+        // 경보색에서도 적·체력·통로의 밝기 대비가 유지되도록 차가운 보조광을 남깁니다.
+        private void ApplyLighting()
+        {
+            Color restoredAmbient = Color.Lerp(normalAmbient, new Color(0.24f, 0.34f, 0.4f), restoredBlend);
+            RenderSettings.ambientLight = Color.Lerp(restoredAmbient, Color.Lerp(alarmAmbient, normalAmbient, 0.55f), alarmBlend);
+            if (keyLight != null)
+            {
+                keyLight.color = Color.Lerp(Color.Lerp(normalKeyColor, new Color(0.75f, 0.9f, 1f), restoredBlend),
+                    Color.Lerp(alarmKeyColor, new Color(0.85f, 0.78f, 0.75f), 0.55f), alarmBlend);
+                keyLight.intensity = Mathf.Lerp(1.2f + restoredBlend * 0.2f, 1.25f, alarmBlend);
+            }
+            if (sceneCamera != null) sceneCamera.backgroundColor = Color.Lerp(normalBackground, alarmBackground, alarmBlend);
+        }
+
+        // Baked 바인딩이 완료된 실제 중계기 위치에 그림자 없는 작은 복구 조명을 연결합니다.
+        private void EnsureRestoredLights()
+        {
+            if (relays != null && relays.Length > 0 && relays[0] != null) return;
+            relays = FindObjectsByType<RelayGimmick>();
+            System.Array.Sort(relays, (left, right) => string.CompareOrdinal(left.RelayId, right.RelayId));
+            restoredLights = new Light[relays.Length];
+            for (int index = 0; index < relays.Length; index++)
+            {
+                var root = new GameObject("M5_Restored_Region_Light");
+                root.transform.SetParent(relays[index].transform, false);
+                root.transform.localPosition = Vector3.up * 2.5f;
+                Light light = root.AddComponent<Light>();
+                light.type = LightType.Point;
+                light.color = new Color(0.35f, 1f, 0.8f);
+                light.range = 10f;
+                light.intensity = 0f;
+                light.shadows = LightShadows.None;
+                restoredLights[index] = light;
+            }
+        }
+
+        // 기존 검수된 경보등 앵커 중 관찰자와 가장 가까운 지점에 환경 스파크를 배치합니다.
+        public Vector3 NearestAlarmPosition(Vector3 observer)
+        {
+            Vector3 nearest = observer + Vector3.forward * 4f;
+            float distance = float.PositiveInfinity;
+            if (alarmLights != null) foreach (Light light in alarmLights)
+            {
+                if (light == null) continue;
+                float candidate = (light.transform.position - observer).sqrMagnitude;
+                if (candidate >= distance) continue;
+                distance = candidate;
+                nearest = light.transform.position;
+            }
+            return nearest;
         }
 
         // 에디터 제작 도구가 미션과 비상등 참조를 연결하게 합니다.

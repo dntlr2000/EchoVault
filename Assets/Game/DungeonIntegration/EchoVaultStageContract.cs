@@ -9,8 +9,8 @@ namespace CodexRemix1.Game
         public const int Seed = 1124437154;
         public const int GeneratorVersion = 2;
         public const string SourceBlueprintHash = "b9bdb97495d4106c65166cfe3e2edab8531eff8f5c937957739aac7aca25240f";
-        public const string OverrideHash = "bd363dbad7f4d583db2fb88bdab9b66d67294ce38bad3aa9e5bdb79be34f8d14";
-        public const string FinalBlueprintHash = "1b4e8c99951d0f1014d8f88549d583cb6fc6dc34a68d04adae36ddc3ad9862c9";
+        public const string OverrideHash = "bc4d00f1bc792fa288480fd14de8c78f0bff85f9bc6a24c6552c14dd90f8a2da";
+        public const string FinalBlueprintHash = "4878e1b4980801068957ee2a95813094a1fe59e7fa2f62609fc8605eb9ca2813";
 
         public const string RelayKey = "echo.gimmick.relay";
         public const string VaultCoreKey = "echo.gimmick.vault_core";

@@ -48,8 +48,11 @@ namespace CodexRemix1.Game
         // 경보 탈출 단계의 플레이어만 최종 선택으로 보냅니다.
         public bool TryExtract(GameObject player)
         {
-            return player != null && player.GetComponentInParent<PlayerDroneController>() != null &&
-                   missionDirector != null && missionDirector.BeginFinalChoice();
+            if (GameSessionController.IsSimulationSuspended || player == null ||
+                player.GetComponentInParent<PlayerDroneController>() == null || missionDirector == null ||
+                !missionDirector.BeginFinalChoice()) return false;
+            MissionFeedback.Emit(MissionCue.Extraction, transform.position);
+            return true;
         }
     }
 }

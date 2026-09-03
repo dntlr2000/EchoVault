@@ -45,9 +45,10 @@ namespace CodexRemix1.Game
         // 반경 내 고유 DamageReceiver에 폭발 피해를 한 번씩 적용합니다.
         public void Explode()
         {
-            if (exploded)
+            if (exploded || GameSessionController.IsSimulationSuspended)
                 return;
             exploded = true;
+            MissionFeedback.Emit(MissionCue.PowerCellBurst, transform.position);
 
             Collider[] overlaps = Physics.OverlapSphere(transform.position, explosionRadius, ~0, QueryTriggerInteraction.Ignore);
             HashSet<DamageReceiver> damaged = new HashSet<DamageReceiver>();

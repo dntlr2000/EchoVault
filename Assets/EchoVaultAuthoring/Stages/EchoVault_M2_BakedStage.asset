@@ -23,6 +23,6 @@ MonoBehaviour:
   generatorVersion: 2
   contentCatalog: {fileID: 11400000, guid: 30ff31cb088a2f9419367675b0babba5, type: 2}
   missingContentPolicy: 1
-  bakedPrefab: {fileID: 8712313613257981616, guid: f21b1b24158242549a490ba689f9f143, type: 3}
-  bakeManifest: {fileID: 11400000, guid: ea27b1655ac9b9b419be3d4ae9dbc89a, type: 2}
+  bakedPrefab: {fileID: 2217177400437358913, guid: d66f68dcf3ff8434daadf7dc2487b0fd, type: 3}
+  bakeManifest: {fileID: 11400000, guid: c7043a80c1af90a4c8783baf293c6d4a, type: 2}
   loadOnPlay: 1

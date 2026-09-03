@@ -39,12 +39,13 @@ namespace CodexRemix1.Game
         // 유효한 피해를 적용하고 체력이 소진되면 사망 처리를 수행합니다.
         public bool TakeDamage(float amount, GameObject source)
         {
-            if (!IsAlive || amount <= 0f || Time.time < nextDamageTime)
+            if (GameSessionController.IsSimulationSuspended || !IsAlive || amount <= 0f || Time.time < nextDamageTime)
                 return false;
 
             currentHealth = Mathf.Max(0f, currentHealth - amount);
             nextDamageTime = Time.time + hitInvulnerability;
             Damaged?.Invoke(currentHealth, maxHealth);
+            if (playerControlled) MissionFeedback.Emit(MissionCue.PlayerHit, transform.position);
             if (currentHealth <= 0f)
                 Die();
 
@@ -54,11 +55,12 @@ namespace CodexRemix1.Game
         // 살아 있는 대상의 체력을 최대치 이내에서 회복합니다.
         public bool Heal(float amount)
         {
-            if (!IsAlive || amount <= 0f || currentHealth >= maxHealth)
+            if (GameSessionController.IsSimulationSuspended || !IsAlive || amount <= 0f || currentHealth >= maxHealth)
                 return false;
 
             currentHealth = Mathf.Min(maxHealth, currentHealth + amount);
             Damaged?.Invoke(currentHealth, maxHealth);
+            if (playerControlled) MissionFeedback.Emit(MissionCue.Repair, transform.position);
             return true;
         }
 

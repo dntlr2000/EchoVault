@@ -45,11 +45,23 @@ namespace CodexRemix1.Game
         private void Start()
         {
             ResolveTarget();
+            MissionPresentationProfile presentation = Resources.Load<MissionPresentationProfile>("Presentation/M5/EchoVault_M5_Presentation");
+            if (aimLine != null && presentation != null)
+            {
+                aimLine.sharedMaterial = presentation.beamMaterial;
+                aimLine.useWorldSpace = true;
+                // Binder의 start/endWidth 절대값과 M5 배율이 중복 곱해지지 않도록 곡선을 정규화합니다.
+                aimLine.widthCurve = AnimationCurve.Linear(0f, 1f, 1f, 0.6f);
+                aimLine.numCapVertices = 2;
+                aimLine.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                aimLine.receiveShadows = false;
+            }
         }
 
         // 탐지, 회전, 예고와 발사를 상태에 따라 갱신합니다.
         private void Update()
         {
+            if (GameSessionController.IsSimulationSuspended) return;
             cooldownRemaining = Mathf.Max(0f, cooldownRemaining - Time.deltaTime);
             stunnedRemaining = Mathf.Max(0f, stunnedRemaining - Time.deltaTime);
             if (IsStunned)
@@ -108,6 +120,7 @@ namespace CodexRemix1.Game
         private void BeginTelegraph()
         {
             telegraphRemaining = telegraphDuration;
+            MissionFeedback.Emit(MissionCue.TurretWarning, aimPivot.position);
             SetAimLine(true, target != null ? target.position : aimPivot.position + aimPivot.forward * detectionRange);
         }
 
@@ -120,6 +133,7 @@ namespace CodexRemix1.Game
                 return;
 
             DamageReceiver receiver = target.GetComponentInParent<DamageReceiver>();
+            MissionFeedback.Emit(MissionCue.TurretShot, aimPivot.position, target.position + Vector3.up * 0.45f);
             receiver?.TakeDamage(attackDamage, gameObject);
         }
 
@@ -155,6 +169,10 @@ namespace CodexRemix1.Game
                 return;
 
             aimLine.positionCount = 2;
+            float progress = 1f - Mathf.Clamp01(telegraphRemaining / telegraphDuration);
+            aimLine.widthMultiplier = Mathf.Lerp(0.12f, 0.22f, progress);
+            Color telegraphColor = Color.Lerp(new Color(1f, 0.72f, 0.16f, 0.7f), new Color(1f, 0.15f, 0.07f, 0.95f), progress);
+            aimLine.startColor = aimLine.endColor = telegraphColor;
             aimLine.SetPosition(0, aimPivot.position + Vector3.up * 0.1f);
             aimLine.SetPosition(1, endPoint);
         }

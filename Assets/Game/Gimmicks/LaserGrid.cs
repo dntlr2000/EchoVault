@@ -36,6 +36,7 @@ namespace CodexRemix1.Game
         // 활성·비활성 시간을 반복하며 레이저 상태를 전환합니다.
         private void Update()
         {
+            if (GameSessionController.IsSimulationSuspended) return;
             timer -= Time.deltaTime;
             if (timer <= 0f)
                 SetActiveState(!active);
@@ -44,7 +45,7 @@ namespace CodexRemix1.Game
         // 레이저 안에 머무는 플레이어에게 대시 중이 아닐 때 반복 피해를 줍니다.
         private void OnTriggerStay(Collider other)
         {
-            if (!active || Time.time < nextDamageTime || other == null)
+            if (GameSessionController.IsSimulationSuspended || !active || Time.time < nextDamageTime || other == null)
                 return;
 
             PlayerDroneController player = other.GetComponentInParent<PlayerDroneController>();

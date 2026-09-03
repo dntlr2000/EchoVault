@@ -2,7 +2,7 @@
 
 > 3D 탑다운 마이크로 익스트랙션 액션 프로토타입
 
-- 기준일: 2026-09-03
+- 기준일: 2026-09-04
 - 대상 프로젝트: `Codex_Remix1`
 - 기준 엔진: Unity `6000.5.3f1`
 - 기준 플랫폼: Windows PC
@@ -58,16 +58,23 @@
 - [x] M3 Mono Windows Test Player 전체 PlayMode 검증 구성
 - [x] M3 비상문 실물 차단·독립 셔터·NORA 없는 실제 우회 이동 및 채팅 포커스 소유권 보완
 - [x] M4 영웅 자산 6세트/7모델, URP 재질, Model Prefab Variant와 portable ZIP 제작
-- [x] 최신 EditMode `23/23`, PlayMode `27/27`, Mono Standalone `60/60` 및 화면 17장 검수
+- [x] M5 정상·구역 복구·경보 조명, 고정 풀 VFX, 음악 2레이어·효과음 19종, HUD·옵션·24초 엔딩 구현
+- [x] M6 공개 검증 계약과 최신 EditMode `33/33`, PlayMode `37/37`, Mono Standalone `111/111` 검증
+- [x] H-05 비상문 `(20,9)`, yaw 90° 재배치·Override 재Bake·재Import, 48m 단축 이득과 양방향 물리 회귀 검증
+- [x] 하네스 없는 Windows RC2 빌드, ZIP 전수 해시 검증 및 알려진 시야 문제를 포함한 수동 검수 자료 준비
 
-### 아직 없는 요소
+### 남은 작업
 
 - [ ] 선별한 LevelMaker 리믹스 후보 두 개의 실제 Stage 제작·실플레이 검수
-- [ ] 환경 세부 재질·VFX·완성형 UI·음향 폴리시와 전체 전투 수동 완주 검수
+- [ ] `M5-13` 첫 플레이어 무설명 완주 및 M6 실제 IME·창 전환·전투·음향·대상 장비 수동 승인
+- [ ] `M6-10` 새 비상문 가로 통로에서 앞쪽 벽이 드론을 가리는 현상 보완 — 카메라/벽 표현 수정 범위 확인 필요
 
-새 M2 대표 Stage를 보존한 채 M3 잔여 기능과 M4 자산 교체를 완료했다. 다음 우선 작업은 M5 폴리시다.
-이번 완료는 자동 기능 검증과 제작자 화면 검수 기준이며, 7~10분 조작감·전투 난이도·OS IME 조합의
-최종 수동 승인은 M6에 남긴다. 상세 증거는 [M3_M4_COMPLETION.md](M3_M4_COMPLETION.md)를 참고한다.
+H-05 수동 피드백에 따른 재배치 `M6-09`는 완료했다. 새 위치의 동선·충돌·NORA 권한 검사는 통과했지만
+화면 검수에서 드론의 벽 가림을 확인해 `M6-10`으로 열어 두었다. 현재는 **시야 보완과 수동 승인**이 남아 있다.
+M7 리믹스·Backend 확장은 여전히 범위 밖이다.
+최신 증거는 [H05_EMERGENCY_GATE_RELOCATION.md](H05_EMERGENCY_GATE_RELOCATION.md), RC1 이력은
+[M5_M6_COMPLETION.md](M5_M6_COMPLETION.md), 남은 절차는
+[M6_MANUAL_ACCEPTANCE.md](M6_MANUAL_ACCEPTANCE.md)를 따른다. M3/M4 이력은 기존 완료 보고서에 보존한다.
 
 ## 3. 범위와 우선순위
 
@@ -286,6 +293,7 @@ Assets/Game
 > 재통합 당시 전체 Editor PlayMode는 `17/20`이었다. NORA 클릭 포커스 3개 실패 이력은 보존했으며,
 > 후속 M3/M4에서 원인을 수정해 최신 전체 `27/27`을 통과했다. 문 Collider와 실제 우회 이동도 검증했다.
 > 실제 7~10분 전투 포함 완주와 OS IME 조합은 M6 수동 게이트로 남긴다.
+> 2026-09-04 H-05 후속으로 기존 Blueprint를 보존한 채 비상문만 재배치·재Bake했다. 아래 고정값은 이 최신 Stage다.
 
 ### 대표 임무 공간 목표
 
@@ -305,7 +313,7 @@ Assets/Game
 
 - 임베디드 Runtime Core: `Packages/com.dntlr2000.rogue-dungeon-lab.core` (`0.12.0`)
 - 대표 Stage Definition: `Assets/EchoVaultAuthoring/Stages/EchoVault_M2_BakedStage.asset`
-- 대표 Baked Prefab: `Assets/EchoVaultAuthoring/Stages/EchoVault_M2_BakedStage_Bake/Version_d7aa8bc3a06b40e2bc1a424ca93c8f20/Stage.prefab`
+- 대표 Baked Prefab: `Assets/EchoVaultAuthoring/Stages/EchoVault_M2_BakedStage_Bake/Version_2daf03ebd0d444d09d9f434f4352a70b/Stage.prefab`
 - 통합 씬: `Assets/Game/Scenes/M2_EchoVault.unity`
 - Content Key·Stable ID 계약 및 Binder: `Assets/Game/DungeonIntegration`
 - 소비자 통합 인계서: `ECHO_VAULT_M2_INTEGRATION.md`
@@ -318,9 +326,10 @@ Assets/Game
 | Seed / Generator | `1124437154` / StableV2 `2` |
 | 공간 | `41×40`, 셀 `3m`, 벽 `3.01m`, 방 `10`, 바닥 `446`셀 |
 | Source hash | `b9bdb97495d4106c65166cfe3e2edab8531eff8f5c937957739aac7aca25240f` |
-| Override hash | `bd363dbad7f4d583db2fb88bdab9b66d67294ce38bad3aa9e5bdb79be34f8d14` |
-| Final hash | `1b4e8c99951d0f1014d8f88549d583cb6fc6dc34a68d04adae36ddc3ad9862c9` |
-| Package SHA-256 | `9055fbd16a2320c344915ce88bbd25c999c7d149cf036cdfd1e615b4787c7c98` |
+| Override hash | `bc4d00f1bc792fa288480fd14de8c78f0bff85f9bc6a24c6552c14dd90f8a2da` |
+| Final hash | `4878e1b4980801068957ee2a95813094a1fe59e7fa2f62609fc8605eb9ca2813` |
+| Package SHA-256 | `0cf9f46181f3bc5c24f57ebfa431067b4b912668a196b084a3da9939e2a18fb7` |
+| 비상문 | cell `(20,9)`, stage-local `(0,0,-31.5)`, yaw `90°` |
 
 ### 완료 증거
 
@@ -333,11 +342,14 @@ Assets/Game
 - Windows64 Mono `INSTRUMENTED_STANDALONE`: assertion `31/31`, `PLAYER_VERIFIED`, 두 엔딩·재시작·NORA 제거 후 공개 API 완주
 - 빌드 오류 `0`, 외부 검증 시나리오의 deprecated API 경고 `2`; skill 최종 blockers/failures `0`
 - Player 캡처 4장: 새 입구·한글 입력·경보 금고·비상문 확인. 실제 OS IME 조합이나 전체 동선 이동을 대신하지 않음
-- 새 Blueprint는 비상문 셀을 차단해도 필수 목표에 도달. 코어→추출 최단 거리 개방 `73`셀 / 차단 `75`셀 (물리 Collider 검증 아님)
+- M2 재통합 당시 코어→추출 바닥 최단 경로는 개방 `73`셀 / 차단 `75`셀이었다.
+  H-05 재배치 후에는 개방 `73`셀 / 차단 `89`셀로 48m 차이며, 차단해도 445셀과 나머지 15개 배치에 도달한다.
 - 이전 seed/hash의 RunState는 동일 Stable ID 여부와 관계없이 기본 Reject 정책으로 거부
 - 증거: `E:\CodexValidation\M2Reimport1124437154_20260903` (`ECHO_VAULT_M2_INTEGRATION.md` 상세 참조)
 - 이전 7방 리믹스 후보 seed `42448` / `43318`은 이력으로만 보존하며 새 10방 설정에서 M7 재검증 필요
 - M3/M4 회귀: 동일 seed/hash/식별자 유지, EditMode `23/23`, 전체 PlayMode `27/27`, Mono Standalone `60/60`
+- H-05 최신 회귀: Source/나머지 15개 배치/식별자 유지, Override/Final만 갱신. LevelMaker EditMode `112/112`,
+  PlayMode `11/11`; 소비자 EditMode `33/33`, PlayMode `37/37`, Mono Standalone `111/111` (상세 M6-09).
 
 ### 완료 게이트
 
@@ -367,12 +379,12 @@ Assets/Game
 - [x] `M3-10` AI 컴포넌트가 없어도 핵심 임무가 진행되는 안전 경로 확인
 - [x] `M3-11` HUD 자원 막대와 NORA 패널의 고대비 프로토타입 가독성 보강
 - [x] `M3-12` 비상문 문짝·차단 Collider를 구현하고 고정 문틀과 이동 Panel을 분리 (기존 Content Key·Stable ID 유지)
-- [x] `M3-13` 닫힌 문 이동·대시 차단, 열린 문 통과, NORA 없는 80셀/240m 실제 우회 이동 및 개방 이득 검수
+- [x] `M3-13` 닫힌 문 이동·대시 차단, 열린 문 통과, NORA 없는 실제 우회 이동 — H-05 재배치 후 88셀/264m 회귀 통과
 - [x] `M3-14` 채팅창 직접 클릭만 편집에 진입하도록 포커스 분리; 이동키·Tab·패널 재활성화의 자동 포커스와 클릭 관통 사격 방지
 
 > M3는 기능 게이트를 완료했다. 원본 Bake의 Placeholder는 보존하고 소비자 M4 Variant로 실물 비상문을 연결했다.
-> 개방 이득은 바닥 그래프 최단 거리 기준 2셀(6m)의 작은 선택 단축이며 필수 진행 조건이 아니다.
-> 적·시설 Collider까지 유지한 별도 우회 경로는 80셀/240m를 실제 이동했다. 전투 난이도 검수와는 구분한다.
+> H-05 재배치 후 개방 이득은 바닥 그래프 최단 거리 기준 16셀(48m)이며 필수 진행 조건이 아니다.
+> 적·시설 Collider까지 유지한 별도 우회 경로는 88셀/264m를 실제 이동했다. 전투 난이도·시야 승인은 별도다.
 
 ### 권한 경계
 
@@ -411,15 +423,15 @@ Assets/Game
 - M2 후속 연결: 기존 emergency gate/data cache Content Key와 Stable ID를 변경하지 않고 소비자 규칙 연결
 - 권한 경계: Handler가 거리·단계·사용 횟수·대상 상태를 재검증하며 `MissionDirector` 단계를 직접 변경하지 않음
 - 안전 경로: NORA GameObject 전체 제거 뒤에도 relay→core→extraction→final choice 완주
-- 최신 Unity EditMode: `23/23` 통과 — M2 결정성·식별자, UI 설정, 7모델의 축·크기·재질·피벗 포함
-- 최신 Editor PlayMode: `27/27` 통과, skip `0`; 기존 클릭 회귀 3개와 새 포커스·충돌·자산 호환성 검증 모두 통과
+- M3/M4 완료 당시 Unity EditMode: `23/23` 통과 — M2 결정성·식별자, UI 설정, 7모델의 축·크기·재질·피벗 포함
+- M3/M4 완료 당시 Editor PlayMode: `27/27` 통과, skip `0`; 기존 클릭 회귀 3개와 새 포커스·충돌·자산 호환성 검증 모두 통과
 - 배치 입력 원인 해결: 포인터 전용 `NoraUiInputBridge`와 테스트 한정 `EditorInputTestScope`로 이벤트 전달을 분리하고 검사 후 설정 복원
 - 이전 로컬 V3 Backend 의미 분류: `중계기 위치 표시해 줘`가 `request_reveal_nearest_relay`를 반환 (이번 외부 Backend 재검증은 아님)
 - 이전 `unity-player-verification` TEST_PLAYER / Mono: `19/19`, `PLAYER_VERIFIED` (`E:\CodexValidation\NoraInputRecovery_20260903`)
-- 최신 `INSTRUMENTED_STANDALONE` / Mono: assertion `60/60`, `PLAYER_VERIFIED`; 비개발 `BuildOptions.None`, 빌드 오류·경고 `0`
+- M3/M4 완료 당시 `INSTRUMENTED_STANDALONE` / Mono: assertion `60/60`, `PLAYER_VERIFIED`; 비개발 `BuildOptions.None`, 빌드 오류·경고 `0`
 - 닫힌 문이 이동·대시를 차단하고 열린 문은 실제 입력으로 통과. 문틀·Stable 루트는 고정되며 셔터 외형만 하우징 안에 수납
 - NORA 제거 후 80셀/240m의 대체 경로를 CharacterController로 이동해 실제 추출 Trigger 진입; 전투 AI만 격리하고 물리 차단체는 유지
-- 최신 증거: `E:\CodexValidation\EchoVaultM3M4_20260903`, Player 세션 `s-46d6db13877b41cd9929e9079f7c54de`; Scene Backend 설정과 M2 원본은 보존
+- M3/M4 당시 증거: `E:\CodexValidation\EchoVaultM3M4_20260903`, Player 세션 `s-46d6db13877b41cd9929e9079f7c54de`; Scene Backend 설정과 M2 원본은 보존
 - 이전 TEST_PLAYER 검증의 C: 중복 로그는 E: 보존 후 제거했다. 이번 INSTRUMENTED_STANDALONE은 native/성능 로그를 E:에 기록했으며, TEST_PLAYER 재사용 전에는 출력 경로 보완이 필요하다 (`NORA_M3_OFFLINE_MODE.md` 참고).
 - Windows Editor/Game View의 실제 한글 IME 조합 입력은 자동 문자열 주입과 구분해 수동 재검수한다.
 - 상세 계약: `NORA_M3_OFFLINE_MODE.md`
@@ -493,23 +505,34 @@ Assets/Game
 |---|---|
 | 정상 | 차가운 저전력 조명, 약한 발광, 탐사 앰비언트 |
 | 중계기 복구 | 구역 조명 순차 점등, 전력 파동, 패널 활성화 |
-| 경보 | 비상등, 경광, 스파크·증기, 경보 음악 레이어, 일부 문 잠금 |
+| 경보 | 비상등, 경광, 스파크·증기, 경보 음악 레이어, 기존 비상문 잠금 유지 |
 
 ### 작업
 
-- [ ] `M5-01` 세 환경 상태를 제어하는 프레젠테이션 계층 구현
-- [ ] `M5-02` 부드러운 추적, 대시, 피격, 중계기, 코어 회수 카메라 피드백 구현
-- [ ] `M5-03` 스캔 원형 파동 VFX
-- [ ] `M5-04` 펄스 궤적과 충돌 스파크 VFX
-- [ ] `M5-05` 포탑 조준선과 사격 VFX
-- [ ] `M5-06` 전력 셀 폭발 VFX
-- [ ] `M5-07` 중계기 활성화 파동 VFX
-- [ ] `M5-08` 에코 코어 왜곡과 탈출 전송 VFX
-- [ ] `M5-09` 탐사 앰비언트와 경보 리듬 레이어 전환
-- [ ] `M5-10` 주요 행동·적·기믹·UI 효과음 적용
-- [ ] `M5-11` 목표 HUD, NORA 패널, 일시정지, 옵션, 결과 화면 완성
-- [ ] `M5-12` 두 엔딩의 20~30초 결과 연출 완성
-- [ ] `M5-13` 처음 플레이하는 사용자의 무설명 완주 테스트
+- [x] `M5-01` 세 환경 상태를 제어하는 프레젠테이션 계층 구현
+- [x] `M5-02` 부드러운 추적, 대시, 피격, 중계기, 코어 회수 카메라 피드백 구현
+- [x] `M5-03` 스캔 원형 파동 VFX
+- [x] `M5-04` 펄스 궤적과 충돌 스파크 VFX
+- [x] `M5-05` 포탑 조준선과 사격 VFX — 소비자 굵기 곡선 정규화, 실제 Player 화면 재검수
+- [x] `M5-06` 전력 셀 폭발 VFX
+- [x] `M5-07` 중계기 활성화 파동 VFX
+- [x] `M5-08` 에코 코어 왜곡과 탈출 전송 VFX
+- [x] `M5-09` 탐사 앰비언트와 경보 리듬 레이어 전환
+- [x] `M5-10` 주요 행동·적·기믹·UI 효과음 적용 — 원본 합성 WAV 19종
+- [x] `M5-11` 목표 HUD, NORA 패널, 일시정지, 옵션, 결과 화면 완성
+- [x] `M5-12` 두 엔딩의 20~30초 결과 연출 완성 — 각 24초, 세 자막 구간·신호 도형·결과·재시작
+- [ ] `M5-13` 처음 플레이하는 사용자의 무설명 완주 테스트 — 수동 `H-01`
+
+### 구현·자동 검증 완료 / 수동 승인 대기
+
+- M2 Baked Stage·씬·M4 원본·기존 식별자를 보존하고 런타임 프레젠테이션만 연결했다.
+- 32 VFX 슬롯/슬롯당 최대 64입자, 효과음 16채널+음악 2레이어로 예산을 제한했다.
+- 체력·열·대시·스캔의 고대비 HUD, 동일 배율의 NORA 직접 클릭 입력, 정지·재개·옵션을 적용했다.
+- 실제 창 모드 1280×720↔1600×900, 15초 자동 복원·취소·초안 보존·입력 소유권을 검사했다.
+- 두 엔딩은 가속/건너뛰기 없이 각각 24.092초/24.000초 재생을 관측하고 Clean Restart까지 통과했다.
+- 최종 캡처 검수에서 알림 배너·E 상호작용 안내·목표 표식의 영역을 분리했고 회귀 검사를 추가했다.
+- 경보는 기존 비상문 잠금과 NORA 개방 규칙을 유지한다. 필수 경로에 새 잠금이나 새 Content ID를 추가하지 않았다.
+- [연출 자산·재생성 계약](M5_PRESENTATION_ASSETS.md)과 [수동 승인 체크리스트](M6_MANUAL_ACCEPTANCE.md)를 참고한다.
 
 ### 완료 게이트
 
@@ -544,19 +567,40 @@ Assets/Game
 
 ### 작업
 
-- [ ] `M6-01` `GameVerificationFacade` 공개 계약 구현
-- [ ] `M6-02` 고정 임무와 NORA 행동 시나리오 구현
-- [ ] `M6-03` 초기 `SCENARIO_TEST_PLAYER` 검증 연결
-- [ ] `M6-04` 최종 `INSTRUMENTED_STANDALONE` 검증 연결
-- [ ] `M6-05` 실패 시 증거가 부족하면 성공으로 간주하지 않는 fail-closed 처리
-- [ ] `M6-06` 깨끗한 검증 사본에서 패키지 복원과 Player 빌드 확인
-- [ ] `M6-07` 두 엔딩과 재시작 회귀 테스트
-- [x] `M6-08` NORA 클릭 포커스의 배치 Editor 입력 전달 원인 분리; 테스트 격리·포인터 브리지 적용 후 Editor `27/27`과 Mono Player 대응 경로 통과
+- [x] `M6-01` `GameVerificationFacade` 공개 계약 구현 — 실제 서비스·Stage·해시·ID·연출 자산을 검사
+- [x] `M6-02` 고정 임무와 NORA 행동 시나리오 구현 — 기존 103개+H-05 8개, 총 111 assertion
+- [x] `M6-03` 초기 Mono `INSTRUMENTED_STANDALONE` 60/60 + Editor 검증 연결 (`SCENARIO_TEST_PLAYER` 경로 대체, 아래 사유)
+- [x] `M6-04` 최종 `INSTRUMENTED_STANDALONE` 검증 연결 — Mono, 111/111, `PLAYER_VERIFIED`
+- [x] `M6-05` 실패 시 증거가 부족하면 성공으로 간주하지 않는 fail-closed 처리 — 필수 서비스 누락 검사·미완료 영수증 보존
+- [x] `M6-06` 깨끗한 검증 사본에서 패키지 복원과 Player 빌드 확인 — 비계측 RC2, Editor/Test/하네스 제외
+- [x] `M6-07` 두 엔딩과 재시작 회귀 테스트 — 각 24초 전체 연출, 일시정지, 상태·풀 소유권 초기화
+- [x] `M6-08` NORA 클릭 포커스·직접 편집 규칙 회귀 — 최신 PlayMode 37/37과 Mono Player 대응 경로 통과
+- [x] `M6-09` H-05 비상문 위치 보완 — 허브 동쪽 `(20,9)`, yaw 90° 반영, LevelMaker Override 재Bake·재Import 및 물리/Player 재검증 완료
+- [ ] `M6-10` 가로 통로 앞쪽 벽의 드론 가림 보완 — H-05 화면에서 발견, 카메라/벽 표현 수정 범위 확인 후 구현·화면 재검증
 
-M3/M4의 자동 시나리오는 위 M6 회귀 항목의 선행 증거다. M5 폴리시 후의 최종 배포 후보·수동 승인과
-M6 검증 공개 표면 정리는 별도이며, 선행 통과만으로 M6 전체를 완료 처리하지 않는다.
+H-05의 평행 통로 피드백을 반영해 기존 맵·시드·다른 15개 배치를 유지하면서 비상문만 이동했다.
+단축 이득은 바닥 그래프상 6m에서 48m가 됐고, 양방향 폐쇄/개방 물리와 NORA 없는 하단 우회를 검증했다.
+다만 새 가로 통로에서 앞쪽 벽이 드론을 가리는 문제가 남아 시각·수동 승인은 보류한다.
+[재배치 결과와 화면 근거](H05_EMERGENCY_GATE_RELOCATION.md)를 따른다.
 
-### 수동 검수
+### 검증 결과와 모드 결정
+
+- 최신 소비자 전체 EditMode `33/33`, PlayMode `37/37`, skip `0`; LevelMaker `112/112`, `11/11`.
+- 지정 `unity-player-verification`: `INSTRUMENTED_STANDALONE` / Mono / `BuildOptions.None`.
+  H-05 `Player_02` / `s-3c63ad58141641649364aede3b635b10`: **111/111, 41 PNG, PLAYER_VERIFIED**, 빌드 오류·경고 `0`.
+- 원본 프로젝트와 Git 메타데이터는 skill 실행 전후 `UNCHANGED`. 기존 Git 의존성을 정적 스캐너가
+  해석하지 않는 Doctor 경고 1건은 남고, Unity 패키지 복원·컴파일·Player 검증은 통과했다.
+- `M6-03`의 원래 Test Player 경로는 봉인된 0.4.0 도구의 native 로그·부가 성능 결과 C: 출력 제약 때문에
+  실행하지 않았다. E: 출력이 지원되는 승인된 초기 Standalone과 전체 Editor 테스트로 대체했으며
+  호환성 프로필·검증기·패키지·Unity 버전은 수정하지 않았다. 초기 세션은 `s-e05562d0aeb347fabb9be4f7c1aaafe9`다.
+- H-05 별도 비계측 후보 `Candidate_01`: Windows64 Mono/None, 오류·경고 `0`, ZIP 전수 해시 검증.
+  원래 Assets/Packages/ProjectSettings 617파일을 후보와 비교하고 계측 사본의 제한된 실행 설정 차이는 별도로 기록한다.
+- [Windows RC2 ZIP](Distribution/M6/EchoVault_M6_Windows_RC2.zip) · [manifest](Distribution/M6/EchoVault_M6_Windows_RC2.manifest.json) ·
+  [실행 안내](Distribution/M6/README_KO.md). 이 EXE 자체를 자동 실행한 것은 아니며 알려진 시야 문제를 포함한 재배치 검수용이다.
+- 최신 증거 루트: `E:\CodexValidation\EchoVaultH05Relocation_20260904`. 결과·실패·화면·정리 근거는
+  [H-05 보고서](H05_EMERGENCY_GATE_RELOCATION.md), 이전 RC1 이력은 [M5_M6_COMPLETION.md](M5_M6_COMPLETION.md)에 보존한다.
+
+### 수동 검수 — 아직 미완료
 
 - 실제 키보드·마우스 조작감
 - 카메라 가독성과 멀미 가능성
@@ -566,6 +610,10 @@ M6 검증 공개 표면 정리는 별도이며, 선행 통과만으로 M6 전체
 - 프레임 성능과 순간 끊김
 - NORA 대사의 캐릭터성과 반복 피로도
 - 옵션, 포커스 상실, 해상도 변경 후 복귀
+
+구체적인 실행 절차와 `H-01`~`H-07` 기록 양식은 [M6_MANUAL_ACCEPTANCE.md](M6_MANUAL_ACCEPTANCE.md)에 있다.
+자동 API/확정 문자열/창 모드 검증이 실제 OS IME·Alt+Tab·전체 화면·무설명 전투 완주를 대체하지 않는다.
+M6-09까지 구현·자동 검증을 완료했지만 M6-10 시야 보완과 아래 최종 수동 승인 게이트는 열린 상태다.
 
 ### 완료 게이트
 
@@ -680,12 +728,12 @@ Briefing
 
 ## 10. 바로 시작할 작업
 
-M0~M4의 기능·제작 게이트는 완료했으며 다음 실행 단위는 M5다.
+H-05 비상문 재배치·재Bake·소비자 재검증은 완료했다. 시야 보완과 사용자 검수가 다음 작업이다.
 
-1. 정상·중계기 복구·경보 환경과 주요 행동 피드백을 M4 상태 신호에 맞춰 정리한다.
-2. VFX·음향·목표 UI·옵션·두 엔딩 연출을 기존 콘텐츠 예산 안에서 완성한다.
-3. M3 직접 클릭 편집 규칙과 M2 Stable ID·Baked hash를 유지하며 기존 23/27/60 검증을 회귀 기준으로 사용한다.
-4. 실제 OS 한글 IME, 화면 포커스 복귀, 전투를 포함한 7~10분 완주·난이도·성능은 M6에서 수동 승인한다.
-5. 비상문의 현재 6m 단축 이득과 대체 경로의 체감 효용을 수동 검수하고, 추가 맵 변경은 필요할 때만 LevelMaker 재저작으로 진행한다.
+1. `M6-10`의 범위를 확인하고 가로 통로에서 드론을 가리는 카메라/벽 표현을 보완한다. 맵 구조·충돌·식별자는 유지한다.
+2. 시야 보완 후 Mono Player 화면·충돌 회귀와 새 후보를 확인하고 H-05의 명령 사용/미사용 경로·단축 체감을 다시 검사한다.
+3. 무설명 첫 완주, 실제 OS IME, 전투 포함 7~10분 난이도, 음향·카메라·위험 인지와 대상 장비 성능을 판단한다.
+4. [수동 체크리스트](M6_MANUAL_ACCEPTANCE.md)의 H-01~H-07 결과를 기록하고, 알려진 문제와 수동 P0 문제가 없을 때만 M5-13과 M6 최종 승인 게이트를 닫는다.
 
-M7의 새 10방 기준 리믹스와 선택형 Backend 확장은 아직 미완료다. 상세 인계는 [M3_M4_COMPLETION.md](M3_M4_COMPLETION.md)를 따른다.
+M7의 새 10방 기준 리믹스와 선택형 Backend 확장은 이번 goal 범위 밖이며 아직 미완료다.
+최신 인계는 [H05_EMERGENCY_GATE_RELOCATION.md](H05_EMERGENCY_GATE_RELOCATION.md)를 따른다.

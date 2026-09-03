@@ -75,6 +75,9 @@ namespace CodexRemix1.Game
         public NpcEmotion CurrentEmotion { get { return emotion; } }
         public NpcGesture CurrentGesture { get { return gesture; } }
         public NpcActionResult LastActionResult { get; private set; }
+        private bool IsScreenSuppressed => (GameSessionController.Instance != null && GameSessionController.Instance.IsPaused) ||
+            (missionDirector != null && (missionDirector.HasFailed || missionDirector.Phase == MissionPhase.FinalChoice ||
+                missionDirector.Phase == MissionPhase.Completed));
 
         // Scene Builder가 NORA의 대화 모드, 표시, 권한 라우터와 게임 상태 참조를 연결하게 합니다.
         public void Configure(
@@ -121,6 +124,8 @@ namespace CodexRemix1.Game
         private void Update()
         {
             EnsureChatInputUi();
+            if (runtimePanelSettings != null) runtimePanelSettings.scale = MissionUiLayout.Scale;
+            if (IsScreenSuppressed && textEntryFocused) ReleaseTextEntryFocus();
             UpdateChatInputUi();
             ReleaseFocusOnOutsideClick();
         }
@@ -150,13 +155,13 @@ namespace CodexRemix1.Game
         // NORA UI 클릭이 같은 프레임의 드론 발사로 전달되지 않도록 포인터 소유 영역을 반환합니다.
         public bool BlocksGameplayPointer(Vector2 screenPosition)
         {
-            if (!isActiveAndEnabled)
+            if (!isActiveAndEnabled || IsScreenSuppressed)
                 return false;
 
-            Vector2 guiPosition = new Vector2(screenPosition.x, Screen.height - screenPosition.y);
+            Vector2 guiPosition = new Vector2(screenPosition.x, Screen.height - screenPosition.y) / MissionUiLayout.Scale;
             Rect bounds = panelOpen
-                ? new Rect(Screen.width - PanelWidth - PanelRight, PanelTop, PanelWidth, PanelHeight)
-                : new Rect(Screen.width - 198f, 18f, 180f, 36f);
+                ? new Rect(MissionUiLayout.Width - PanelWidth - PanelRight, PanelTop, PanelWidth, PanelHeight)
+                : new Rect(MissionUiLayout.Width - 198f, 18f, 180f, 36f);
             return bounds.Contains(guiPosition);
         }
 
@@ -170,26 +175,30 @@ namespace CodexRemix1.Game
         // 우측 상단에 최신 대화, 한글 IME 자유 입력과 세 빠른 명령을 표시합니다.
         private void OnGUI()
         {
-            if (!Application.isPlaying)
+            if (!Application.isPlaying || IsScreenSuppressed)
                 return;
 
             EnsureStyles();
-            if (!panelOpen)
+            Matrix4x4 previousMatrix = GUI.matrix;
+            GUI.matrix = MissionUiLayout.Matrix();
+            try
             {
-                Rect openButton = new Rect(Screen.width - 198f, 18f, 180f, 36f);
-                if (DrawHighContrastButton(openButton, "T · NORA 통신 열기"))
-                    SetPanelOpen(true);
-                return;
+                if (!panelOpen)
+                {
+                    Rect openButton = new Rect(MissionUiLayout.Width - 198f, 18f, 180f, 36f);
+                    if (DrawHighContrastButton(openButton, "T · NORA 통신 열기")) SetPanelOpen(true);
+                    return;
+                }
+                DrawPanel();
             }
-
-            DrawPanel();
+            finally { GUI.matrix = previousMatrix; }
         }
 
         // 통신 패널의 상태, 최신 대화, 입력창과 빠른 명령 컨트롤을 그립니다.
         private void DrawPanel()
         {
             const float width = PanelWidth;
-            Rect panel = new Rect(Screen.width - width - PanelRight, PanelTop, width, PanelHeight);
+            Rect panel = new Rect(MissionUiLayout.Width - width - PanelRight, PanelTop, width, PanelHeight);
             // 배경은 TextField보다 뒤의 UI Toolkit 요소가 그리므로 IMGUI가 입력창을 덮지 않습니다.
             GUI.Label(
                 new Rect(panel.x + 18f, panel.y + 13f, 300f, 28f),
@@ -215,7 +224,7 @@ namespace CodexRemix1.Game
             DrawQuickCommands(panel);
             GUI.Label(
                 new Rect(panel.x + 18f, panel.y + 374f, width - 36f, 20f),
-                "한글 IME TextField · 빠른 명령도 게임 코드가 최종 승인합니다.",
+                "입력칸 클릭: 편집 · ENTER 전송 · ESC 편집 종료 · T 통신",
                 smallStyle);
         }
 
@@ -411,9 +420,13 @@ namespace CodexRemix1.Game
         // 테스트와 통신 입력이 패널 표시 상태를 명시적으로 지정하게 합니다.
         public void SetPanelOpen(bool shouldOpen)
         {
+            if (shouldOpen && IsScreenSuppressed) return;
+            bool changed = panelOpen != shouldOpen;
             panelOpen = shouldOpen;
             if (!shouldOpen)
                 ReleaseTextEntryFocus();
+            SetChatInputVisible(panelOpen && !IsScreenSuppressed);
+            if (changed) MissionFeedback.Emit(MissionCue.UiConfirm, Vector3.zero);
         }
 
         // 플레이어의 T 입력으로 현재 통신 패널 표시 상태를 전환합니다.
@@ -439,6 +452,7 @@ namespace CodexRemix1.Game
             dialogueText = trimmed.StartsWith("NORA:", StringComparison.OrdinalIgnoreCase)
                 ? trimmed
                 : "NORA: " + trimmed;
+            MissionFeedback.Emit(MissionCue.NoraMessage, Vector3.zero);
         }
 
         // AI Character Kit가 선택한 감정 상태를 진단 표시용으로 저장합니다.
@@ -682,7 +696,7 @@ namespace CodexRemix1.Game
             root.Add(chatPanelBackground);
             chatInputRow = CreateChatInputRow();
             root.Add(chatInputRow);
-            SetChatInputVisible(panelOpen && isActiveAndEnabled);
+            SetChatInputVisible(panelOpen && isActiveAndEnabled && !IsScreenSuppressed);
         }
 
         // 입력창과 같은 렌더러의 뒤쪽에 배경을 두어 IMGUI와의 불투명 레이어 충돌을 없앱니다.

@@ -133,10 +133,11 @@ namespace CodexRemix1.Game
         // 비상문으로 구성된 닫힌 문에 한해 소비자 권한 검증 이후 우회 개방을 적용합니다.
         public bool TryOpenEmergencyBypass()
         {
-            if (opensWithVaultUnlock || open || movingPanel == null)
+            if (GameSessionController.IsSimulationSuspended || opensWithVaultUnlock || open || movingPanel == null)
                 return false;
 
             open = true;
+            MissionFeedback.Emit(MissionCue.GateOpen, transform.position);
             return true;
         }
     }

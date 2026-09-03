@@ -60,7 +60,7 @@ namespace CodexRemix1.Game
         // 지정 방향으로 첫 충돌을 검사하고 피해와 경직을 적용합니다.
         public bool Fire(Vector3 direction)
         {
-            if (!CanFire)
+            if (!CanFire || GameSessionController.IsSimulationSuspended)
                 return false;
 
             direction.y = 0f;
@@ -97,9 +97,11 @@ namespace CodexRemix1.Game
 
             Vector3 endPoint = foundHit ? nearestHit.point : origin + direction * range;
             Debug.DrawLine(origin, endPoint, Color.cyan, 0.2f);
+            MissionFeedback.Emit(MissionCue.Pulse, origin, endPoint);
             if (!foundHit)
                 return true;
 
+            MissionFeedback.Emit(MissionCue.Impact, endPoint);
             DamageReceiver receiver = nearestHit.collider.GetComponentInParent<DamageReceiver>();
             receiver?.TakeDamage(damage, gameObject);
             IStunnable stunnable = nearestHit.collider.GetComponentInParent<IStunnable>();

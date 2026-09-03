@@ -286,7 +286,7 @@ namespace CodexRemix1.Game.Tests.PlayMode
             Assert.That(editor.worldBound.width, Is.GreaterThan(200f));
             Assert.That(editor.worldBound.height, Is.GreaterThan(20f));
             Assert.That(field.worldBound.xMin, Is.GreaterThanOrEqualTo(0f));
-            Assert.That(field.worldBound.xMax, Is.LessThanOrEqualTo(Screen.width));
+            Assert.That(field.worldBound.xMax * MissionUiLayout.Scale, Is.LessThanOrEqualTo(Screen.width));
             VisualElement picked = field.panel.Pick(editor.worldBound.center);
             Assert.That(picked == field || field.Contains(picked), Is.True, "The visible editing area must receive pointer events.");
 
@@ -446,7 +446,7 @@ namespace CodexRemix1.Game.Tests.PlayMode
         {
             yield return null;
             Vector2 center = field.worldBound.center;
-            Vector2 screenPosition = new Vector2(center.x, Screen.height - center.y);
+            Vector2 screenPosition = new Vector2(center.x * MissionUiLayout.Scale, Screen.height - center.y * MissionUiLayout.Scale);
             Mouse mouse = InputSystem.AddDevice<Mouse>("NoraUiTestMouse");
             try
             {

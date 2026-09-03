@@ -1,3 +1,4 @@
+using AiCharacterKit.Core;
 using AiCharacterKit.Unity.Actions;
 using UnityEngine;
 
@@ -10,6 +11,18 @@ namespace CodexRemix1.Game
         [SerializeField] protected PlayerDroneController player;
 
         public int ExecutionCount { get; protected set; }
+
+        // 정지·실패·결과 화면에서 늦게 도착한 AI 응답이 게임 상태를 바꾸지 못하게 공통 거부합니다.
+        public override bool CanExecute(NpcActionContext context, out string rejectionReason)
+        {
+            if (!base.CanExecute(context, out rejectionReason)) return false;
+            if (GameSessionController.IsSimulationSuspended)
+            {
+                rejectionReason = "게임이 일시정지되었거나 임무가 종료되어 행동을 실행하지 않습니다.";
+                return false;
+            }
+            return true;
+        }
 
         // Scene Builder와 테스트가 동일한 미션 권한 참조를 명시적으로 연결하게 합니다.
         public void Configure(

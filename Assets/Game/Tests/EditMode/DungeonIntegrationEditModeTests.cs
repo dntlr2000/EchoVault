@@ -55,7 +55,7 @@ namespace CodexRemix1.Game.Tests.EditMode
                 { "relay-b", new Vector2Int(36, 15) },
                 { "vault-core", new Vector2Int(33, 32) },
                 { "extraction", new Vector2Int(14, 26) },
-                { "emergency-gate", new Vector2Int(32, 20) },
+                { "emergency-gate", new Vector2Int(20, 9) },
                 { "laser-grid-a", new Vector2Int(23, 14) },
                 { "laser-grid-b", new Vector2Int(23, 13) },
                 { "turret-relay-a", new Vector2Int(23, 28) },
@@ -80,6 +80,14 @@ namespace CodexRemix1.Game.Tests.EditMode
                 Assert.That(identity.ContentKey, Is.EqualTo(spawn.contentKey), stableId);
                 Vector3 bakedPosition = stage.bakedPrefab.transform.InverseTransformPoint(identity.transform.position);
                 Assert.That(Vector3.Distance(bakedPosition, spawn.localPosition), Is.LessThan(0.001f), stableId);
+                Quaternion bakedRotation = Quaternion.Inverse(stage.bakedPrefab.transform.rotation) * identity.transform.rotation;
+                Assert.That(Quaternion.Angle(bakedRotation, Quaternion.Euler(spawn.pitchDegrees, spawn.yawDegrees, spawn.rollDegrees)),
+                    Is.LessThan(0.01f), stableId);
+                if (stableId == EchoVaultStageContract.EmergencyGateStableId)
+                {
+                    Assert.That(spawn.localPosition, Is.EqualTo(new Vector3(0f, 0f, -31.5f)));
+                    Assert.That(spawn.yawDegrees, Is.EqualTo(90f));
+                }
             }
         }
 
@@ -103,13 +111,15 @@ namespace CodexRemix1.Game.Tests.EditMode
             int openDistance = MeasureFloorDistances(blueprint, core, null)[extraction];
             int closedDistance = MeasureFloorDistances(blueprint, core, gate.cell)[extraction];
             Assert.That(openDistance, Is.EqualTo(73));
-            Assert.That(closedDistance, Is.EqualTo(75));
-            Assert.That(closedDistance, Is.GreaterThan(openDistance));
+            Assert.That(closedDistance, Is.EqualTo(89));
+            Assert.That((closedDistance - openDistance) * blueprint.grid.cellSize, Is.EqualTo(48f),
+                "H-05: opening the gate must offer a meaningful shortcut, not an adjacent parallel passage.");
         }
 
-        // Stable ID가 같아도 이전 seed/hash의 제거 상태를 새 Stage에 적용하지 않는 기본 거부 정책을 검사합니다.
-        [Test]
-        public void PreviousStageRunState_IsRejectedOnRebakedStage()
+        // Stable ID·seed가 같아도 재배치 이전 final hash의 저장 상태를 새 Stage에 적용하지 않습니다.
+        [TestCase(42639, "e4883b5c929b79cb5fe38138492b2b8ba0c8a6de2a74c167520510bb9c09d838")]
+        [TestCase(1124437154, "1b4e8c99951d0f1014d8f88549d583cb6fc6dc34a68d04adae36ddc3ad9862c9")]
+        public void PreviousStageRunState_IsRejectedOnRebakedStage(int previousSeed, string previousHash)
         {
             GameObject host = new GameObject("M2_LegacyRunStateRejection");
             try
@@ -118,8 +128,8 @@ namespace CodexRemix1.Game.Tests.EditMode
                 {
                     stageId = EchoVaultStageContract.StageId,
                     sourceMode = DungeonStageSourceMode.SavedBlueprint,
-                    runSeed = 42639,
-                    finalBlueprintHash = "e4883b5c929b79cb5fe38138492b2b8ba0c8a6de2a74c167520510bb9c09d838"
+                    runSeed = previousSeed,
+                    finalBlueprintHash = previousHash
                 };
                 legacy.AddRemovedSpawn("override:v1:echo-vault-turret-vault");
                 DungeonLoadContext context = new DungeonLoadContext(LoadStage(), host.transform) { RunState = legacy };

@@ -26,10 +26,11 @@ namespace CodexRemix1.Game
         // 주변의 고유 ScanTarget을 찾아 일정 시간 강조합니다.
         public bool TryScan()
         {
-            if (!IsReady)
+            if (!IsReady || GameSessionController.IsSimulationSuspended)
                 return false;
 
             cooldownRemaining = cooldown;
+            MissionFeedback.Emit(MissionCue.Scan, transform.position, strength: scanRadius);
             Collider[] overlaps = Physics.OverlapSphere(
                 transform.position,
                 scanRadius,

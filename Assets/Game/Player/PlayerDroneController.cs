@@ -154,8 +154,10 @@ namespace CodexRemix1.Game
         {
             if (noraPresentation == null)
                 noraPresentation = FindAnyObjectByType<NoraPresentationDriver>();
-            return noraPresentation != null && aimAction != null &&
-                   noraPresentation.BlocksGameplayPointer(aimAction.ReadValue<Vector2>());
+            if (aimAction == null) return false;
+            Vector2 screenPoint = aimAction.ReadValue<Vector2>();
+            return (noraPresentation != null && noraPresentation.BlocksGameplayPointer(screenPoint)) ||
+                   MissionHUD.BlocksGameplayPointer(screenPoint);
         }
 
         // 프로젝트 전역 InputActionAsset에서 필수 Gameplay Action을 찾아 캐시합니다.
@@ -216,7 +218,7 @@ namespace CodexRemix1.Game
         // 임무 실패·최종 선택·완료 중에는 게임플레이 입력을 차단합니다.
         private bool CanAcceptGameplayInput()
         {
-            if (externalInputSuppressed || inputReleasedFrame == Time.frameCount)
+            if (GameSessionController.IsSimulationSuspended || externalInputSuppressed || inputReleasedFrame == Time.frameCount)
                 return false;
 
             MissionDirector mission = MissionDirector.Instance;

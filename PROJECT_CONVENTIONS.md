@@ -26,8 +26,8 @@
 | `DungeonIntegration` | LevelMaker Stage 로드, 계약 검증, Content Binder |
 | `Enemies` | 적의 개별 행동 |
 | `Gimmicks` | 중계기, 코어, 문, 레이저, 전력 셀, 탈출구 |
-| `Presentation` | 카메라, HUD, 스캔 표시, 환경 상태 표현 |
-| `Verification` | Player에서만 실행되는 명령줄 스모크 시나리오 |
+| `Presentation` | 카메라, HUD, 환경·VFX·음향·엔딩 표현과 실행 단위 정지/옵션 |
+| `Verification` | 실제 상태의 공개 검증 계약과 명령줄 옵션으로만 켜지는 스모크 시나리오 |
 | `Editor` | Scene·Prefab 생성과 Player 빌드 도구 |
 | `Tests/EditMode` | 순수 규칙, 자산 계약, 결정성 검증 |
 | `Tests/PlayMode` | Scene 통합 흐름과 Clean Restart 검증 |
@@ -35,6 +35,8 @@
 | `Generated/M{n}` | 해당 마일스톤의 Editor Builder가 생성한 자산 |
 | `Art/M4` | M4 FBX, 고정 import 설정, URP 재질과 import 측정 보고서 |
 | `Resources/HeroAssets/M4` | 기존 Stable 객체에 런타임 연결하는 M4 Model Prefab Variant |
+| `Art/M5` | 생성 코드를 보존하는 원본 WAV와 공유 URP 연출 재질·입자 텍스처 |
+| `Resources/Presentation/M5` | 공유 연출 프로필; Stage/Bake와 분리된 런타임 참조 |
 
 Assembly와 namespace는 다음 경계를 유지한다.
 
@@ -55,6 +57,8 @@ Runtime Assembly는 Editor 또는 Test Assembly를 참조하지 않는다. Edito
 - 인터페이스는 `IInteractable`, `IDamageable`, `IStunnable`처럼 `I` 접두사를 사용한다.
 - private 필드와 매개변수는 `camelCase`를 사용한다.
 - Inspector 입력은 public 필드 대신 `[SerializeField] private` 필드를 사용한다.
+  단, `GameVerificationSnapshot`, `PresentationOptions`, `MissionPresentationProfile`처럼 명시적인 직렬화
+  데이터 스키마의 필드는 예외다. 이 데이터 필드로 임무 상태 변경 권한을 노출하지 않는다.
 - 한 GameObject에 하나만 존재해야 하는 컴포넌트는 `[DisallowMultipleComponent]`를 사용한다.
 - 자동 검증이 필요한 동작은 장치 입력을 흉내 내지 않고 공개 게임플레이 메서드를 통해 호출할 수 있게 한다.
 - 임무 상태의 단일 소유자는 `MissionDirector`다. UI, 적, 기믹과 검증 코드는 상태 필드를 직접 덮어쓰지 않는다.
@@ -173,6 +177,11 @@ Runtime의 `Unity.ugui` 참조는 이미 설치된 패키지를 사용하며 버
 배치 Editor 가상 입력 검사는 `EditorInputTestScope` 안에서만 Game View 입력 정책·백그라운드 정책을 바꾸고
 즉시 복원한다. 이는 게임 설정 자산 변경이나 실패 테스트 skip의 대체 수단이 아니다.
 
+M5 이후 HUD와 UI Toolkit은 `MissionUiLayout`의 같은 배율을 사용한다. UI Toolkit은 런타임 복제
+PanelSettings만 조정하며 원본 설정 자산을 덮어쓰지 않는다. 정지·최종 선택·실패·완료에서는 게임
+동작과 늦게 도착한 NORA 행동을 거부한다. 정지 해제 프레임의 입력도 재사용하지 않는다.
+`GameSessionController`가 소유한 시간·음향 정지는 Scene 교체 전에 복원하고, 옵션은 실행 중 메모리에만 둔다.
+
 ## 8. Player 검증 규칙
 
 - Player Verification Pipeline은 프로젝트 UPM 의존성으로 복사하지 않고 Codex 세션 skill을 우선 사용한다.
@@ -185,6 +194,11 @@ Runtime의 `Unity.ugui` 참조는 이미 설치된 패키지를 사용하며 버
 - 검증 공개 표면은 `GameFlowController`의 시작·재시작, `MissionDirector`의 상태·명령,
   `DungeonStageBootstrap`의 `IsReady`·`FailureMessage`·Stage 이벤트와 각 게임플레이 컴포넌트의
   명시적 동작 메서드다.
+- M6 `GameVerificationFacade.Capture`는 필수 서비스·자산·식별자를 실제로 읽고 누락 시 예외로 실패한다.
+  외부 시나리오는 이 계약과 기존 공개 동작, Player 내부 가상 입력만 사용하며 private 상태를 덮어쓰지 않는다.
+- 최종 로컬 후보는 `M6CandidateBuilder`로 외부 사본에서 Windows64 Mono/None으로 빌드한다.
+  Editor·NUnit·TestRunner·검증 하네스가 들어가면 실패한다. 같은 소스의 계측 Player 판정과
+  비계측 후보 EXE의 수동 실행 승인은 서로 다른 증거다.
 - skill 실행의 최종 성공은 도구가 생성한 원본 JSON 판정으로만 보고한다. 로그·프로세스·스크린샷은 보조 증거이며
   실패 판정을 변경하지 않는다. fallback 스모크는 로그 marker, 프로세스 종료 코드와 결과 상태를 함께 확인한다.
 - EditMode·PlayMode 성공만으로 Player 성공을 대체하지 않으며, 자동 Player 성공도 조작감 수동 승인을 대체하지 않는다.

@@ -45,7 +45,7 @@ namespace CodexRemix1.Game
         // 현재 미션 단계와 중계기 상태에 따라 상호작용 가능 여부를 반환합니다.
         public bool CanInteract(GameObject interactor)
         {
-            return !activated && !activating && missionDirector != null &&
+            return !GameSessionController.IsSimulationSuspended && !activated && !activating && missionDirector != null &&
                    missionDirector.Phase == MissionPhase.ActivatingRelays &&
                    !missionDirector.HasFailed;
         }
@@ -62,7 +62,7 @@ namespace CodexRemix1.Game
         // 자동 검증과 연출 콜백이 복구를 즉시 완료하게 합니다.
         public bool CompleteActivation()
         {
-            if (activated || missionDirector == null ||
+            if (GameSessionController.IsSimulationSuspended || activated || missionDirector == null ||
                 missionDirector.Phase != MissionPhase.ActivatingRelays)
                 return false;
 
@@ -75,6 +75,7 @@ namespace CodexRemix1.Game
 
             activated = true;
             SetVisual(activeColor);
+            MissionFeedback.Emit(MissionCue.RelayRestored, transform.position);
             return true;
         }
 

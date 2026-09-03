@@ -85,14 +85,14 @@ MonoBehaviour:
     category: 1
     contentKey: echo.gimmick.emergency_gate
     instanceName: EchoVault_emergency_gate
-    cell: {x: 32, y: 20}
-    localPosition: {x: 36, y: 0, z: 1.5}
+    cell: {x: 20, y: 9}
+    localPosition: {x: 0, y: 0, z: -31.5}
     pitchDegrees: 0
-    yawDegrees: 0
+    yawDegrees: 90
     rollDegrees: 0
     localScale: {x: 1, y: 1, z: 1}
     roomId: 
-    progression: 0.7763158
+    progression: 0.47368422
     tags:
     - echo-vault-m2
     - emergency_gate
@@ -277,4 +277,4 @@ MonoBehaviour:
   transformOverrides: []
   authoringNote: "ECHO VAULT M2: topology\uC640 endpoint\uB294 \uBCF4\uC874\uD558\uACE0
     \uC784\uBB34 Content spawn\uB9CC \uCD94\uAC00"
-  overrideHash: bd363dbad7f4d583db2fb88bdab9b66d67294ce38bad3aa9e5bdb79be34f8d14
+  overrideHash: bc4d00f1bc792fa288480fd14de8c78f0bff85f9bc6a24c6552c14dd90f8a2da

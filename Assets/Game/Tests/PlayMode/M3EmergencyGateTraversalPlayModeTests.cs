@@ -45,7 +45,7 @@ namespace CodexRemix1.Game.Tests.PlayMode
             Assert.Fail("Emergency gate Stage did not become ready.");
         }
 
-        // 닫힌 문이 이동·대시를 막고 NORA 개방 후 실제 입력으로 통과하며 문틀은 정지하는지 검사합니다.
+        // 문 로컬 축으로 폐쇄 양방향 이동·대시 차단과 NORA 개방 후 왕복 통과·고정 문틀을 검사합니다.
         [UnityTest]
         public IEnumerator ClosedGate_BlocksMovementAndDashThenOnlyPanelOpensForTraversal()
         {
@@ -56,21 +56,29 @@ namespace CodexRemix1.Game.Tests.PlayMode
             VaultDoor gate = identity.GetComponent<VaultDoor>();
             Vector3 stablePosition = identity.transform.position;
             Quaternion stableRotation = identity.transform.rotation;
+            Vector3 passageForward = identity.transform.forward;
+            Key forwardKey = MovementKey(passageForward);
+            Key reverseKey = MovementKey(-passageForward);
             Transform pillar = identity.GetComponent<HeroVisualController>().ModelRoot.GetComponentsInChildren<Transform>()
                 .First(part => part.name.StartsWith("Frame_Pillar"));
             Vector3 pillarPosition = pillar.position;
             nora.SetPanelOpen(false);
-            player.TeleportTo(stablePosition + Vector3.back * 1.8f + Vector3.up * 0.2f);
+            player.TeleportTo(stablePosition - passageForward * 1.8f + Vector3.up * 0.2f);
             Physics.SyncTransforms();
-            Assert.That(Physics.Linecast(stablePosition + new Vector3(0f, 0.8f, -1.2f),
-                stablePosition + new Vector3(0f, 0.8f, 1.2f), out RaycastHit hit, ~0, QueryTriggerInteraction.Ignore), Is.True);
+            Vector3 castStart = stablePosition + Vector3.up * 0.8f - passageForward * 1.2f;
+            Vector3 castEnd = stablePosition + Vector3.up * 0.8f + passageForward * 1.2f;
+            Assert.That(Physics.Linecast(castStart, castEnd, out RaycastHit hit, ~0, QueryTriggerInteraction.Ignore), Is.True);
             Assert.That(hit.collider.transform, Is.SameAs(gate.MovingPanel));
-            yield return HoldMovement(Key.W, 0.6f);
-            Assert.That(player.transform.position.z, Is.GreaterThan(stablePosition.z - 1.6f), "Movement input was not processed.");
-            Assert.That(player.transform.position.z, Is.LessThan(stablePosition.z - 0.4f));
-            player.Dash.TryStartDash(Vector3.forward);
-            yield return HoldMovement(Key.W, 0.3f);
-            Assert.That(player.transform.position.z, Is.LessThan(stablePosition.z - 0.4f), "Dash crossed a closed gate.");
+            yield return HoldMovement(forwardKey, 0.6f);
+            Assert.That(Vector3.Dot(player.transform.position - stablePosition, passageForward), Is.GreaterThan(-1.6f), "Movement input was not processed.");
+            Assert.That(Vector3.Dot(player.transform.position - stablePosition, passageForward), Is.LessThan(-0.4f));
+            Assert.That(player.Dash.TryStartDash(passageForward), Is.True);
+            yield return HoldMovement(forwardKey, 0.3f);
+            Assert.That(Vector3.Dot(player.transform.position - stablePosition, passageForward), Is.LessThan(-0.4f), "Dash crossed a closed gate.");
+            player.TeleportTo(stablePosition + passageForward * 1.8f + Vector3.up * 0.2f);
+            yield return HoldMovement(reverseKey, 0.6f);
+            Assert.That(Vector3.Dot(player.transform.position - stablePosition, passageForward), Is.InRange(0.4f, 1.6f),
+                "Reverse movement must reach and stop at the closed panel.");
 
             foreach (DungeonSpawnIdentity relay in bootstrap.ContentBinder.FindByContentKey(EchoVaultStageContract.RelayKey))
                 relay.GetComponent<RelayGimmick>().CompleteActivation();
@@ -94,14 +102,20 @@ namespace CodexRemix1.Game.Tests.PlayMode
             Assert.That(gate.RetractingVisual.GetComponentsInChildren<Renderer>()
                 .Max(renderer => renderer.bounds.max.y), Is.LessThan(stablePosition.y + 3.22f));
             Physics.SyncTransforms();
-            bool stillBlocked = Physics.Linecast(stablePosition + new Vector3(0f, 0.8f, -1.2f),
-                stablePosition + new Vector3(0f, 0.8f, 1.2f), out RaycastHit openHit, ~0, QueryTriggerInteraction.Ignore);
+            // 반대편 차단을 검사한 드론 자신은 열린 통로의 고정 장애물로 계산하지 않습니다.
+            RaycastHit openHit = Physics.RaycastAll(castStart, passageForward, Vector3.Distance(castStart, castEnd),
+                ~0, QueryTriggerInteraction.Ignore).FirstOrDefault(candidate => !candidate.collider.transform.IsChildOf(player.transform));
+            bool stillBlocked = openHit.collider != null;
             Assert.That(stillBlocked, Is.False, openHit.collider != null ? openHit.collider.name : "Open gate clearance");
-            yield return HoldMovement(Key.W, 0.75f);
-            Assert.That(player.transform.position.z, Is.GreaterThan(stablePosition.z + 1.5f),
+            player.TeleportTo(stablePosition - passageForward * 1.8f + Vector3.up * 0.2f);
+            yield return HoldMovement(forwardKey, 0.75f);
+            Assert.That(Vector3.Dot(player.transform.position - stablePosition, passageForward), Is.GreaterThan(1.5f),
                 "Open traversal: panel=" + gate.MovingPanel.position + ", player=" + player.transform.position +
                 ", suppressed=" + player.IsExternalInputSuppressed + ", failed=" + MissionDirector.Instance.HasFailed +
                 ", health=" + player.GetComponent<DamageReceiver>().CurrentHealth);
+            yield return HoldMovement(reverseKey, 1f);
+            Assert.That(Vector3.Dot(player.transform.position - stablePosition, passageForward), Is.LessThan(-1.5f),
+                "Reverse gameplay input must return through the open gate without teleporting.");
         }
 
         // NORA가 없는 상태에서 코어 옆부터 추출구까지 닫힌 문을 우회해 실제 CharacterController로 이동합니다.
@@ -133,7 +147,8 @@ namespace CodexRemix1.Game.Tests.PlayMode
             Physics.SyncTransforms();
             List<Vector2Int> path = FindPhysicalPath(bootstrap, player, start, extraction.cell);
             Assert.That(path.Count, Is.GreaterThan(2));
-            CollectionAssert.DoesNotContain(path, new Vector2Int(32, 20));
+            Vector2Int gateCell = blueprint.spawns.Find(spawn => spawn.spawnId == EchoVaultStageContract.EmergencyGateStableId).cell;
+            CollectionAssert.DoesNotContain(path, gateCell);
             CharacterController controller = player.GetComponent<CharacterController>();
             float movedDistance = 0f;
             foreach (Vector2Int cell in path)
@@ -149,7 +164,7 @@ namespace CodexRemix1.Game.Tests.PlayMode
                 }
                 Assert.That(Vector3.Distance(player.transform.position, target), Is.LessThanOrEqualTo(0.07f), "Blocked at " + cell);
             }
-            Assert.That(movedDistance, Is.GreaterThan(100f));
+            Assert.That(movedDistance, Is.GreaterThan(260f), "The relocated gate's lower-room detour must be physically traversable.");
             Assert.That(Object.FindAnyObjectByType<NoraPresentationDriver>(), Is.Null);
             VaultDoor gate = bootstrap.ContentBinder.FindByStableId(EchoVaultStageContract.EmergencyGateStableId).GetComponent<VaultDoor>();
             Assert.That(gate.IsOpen, Is.False);
@@ -162,6 +177,14 @@ namespace CodexRemix1.Game.Tests.PlayMode
             Assert.That(Object.FindAnyObjectByType<MissionDirector>().Phase, Is.EqualTo(MissionPhase.FinalChoice),
                 "Extraction trigger: player=" + player.transform.position + ", bounds=" + trigger.bounds +
                 ", isTrigger=" + trigger.isTrigger + ", active=" + trigger.enabled + ", failed=" + MissionDirector.Instance.HasFailed);
+        }
+
+        // 회전된 문 통로의 월드 축과 일치하는 실제 Gameplay 이동 키를 선택합니다.
+        private static Key MovementKey(Vector3 direction)
+        {
+            return Mathf.Abs(direction.x) > Mathf.Abs(direction.z)
+                ? (direction.x > 0f ? Key.D : Key.A)
+                : (direction.z > 0f ? Key.W : Key.S);
         }
 
         // 가상 키보드를 사용해 실제 Gameplay/Move와 드론 이동 로직을 지정 시간 동안 실행합니다.

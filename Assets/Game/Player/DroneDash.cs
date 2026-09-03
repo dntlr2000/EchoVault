@@ -28,7 +28,7 @@ namespace CodexRemix1.Game
         // 준비된 상태에서 수평 방향 대시를 시작합니다.
         public bool TryStartDash(Vector3 direction)
         {
-            if (!IsReady)
+            if (!IsReady || GameSessionController.IsSimulationSuspended)
                 return false;
 
             direction.y = 0f;
@@ -38,6 +38,7 @@ namespace CodexRemix1.Game
             dashDirection = direction.normalized;
             dashTimeRemaining = dashDuration;
             cooldownRemaining = cooldown;
+            MissionFeedback.Emit(MissionCue.Dash, transform.position, transform.position + dashDirection * dashSpeed * dashDuration);
             return true;
         }
 
