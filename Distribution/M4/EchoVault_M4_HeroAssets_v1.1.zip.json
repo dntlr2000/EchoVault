@@ -1,0 +1,367 @@
+{
+  "schemaVersion": 1,
+  "collection": "ECHO VAULT M4",
+  "version": "v1.1",
+  "generatedAtUtc": "2026-09-03T10:27:33.9571836Z",
+  "archive": "EchoVault_M4_HeroAssets_v1.1.zip",
+  "bytes": 1204352,
+  "sha256": "0448d34980408530bb46dd025a5c4b04acafadb4d310d0d129109047cae629ae",
+  "fileCount": 71,
+  "files": [
+    {
+      "path": "FBX/DataCache.fbx",
+      "bytes": 120076,
+      "sha256": "dbe26e47127910dd8c39ec90238becbebd33fc2d86ef21b8050c39c6b2b2172b"
+    },
+    {
+      "path": "FBX/EchoCore.fbx",
+      "bytes": 136012,
+      "sha256": "11231e4a9237f3741cd3f355a6820cdcd883d187b365e9059ada6f9ec7922f64"
+    },
+    {
+      "path": "FBX/EmergencyGate.fbx",
+      "bytes": 348284,
+      "sha256": "b6b5d81d79d7642e0dfd6165b40790154757781c4db2f355bb93d7efd40a2ee7"
+    },
+    {
+      "path": "FBX/manifest.json",
+      "bytes": 5701,
+      "sha256": "40764f954eec77da51cb0a50a3e4cc8d7f33f50cb3bf1d4e87956a49ef8a0ce5"
+    },
+    {
+      "path": "FBX/PlayerDrone.fbx",
+      "bytes": 412796,
+      "sha256": "61fe170a08ab4ddff8ad3be6aa78ac047049fc279f48b613a5fdaad21b43b3d6"
+    },
+    {
+      "path": "FBX/PowerCell.fbx",
+      "bytes": 190380,
+      "sha256": "c75f4cb61b5b860397fe30c3c3f587b9de2e2116ff883e4da83f4ac412bea297"
+    },
+    {
+      "path": "FBX/PowerRelay.fbx",
+      "bytes": 219884,
+      "sha256": "379b25e41998db67e552a2ee98467a61df0220d1a83aba0ddd0c823c94e823f1"
+    },
+    {
+      "path": "FBX/README_KO.md",
+      "bytes": 4281,
+      "sha256": "686f085755e860a3395b5d49e1ec06525ce16fc93ff75596c78fe466e05a01d7"
+    },
+    {
+      "path": "FBX/SecurityTurret.fbx",
+      "bytes": 153708,
+      "sha256": "a8a1fe66a2317664b094dc0937e2d6d05bde1e9e52fef654a9ff1b77c3892aa9"
+    },
+    {
+      "path": "Unity/Assets/Game/Art/M4/Materials.meta",
+      "bytes": 172,
+      "sha256": "5a5875dcb10667b4d90e21bf77c369d7cb1e5003b80bc7b099a23d6b3b38d943"
+    },
+    {
+      "path": "Unity/Assets/Game/Art/M4/Models.meta",
+      "bytes": 172,
+      "sha256": "635c47dce23fdbe811296cb4b97fffda979990c3e60392740fcd2a0d7ad2d1ea"
+    },
+    {
+      "path": "Unity/Assets/Game/Art/M4/source-manifest.json",
+      "bytes": 5674,
+      "sha256": "da43906904aa44293af87b2b8930608376003edd61c4c49c4e2573f184150d0f"
+    },
+    {
+      "path": "Unity/Assets/Game/Art/M4/source-manifest.json.meta",
+      "bytes": 158,
+      "sha256": "fb8045a83c31ff352573c8fe32e436ce969014e2464debc6728ac06c542a9e43"
+    },
+    {
+      "path": "Unity/Assets/Game/Art/M4/unity-import-report.json",
+      "bytes": 6187,
+      "sha256": "7b38bb3eb1999f93b10b48f13a095d09843371d1c183a843a0695ac0f660abb3"
+    },
+    {
+      "path": "Unity/Assets/Game/Art/M4/unity-import-report.json.meta",
+      "bytes": 158,
+      "sha256": "648b58dcb7ed77e0409d4ad2ee550fc2a18df93ae624dc15e16788830614cb89"
+    },
+    {
+      "path": "Unity/Assets/Game/Art/M4/Materials/M4_Armor.mat",
+      "bytes": 3850,
+      "sha256": "15548b760ea54f7ec607254270e022aec30548f3738187940d33ebf6e1e9b62c"
+    },
+    {
+      "path": "Unity/Assets/Game/Art/M4/Materials/M4_Armor.mat.meta",
+      "bytes": 188,
+      "sha256": "ab9e84f261bf2849ace5bf769e6f50dc7cadb9446cc340a5789eeb58629e883a"
+    },
+    {
+      "path": "Unity/Assets/Game/Art/M4/Materials/M4_Brass.mat",
+      "bytes": 3853,
+      "sha256": "5afa4eb37f4ccb6a615658248ad38026df7cfd119000e483de847c05413c7aeb"
+    },
+    {
+      "path": "Unity/Assets/Game/Art/M4/Materials/M4_Brass.mat.meta",
+      "bytes": 188,
+      "sha256": "31a797385ac1fe72312d69f70777fa823a6acf271125448a7a2f9cd764706d9a"
+    },
+    {
+      "path": "Unity/Assets/Game/Art/M4/Materials/M4_Caution.mat",
+      "bytes": 3849,
+      "sha256": "38b21db75f0675482380bc54a7540aa2b1a132b016a1ed342ba4dcefe09504b8"
+    },
+    {
+      "path": "Unity/Assets/Game/Art/M4/Materials/M4_Caution.mat.meta",
+      "bytes": 188,
+      "sha256": "84ad98d22edbefda6214b2c033d458ec1f1bdacfa2c9d8e8e6a4d1c2f562159e"
+    },
+    {
+      "path": "Unity/Assets/Game/Art/M4/Materials/M4_Ceramic.mat",
+      "bytes": 3835,
+      "sha256": "5897128ea283f52dc4cdbd0dacdf2e0b7dca043c43acce06ad1499be373acc12"
+    },
+    {
+      "path": "Unity/Assets/Game/Art/M4/Materials/M4_Ceramic.mat.meta",
+      "bytes": 188,
+      "sha256": "009815e93ecdf6eda0a241a1034be7a5e7be1b8a507d06477dc9dcc408cf0284"
+    },
+    {
+      "path": "Unity/Assets/Game/Art/M4/Materials/M4_Emit_Amber.mat",
+      "bytes": 3848,
+      "sha256": "2fa944a8313b93bf39cc4b2fe824439a372e734212306d14836977c9f4123bdf"
+    },
+    {
+      "path": "Unity/Assets/Game/Art/M4/Materials/M4_Emit_Amber.mat.meta",
+      "bytes": 188,
+      "sha256": "3f800bfa39c9e6897b074544916176a8e47b52c2816e20e6be2634c6ae2607a6"
+    },
+    {
+      "path": "Unity/Assets/Game/Art/M4/Materials/M4_Emit_Cyan.mat",
+      "bytes": 3861,
+      "sha256": "e036b218148de4cdb259b219b13bd4fd813b102337ae128060d9b90441dbf227"
+    },
+    {
+      "path": "Unity/Assets/Game/Art/M4/Materials/M4_Emit_Cyan.mat.meta",
+      "bytes": 188,
+      "sha256": "0c7d5b380b2228df9c8f15a1d9e7563e5f5823a5526259d1eb00635f0e9856a9"
+    },
+    {
+      "path": "Unity/Assets/Game/Art/M4/Materials/M4_Emit_Red.mat",
+      "bytes": 3851,
+      "sha256": "b635b24ce1f223e24b30c293a4f5c0b6ce341adff7f7aa900eba5da721ed6f09"
+    },
+    {
+      "path": "Unity/Assets/Game/Art/M4/Materials/M4_Emit_Red.mat.meta",
+      "bytes": 188,
+      "sha256": "76eecd98bc354abe1912310374cfbbed7f536b1fa96dd349c5811fcad796fa9d"
+    },
+    {
+      "path": "Unity/Assets/Game/Art/M4/Materials/M4_Emit_Violet.mat",
+      "bytes": 3852,
+      "sha256": "eb33c3dbfee7138d52ef46faac979e6a4f56f8c734c9480f90f79cae57ac8213"
+    },
+    {
+      "path": "Unity/Assets/Game/Art/M4/Materials/M4_Emit_Violet.mat.meta",
+      "bytes": 188,
+      "sha256": "d145179ee56a5c2ca793b80f7c745b8e063d98a2bd151b2ae741e62052465835"
+    },
+    {
+      "path": "Unity/Assets/Game/Art/M4/Materials/M4_Emit_White.mat",
+      "bytes": 3850,
+      "sha256": "b5386e0b86e04123f4869b3b3fa6edf5aa2fd471bf2e4846336c4d05485e8929"
+    },
+    {
+      "path": "Unity/Assets/Game/Art/M4/Materials/M4_Emit_White.mat.meta",
+      "bytes": 188,
+      "sha256": "c39ab294776455c0892bb136823f1d57672ad18a50bd964e0e68f9215e013aff"
+    },
+    {
+      "path": "Unity/Assets/Game/Art/M4/Materials/M4_Rubber.mat",
+      "bytes": 3840,
+      "sha256": "e56c5d1876c76836230e0dedaf7c07e76797740350fa520a3fb52c85fcbe7659"
+    },
+    {
+      "path": "Unity/Assets/Game/Art/M4/Materials/M4_Rubber.mat.meta",
+      "bytes": 188,
+      "sha256": "12d46ef947d13d18b3e03e0c4c67e52356b39707cd80f8e7ba3b489e112f9d83"
+    },
+    {
+      "path": "Unity/Assets/Game/Art/M4/Materials/M4_Titanium.mat",
+      "bytes": 3842,
+      "sha256": "b2ce04d3521e6f374902eadf5012a6390c42bd275e3111f21c345ea09d3c623f"
+    },
+    {
+      "path": "Unity/Assets/Game/Art/M4/Materials/M4_Titanium.mat.meta",
+      "bytes": 188,
+      "sha256": "fb60766de21ca3a5fe2a10a3a8411b65db888f1537bff2a16412127dd1760e0f"
+    },
+    {
+      "path": "Unity/Assets/Game/Art/M4/Models/DataCache.fbx",
+      "bytes": 120076,
+      "sha256": "dbe26e47127910dd8c39ec90238becbebd33fc2d86ef21b8050c39c6b2b2172b"
+    },
+    {
+      "path": "Unity/Assets/Game/Art/M4/Models/DataCache.fbx.meta",
+      "bytes": 5034,
+      "sha256": "91e77fe2182faeef3f0104e36ed62872b3a925634a00c8d57ef4d646568d9950"
+    },
+    {
+      "path": "Unity/Assets/Game/Art/M4/Models/EchoCore.fbx",
+      "bytes": 136012,
+      "sha256": "11231e4a9237f3741cd3f355a6820cdcd883d187b365e9059ada6f9ec7922f64"
+    },
+    {
+      "path": "Unity/Assets/Game/Art/M4/Models/EchoCore.fbx.meta",
+      "bytes": 5034,
+      "sha256": "e9c9703cb2e1588e6274eb8fc1d5b3a09c2be45072cc474a8343e49ac2337a77"
+    },
+    {
+      "path": "Unity/Assets/Game/Art/M4/Models/EmergencyGate.fbx",
+      "bytes": 348284,
+      "sha256": "b6b5d81d79d7642e0dfd6165b40790154757781c4db2f355bb93d7efd40a2ee7"
+    },
+    {
+      "path": "Unity/Assets/Game/Art/M4/Models/EmergencyGate.fbx.meta",
+      "bytes": 5034,
+      "sha256": "06d19ffd139acce48e4907627e98877b99f75a4a10bcab3b7239d0cd9e5f4e6a"
+    },
+    {
+      "path": "Unity/Assets/Game/Art/M4/Models/PlayerDrone.fbx",
+      "bytes": 412796,
+      "sha256": "61fe170a08ab4ddff8ad3be6aa78ac047049fc279f48b613a5fdaad21b43b3d6"
+    },
+    {
+      "path": "Unity/Assets/Game/Art/M4/Models/PlayerDrone.fbx.meta",
+      "bytes": 5034,
+      "sha256": "888db008756cadcd05849237cc621558149147473758c3a19f2007afd9b135ad"
+    },
+    {
+      "path": "Unity/Assets/Game/Art/M4/Models/PowerCell.fbx",
+      "bytes": 190380,
+      "sha256": "c75f4cb61b5b860397fe30c3c3f587b9de2e2116ff883e4da83f4ac412bea297"
+    },
+    {
+      "path": "Unity/Assets/Game/Art/M4/Models/PowerCell.fbx.meta",
+      "bytes": 5034,
+      "sha256": "fdb0b5b466f037aad33f4c6d6de4299c78f914d871f3faff1707b40597f83dd4"
+    },
+    {
+      "path": "Unity/Assets/Game/Art/M4/Models/PowerRelay.fbx",
+      "bytes": 219884,
+      "sha256": "379b25e41998db67e552a2ee98467a61df0220d1a83aba0ddd0c823c94e823f1"
+    },
+    {
+      "path": "Unity/Assets/Game/Art/M4/Models/PowerRelay.fbx.meta",
+      "bytes": 5034,
+      "sha256": "4cc01d9fd600a3b1376dbe24d673f6491ede7fab4f633107109c698ab50ae6d7"
+    },
+    {
+      "path": "Unity/Assets/Game/Art/M4/Models/SecurityTurret.fbx",
+      "bytes": 153708,
+      "sha256": "a8a1fe66a2317664b094dc0937e2d6d05bde1e9e52fef654a9ff1b77c3892aa9"
+    },
+    {
+      "path": "Unity/Assets/Game/Art/M4/Models/SecurityTurret.fbx.meta",
+      "bytes": 5034,
+      "sha256": "fd6db155eaeff8a532e47b58903be577b8d9043294577885965d368e67169040"
+    },
+    {
+      "path": "Unity/Assets/Game/Resources/HeroAssets/M4/M4_DataCache.prefab",
+      "bytes": 2453,
+      "sha256": "ce7f444d69aae145f82e97335197ceaa842008e7597666dbd4cf4d484e6356e3"
+    },
+    {
+      "path": "Unity/Assets/Game/Resources/HeroAssets/M4/M4_DataCache.prefab.meta",
+      "bytes": 154,
+      "sha256": "37303aa787e06b3bdb7b8cf54d7a565fc5e9d00706ca571d8a15eaea30cba94c"
+    },
+    {
+      "path": "Unity/Assets/Game/Resources/HeroAssets/M4/M4_EchoCore.prefab",
+      "bytes": 2452,
+      "sha256": "e15a4522dedafaf512475d90b44e3878f160981a56b27b8845b1262afec29580"
+    },
+    {
+      "path": "Unity/Assets/Game/Resources/HeroAssets/M4/M4_EchoCore.prefab.meta",
+      "bytes": 154,
+      "sha256": "dd00f719c37d3c8e013499954c216382d595efb548260894229170ed78b53fd2"
+    },
+    {
+      "path": "Unity/Assets/Game/Resources/HeroAssets/M4/M4_EmergencyGate.prefab",
+      "bytes": 5352,
+      "sha256": "51beaa1cfb1920b6138c3f594a5da0e46279af4d8fb2ee291a8a054cae460e8f"
+    },
+    {
+      "path": "Unity/Assets/Game/Resources/HeroAssets/M4/M4_EmergencyGate.prefab.meta",
+      "bytes": 154,
+      "sha256": "69669dd9ffb621221581a4defa87a3e2db2032918d94b20f147a96e671507662"
+    },
+    {
+      "path": "Unity/Assets/Game/Resources/HeroAssets/M4/M4_PlayerDrone.prefab",
+      "bytes": 2454,
+      "sha256": "1b620877cb2e03d92ce37e691a6e40a60b3be5f014c3735a0886f12300b93c1d"
+    },
+    {
+      "path": "Unity/Assets/Game/Resources/HeroAssets/M4/M4_PlayerDrone.prefab.meta",
+      "bytes": 154,
+      "sha256": "0713e89a9f15351766431282238185b6c78ae562ef88530c70d6e44405e12934"
+    },
+    {
+      "path": "Unity/Assets/Game/Resources/HeroAssets/M4/M4_PowerCell.prefab",
+      "bytes": 2453,
+      "sha256": "7def19dae360e28c42cd132967bfc98f9235e5b2f00729352cb4ed476e58f650"
+    },
+    {
+      "path": "Unity/Assets/Game/Resources/HeroAssets/M4/M4_PowerCell.prefab.meta",
+      "bytes": 154,
+      "sha256": "d450ca0b44b4c5c8752767f551e92cb82bbb230436f2cbb1d4b60b2c88809f69"
+    },
+    {
+      "path": "Unity/Assets/Game/Resources/HeroAssets/M4/M4_PowerRelay.prefab",
+      "bytes": 2454,
+      "sha256": "b65503a9eac35c702fdad3a7d705686d009f4abbbf326ba6ab6a13b85ada798f"
+    },
+    {
+      "path": "Unity/Assets/Game/Resources/HeroAssets/M4/M4_PowerRelay.prefab.meta",
+      "bytes": 154,
+      "sha256": "25e0472d60caf480911b2658a379e623a1524a527aca0191aa5043b562de0061"
+    },
+    {
+      "path": "Unity/Assets/Game/Resources/HeroAssets/M4/M4_SecurityTurret.prefab",
+      "bytes": 2458,
+      "sha256": "2de537883a0d2696096b83bb8d2cd37592931a1144b1acc4d8f090f4ae7ee071"
+    },
+    {
+      "path": "Unity/Assets/Game/Resources/HeroAssets/M4/M4_SecurityTurret.prefab.meta",
+      "bytes": 154,
+      "sha256": "f5edc42f7dbd79c87a5bd49bb483db2da9d4a1bf5696a222da9728be3d3c9037"
+    },
+    {
+      "path": "Unity/Assets/Game/Art/M4.meta",
+      "bytes": 172,
+      "sha256": "6d91172e03d0d5b022af794efb948d6f4d9b83ac54776d4142d876de97e10641"
+    },
+    {
+      "path": "Unity/Assets/Game/Resources/HeroAssets/M4.meta",
+      "bytes": 172,
+      "sha256": "d25211347fa29e1636774ff2efaf18bca5314e3e4c37d2a72d686c69f3dd6d6d"
+    },
+    {
+      "path": "Unity/Assets/Game/Editor/M4HeroModelPostprocessor.cs",
+      "bytes": 3954,
+      "sha256": "df6bf7759326114f965d74a4776d8a7ff7fce56d3f284b214df488f1e5d93075"
+    },
+    {
+      "path": "Unity/Assets/Game/Editor/M4HeroModelPostprocessor.cs.meta",
+      "bytes": 59,
+      "sha256": "2c0269ffdb041488dd2c4d102a21808d9d8f608da0a19d18634fb813fae402b9"
+    },
+    {
+      "path": "Unity/Assets/Game/Scenes/M4_HeroAssetGallery.unity",
+      "bytes": 28184,
+      "sha256": "947fce6b2ffe8ea48d6b6bcfd37e366a95520566215ead07d826d5dd4983fb58"
+    },
+    {
+      "path": "Unity/Assets/Game/Scenes/M4_HeroAssetGallery.unity.meta",
+      "bytes": 155,
+      "sha256": "29d11f5f8f5d0f9bde582dfecfab26d00b7ae58dfee839cee759c48eb86857b4"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "name": "CodexRemix1.Game.EditModeTests",
+  "rootNamespace": "CodexRemix1.Game.Tests.EditMode",
+  "references": [
+    "AiCharacterKit.Core",
+    "AiCharacterKit.Unity",
+    "CodexRemix1.Game.Runtime",
+    "RogueDungeonLab.Runtime",
+    "Unity.InputSystem"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [
+    "UNITY_INCLUDE_TESTS"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

@@ -1,0 +1,280 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c67cf908a82499c8e3b5356d4fe4f32, type: 3}
+  m_Name: EchoVault_M2_Overrides
+  m_EditorClassIdentifier: RogueDungeonLab.Runtime::RogueDungeonLab.DungeonStageOverrides
+  formatVersion: 1
+  baseBlueprint: {fileID: 11400000, guid: ddf6691147845e34a8f56fb44a3c92c4, type: 2}
+  baseBlueprintHash: b9bdb97495d4106c65166cfe3e2edab8531eff8f5c937957739aac7aca25240f
+  disabledSpawns: []
+  addedSpawns:
+  - spawnId: override:v1:echo-vault-relay-a
+    category: 1
+    contentKey: echo.gimmick.relay
+    instanceName: EchoVault_relay_a
+    cell: {x: 22, y: 28}
+    localPosition: {x: 6, y: 0, z: 25.5}
+    pitchDegrees: 0
+    yawDegrees: 0
+    rollDegrees: 0
+    localScale: {x: 1, y: 1, z: 1}
+    roomId: stable-v2:room:5
+    progression: 0.7763158
+    tags:
+    - echo-vault-m2
+    - relay_a
+    variantSeed: 1174940722
+  - spawnId: override:v1:echo-vault-relay-b
+    category: 1
+    contentKey: echo.gimmick.relay
+    instanceName: EchoVault_relay_b
+    cell: {x: 36, y: 15}
+    localPosition: {x: 48, y: 0, z: -13.5}
+    pitchDegrees: 0
+    yawDegrees: 180
+    rollDegrees: 0
+    localScale: {x: 1, y: 1, z: 1}
+    roomId: stable-v2:room:8
+    progression: 0.7631579
+    tags:
+    - echo-vault-m2
+    - relay_b
+    variantSeed: 1158163103
+  - spawnId: override:v1:echo-vault-vault-core
+    category: 1
+    contentKey: echo.gimmick.vault_core
+    instanceName: EchoVault_vault_core
+    cell: {x: 33, y: 32}
+    localPosition: {x: 39, y: 0, z: 37.5}
+    pitchDegrees: 0
+    yawDegrees: 0
+    rollDegrees: 0
+    localScale: {x: 1, y: 1, z: 1}
+    roomId: stable-v2:room:7
+    progression: 0.94736844
+    tags:
+    - echo-vault-m2
+    - vault_core
+    variantSeed: 929212383
+  - spawnId: override:v1:echo-vault-extraction
+    category: 1
+    contentKey: echo.gimmick.extraction
+    instanceName: EchoVault_extraction
+    cell: {x: 14, y: 26}
+    localPosition: {x: -18, y: 0, z: 19.5}
+    pitchDegrees: 0
+    yawDegrees: 0
+    rollDegrees: 0
+    localScale: {x: 1, y: 1, z: 1}
+    roomId: stable-v2:room:0
+    progression: 0.013157895
+    tags:
+    - echo-vault-m2
+    - extraction
+    variantSeed: 1654285632
+  - spawnId: override:v1:echo-vault-emergency-gate
+    category: 1
+    contentKey: echo.gimmick.emergency_gate
+    instanceName: EchoVault_emergency_gate
+    cell: {x: 32, y: 20}
+    localPosition: {x: 36, y: 0, z: 1.5}
+    pitchDegrees: 0
+    yawDegrees: 0
+    rollDegrees: 0
+    localScale: {x: 1, y: 1, z: 1}
+    roomId: 
+    progression: 0.7763158
+    tags:
+    - echo-vault-m2
+    - emergency_gate
+    variantSeed: 110553504
+  - spawnId: override:v1:echo-vault-laser-grid-a
+    category: 1
+    contentKey: echo.gimmick.laser_grid
+    instanceName: EchoVault_laser_grid_a
+    cell: {x: 23, y: 14}
+    localPosition: {x: 9, y: 0, z: -16.5}
+    pitchDegrees: 0
+    yawDegrees: 0
+    rollDegrees: 0
+    localScale: {x: 1, y: 1, z: 1}
+    roomId: 
+    progression: 0.57894737
+    tags:
+    - echo-vault-m2
+    - laser_grid_a
+    variantSeed: 726501325
+  - spawnId: override:v1:echo-vault-laser-grid-b
+    category: 1
+    contentKey: echo.gimmick.laser_grid
+    instanceName: EchoVault_laser_grid_b
+    cell: {x: 23, y: 13}
+    localPosition: {x: 9, y: 0, z: -19.5}
+    pitchDegrees: 0
+    yawDegrees: 0
+    rollDegrees: 0
+    localScale: {x: 1, y: 1, z: 1}
+    roomId: 
+    progression: 0.56578946
+    tags:
+    - echo-vault-m2
+    - laser_grid_b
+    variantSeed: 676168468
+  - spawnId: override:v1:echo-vault-turret-relay-a
+    category: 2
+    contentKey: echo.enemy.turret
+    instanceName: EchoVault_turret_relay_a
+    cell: {x: 23, y: 28}
+    localPosition: {x: 9, y: 0, z: 25.5}
+    pitchDegrees: 0
+    yawDegrees: 45
+    rollDegrees: 0
+    localScale: {x: 1, y: 1, z: 1}
+    roomId: stable-v2:room:5
+    progression: 0.7631579
+    tags:
+    - echo-vault-m2
+    - turret_relay_a
+    variantSeed: 364093729
+  - spawnId: override:v1:echo-vault-turret-relay-b
+    category: 2
+    contentKey: echo.enemy.turret
+    instanceName: EchoVault_turret_relay_b
+    cell: {x: 35, y: 15}
+    localPosition: {x: 45, y: 0, z: -13.5}
+    pitchDegrees: 0
+    yawDegrees: 315
+    rollDegrees: 0
+    localScale: {x: 1, y: 1, z: 1}
+    roomId: stable-v2:room:8
+    progression: 0.75
+    tags:
+    - echo-vault-m2
+    - turret_relay_b
+    variantSeed: 313760872
+  - spawnId: override:v1:echo-vault-turret-vault
+    category: 2
+    contentKey: echo.enemy.turret
+    instanceName: EchoVault_turret_vault
+    cell: {x: 31, y: 32}
+    localPosition: {x: 33, y: 0, z: 37.5}
+    pitchDegrees: 0
+    yawDegrees: 180
+    rollDegrees: 0
+    localScale: {x: 1, y: 1, z: 1}
+    roomId: stable-v2:room:7
+    progression: 0.94736844
+    tags:
+    - echo-vault-m2
+    - turret_vault
+    variantSeed: 1200787516
+  - spawnId: override:v1:echo-vault-patrol-orb-hub
+    category: 2
+    contentKey: echo.enemy.patrol_orb
+    instanceName: EchoVault_patrol_orb_hub
+    cell: {x: 8, y: 9}
+    localPosition: {x: -36, y: 0, z: -31.5}
+    pitchDegrees: 0
+    yawDegrees: 0
+    rollDegrees: 0
+    localScale: {x: 1, y: 1, z: 1}
+    roomId: stable-v2:room:2
+    progression: 0.31578946
+    tags:
+    - echo-vault-m2
+    - patrol_orb_hub
+    variantSeed: 1340021481
+  - spawnId: override:v1:echo-vault-patrol-orb-support
+    category: 2
+    contentKey: echo.enemy.patrol_orb
+    instanceName: EchoVault_patrol_orb_support
+    cell: {x: 23, y: 20}
+    localPosition: {x: 9, y: 0, z: 1.5}
+    pitchDegrees: 0
+    yawDegrees: 90
+    rollDegrees: 0
+    localScale: {x: 1, y: 1, z: 1}
+    roomId: stable-v2:room:1
+    progression: 0.65789473
+    tags:
+    - echo-vault-m2
+    - patrol_orb_support
+    variantSeed: 538230465
+  - spawnId: override:v1:echo-vault-power-cell-relay-a
+    category: 3
+    contentKey: echo.destructible.power_cell
+    instanceName: EchoVault_power_cell_relay_a
+    cell: {x: 21, y: 28}
+    localPosition: {x: 3, y: 0, z: 25.5}
+    pitchDegrees: 0
+    yawDegrees: 0
+    rollDegrees: 0
+    localScale: {x: 1, y: 1, z: 1}
+    roomId: stable-v2:room:5
+    progression: 0.7894737
+    tags:
+    - echo-vault-m2
+    - power_cell_relay_a
+    variantSeed: 1191045313
+  - spawnId: override:v1:echo-vault-power-cell-relay-b
+    category: 3
+    contentKey: echo.destructible.power_cell
+    instanceName: EchoVault_power_cell_relay_b
+    cell: {x: 37, y: 15}
+    localPosition: {x: 51, y: 0, z: -13.5}
+    pitchDegrees: 0
+    yawDegrees: 0
+    rollDegrees: 0
+    localScale: {x: 1, y: 1, z: 1}
+    roomId: stable-v2:room:8
+    progression: 0.7763158
+    tags:
+    - echo-vault-m2
+    - power_cell_relay_b
+    variantSeed: 1140712456
+  - spawnId: override:v1:echo-vault-power-cell-support
+    category: 3
+    contentKey: echo.destructible.power_cell
+    instanceName: EchoVault_power_cell_support
+    cell: {x: 23, y: 21}
+    localPosition: {x: 9, y: 0, z: 4.5}
+    pitchDegrees: 0
+    yawDegrees: 0
+    rollDegrees: 0
+    localScale: {x: 1, y: 1, z: 1}
+    roomId: stable-v2:room:1
+    progression: 0.67105263
+    tags:
+    - echo-vault-m2
+    - power_cell_support
+    variantSeed: 1512138463
+  - spawnId: override:v1:echo-vault-data-cache
+    category: 4
+    contentKey: echo.prop.data_cache
+    instanceName: EchoVault_data_cache
+    cell: {x: 7, y: 26}
+    localPosition: {x: -39, y: 0, z: 19.5}
+    pitchDegrees: 0
+    yawDegrees: 180
+    rollDegrees: 0
+    localScale: {x: 1, y: 1, z: 1}
+    roomId: stable-v2:room:3
+    progression: 0.078947365
+    tags:
+    - echo-vault-m2
+    - data_cache
+    variantSeed: 78147308
+  contentOverrides: []
+  transformOverrides: []
+  authoringNote: "ECHO VAULT M2: topology\uC640 endpoint\uB294 \uBCF4\uC874\uD558\uACE0
+    \uC784\uBB34 Content spawn\uB9CC \uCD94\uAC00"
+  overrideHash: bd363dbad7f4d583db2fb88bdab9b66d67294ce38bad3aa9e5bdb79be34f8d14

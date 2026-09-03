@@ -1,0 +1,2023 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e867abbd74d8e64ca4fa66e6808db08, type: 3}
+  m_Name: EchoVault_M2_Blueprint
+  m_EditorClassIdentifier: RogueDungeonLab.Runtime::RogueDungeonLab.DungeonBlueprintAsset
+  blueprint:
+    formatVersion: 1
+    generatorVersion: 2
+    seed: 1124437154
+    recipeHash: 16b088db368ae8f8fe408554485e06e940e0a4c48e04a01431fbb446799f63e7
+    catalogPlanningHash: 26bb0ffa1feac6845846d9275fbb75536df66cc2faeeb1fc27d10d1a22cf9c2c
+    blueprintHash: b9bdb97495d4106c65166cfe3e2edab8531eff8f5c937957739aac7aca25240f
+    createdUtcTicks: 639239595127398202
+    authoringNote: "ECHO VAULT M2 \uB300\uD45C \uC784\uBB34 \xB7 \uD604\uC7AC Recipe\uC758
+      \uC9C0\uC815 \uC2DC\uB4DC \xB7 \uBAA9\uD45C \uBC29 10 \xB7 \uACF5\uAC04 \uC810\uC218
+      710 \xB7 seed 1124437154"
+    grid:
+      width: 41
+      depth: 40
+      cellSize: 3
+      wallHeight: 3.01
+    cells:
+    - coordinate: {x: 4, y: 23}
+      flags: 1
+      roomId: stable-v2:room:3
+      distanceFromEntrance: 12
+    - coordinate: {x: 4, y: 24}
+      flags: 1
+      roomId: stable-v2:room:3
+      distanceFromEntrance: 11
+    - coordinate: {x: 4, y: 25}
+      flags: 1
+      roomId: stable-v2:room:3
+      distanceFromEntrance: 10
+    - coordinate: {x: 4, y: 26}
+      flags: 1
+      roomId: stable-v2:room:3
+      distanceFromEntrance: 9
+    - coordinate: {x: 4, y: 27}
+      flags: 1
+      roomId: stable-v2:room:3
+      distanceFromEntrance: 10
+    - coordinate: {x: 4, y: 28}
+      flags: 1
+      roomId: stable-v2:room:3
+      distanceFromEntrance: 11
+    - coordinate: {x: 5, y: 23}
+      flags: 1
+      roomId: stable-v2:room:3
+      distanceFromEntrance: 11
+    - coordinate: {x: 5, y: 24}
+      flags: 1
+      roomId: stable-v2:room:3
+      distanceFromEntrance: 10
+    - coordinate: {x: 5, y: 25}
+      flags: 1
+      roomId: stable-v2:room:3
+      distanceFromEntrance: 9
+    - coordinate: {x: 5, y: 26}
+      flags: 1
+      roomId: stable-v2:room:3
+      distanceFromEntrance: 8
+    - coordinate: {x: 5, y: 27}
+      flags: 1
+      roomId: stable-v2:room:3
+      distanceFromEntrance: 9
+    - coordinate: {x: 5, y: 28}
+      flags: 1
+      roomId: stable-v2:room:3
+      distanceFromEntrance: 10
+    - coordinate: {x: 6, y: 6}
+      flags: 1
+      roomId: stable-v2:room:2
+      distanceFromEntrance: 29
+    - coordinate: {x: 6, y: 7}
+      flags: 1
+      roomId: stable-v2:room:2
+      distanceFromEntrance: 28
+    - coordinate: {x: 6, y: 8}
+      flags: 1
+      roomId: stable-v2:room:2
+      distanceFromEntrance: 27
+    - coordinate: {x: 6, y: 9}
+      flags: 1
+      roomId: stable-v2:room:2
+      distanceFromEntrance: 26
+    - coordinate: {x: 6, y: 10}
+      flags: 1
+      roomId: stable-v2:room:2
+      distanceFromEntrance: 25
+    - coordinate: {x: 6, y: 11}
+      flags: 1
+      roomId: stable-v2:room:2
+      distanceFromEntrance: 24
+    - coordinate: {x: 6, y: 12}
+      flags: 1
+      roomId: stable-v2:room:2
+      distanceFromEntrance: 23
+    - coordinate: {x: 6, y: 23}
+      flags: 1
+      roomId: stable-v2:room:3
+      distanceFromEntrance: 10
+    - coordinate: {x: 6, y: 24}
+      flags: 1
+      roomId: stable-v2:room:3
+      distanceFromEntrance: 9
+    - coordinate: {x: 6, y: 25}
+      flags: 1
+      roomId: stable-v2:room:3
+      distanceFromEntrance: 8
+    - coordinate: {x: 6, y: 26}
+      flags: 1
+      roomId: stable-v2:room:3
+      distanceFromEntrance: 7
+    - coordinate: {x: 6, y: 27}
+      flags: 1
+      roomId: stable-v2:room:3
+      distanceFromEntrance: 8
+    - coordinate: {x: 6, y: 28}
+      flags: 1
+      roomId: stable-v2:room:3
+      distanceFromEntrance: 9
+    - coordinate: {x: 7, y: 6}
+      flags: 1
+      roomId: stable-v2:room:2
+      distanceFromEntrance: 28
+    - coordinate: {x: 7, y: 7}
+      flags: 1
+      roomId: stable-v2:room:2
+      distanceFromEntrance: 27
+    - coordinate: {x: 7, y: 8}
+      flags: 1
+      roomId: stable-v2:room:2
+      distanceFromEntrance: 26
+    - coordinate: {x: 7, y: 9}
+      flags: 1
+      roomId: stable-v2:room:2
+      distanceFromEntrance: 25
+    - coordinate: {x: 7, y: 10}
+      flags: 1
+      roomId: stable-v2:room:2
+      distanceFromEntrance: 24
+    - coordinate: {x: 7, y: 11}
+      flags: 1
+      roomId: stable-v2:room:2
+      distanceFromEntrance: 23
+    - coordinate: {x: 7, y: 12}
+      flags: 1
+      roomId: stable-v2:room:2
+      distanceFromEntrance: 22
+    - coordinate: {x: 7, y: 17}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 15
+    - coordinate: {x: 7, y: 18}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 14
+    - coordinate: {x: 7, y: 19}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 13
+    - coordinate: {x: 7, y: 20}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 12
+    - coordinate: {x: 7, y: 21}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 11
+    - coordinate: {x: 7, y: 22}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 10
+    - coordinate: {x: 7, y: 23}
+      flags: 1
+      roomId: stable-v2:room:3
+      distanceFromEntrance: 9
+    - coordinate: {x: 7, y: 24}
+      flags: 1
+      roomId: stable-v2:room:3
+      distanceFromEntrance: 8
+    - coordinate: {x: 7, y: 25}
+      flags: 1
+      roomId: stable-v2:room:3
+      distanceFromEntrance: 7
+    - coordinate: {x: 7, y: 26}
+      flags: 1
+      roomId: stable-v2:room:3
+      distanceFromEntrance: 6
+    - coordinate: {x: 7, y: 27}
+      flags: 1
+      roomId: stable-v2:room:3
+      distanceFromEntrance: 7
+    - coordinate: {x: 7, y: 28}
+      flags: 1
+      roomId: stable-v2:room:3
+      distanceFromEntrance: 8
+    - coordinate: {x: 8, y: 6}
+      flags: 1
+      roomId: stable-v2:room:2
+      distanceFromEntrance: 27
+    - coordinate: {x: 8, y: 7}
+      flags: 1
+      roomId: stable-v2:room:2
+      distanceFromEntrance: 26
+    - coordinate: {x: 8, y: 8}
+      flags: 1
+      roomId: stable-v2:room:2
+      distanceFromEntrance: 25
+    - coordinate: {x: 8, y: 9}
+      flags: 1
+      roomId: stable-v2:room:2
+      distanceFromEntrance: 24
+    - coordinate: {x: 8, y: 10}
+      flags: 1
+      roomId: stable-v2:room:2
+      distanceFromEntrance: 23
+    - coordinate: {x: 8, y: 11}
+      flags: 1
+      roomId: stable-v2:room:2
+      distanceFromEntrance: 22
+    - coordinate: {x: 8, y: 12}
+      flags: 1
+      roomId: stable-v2:room:2
+      distanceFromEntrance: 21
+    - coordinate: {x: 8, y: 13}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 20
+    - coordinate: {x: 8, y: 14}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 19
+    - coordinate: {x: 8, y: 15}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 18
+    - coordinate: {x: 8, y: 16}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 17
+    - coordinate: {x: 8, y: 17}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 16
+    - coordinate: {x: 8, y: 23}
+      flags: 1
+      roomId: stable-v2:room:3
+      distanceFromEntrance: 8
+    - coordinate: {x: 8, y: 24}
+      flags: 1
+      roomId: stable-v2:room:3
+      distanceFromEntrance: 7
+    - coordinate: {x: 8, y: 25}
+      flags: 1
+      roomId: stable-v2:room:3
+      distanceFromEntrance: 6
+    - coordinate: {x: 8, y: 26}
+      flags: 1
+      roomId: stable-v2:room:3
+      distanceFromEntrance: 5
+    - coordinate: {x: 8, y: 27}
+      flags: 1
+      roomId: stable-v2:room:3
+      distanceFromEntrance: 6
+    - coordinate: {x: 8, y: 28}
+      flags: 1
+      roomId: stable-v2:room:3
+      distanceFromEntrance: 7
+    - coordinate: {x: 9, y: 6}
+      flags: 1
+      roomId: stable-v2:room:2
+      distanceFromEntrance: 28
+    - coordinate: {x: 9, y: 7}
+      flags: 1
+      roomId: stable-v2:room:2
+      distanceFromEntrance: 27
+    - coordinate: {x: 9, y: 8}
+      flags: 1
+      roomId: stable-v2:room:2
+      distanceFromEntrance: 26
+    - coordinate: {x: 9, y: 9}
+      flags: 1
+      roomId: stable-v2:room:2
+      distanceFromEntrance: 25
+    - coordinate: {x: 9, y: 10}
+      flags: 1
+      roomId: stable-v2:room:2
+      distanceFromEntrance: 24
+    - coordinate: {x: 9, y: 11}
+      flags: 1
+      roomId: stable-v2:room:2
+      distanceFromEntrance: 23
+    - coordinate: {x: 9, y: 12}
+      flags: 1
+      roomId: stable-v2:room:2
+      distanceFromEntrance: 22
+    - coordinate: {x: 9, y: 14}
+      flags: 1
+      roomId: stable-v2:room:9
+      distanceFromEntrance: 20
+    - coordinate: {x: 9, y: 15}
+      flags: 1
+      roomId: stable-v2:room:9
+      distanceFromEntrance: 19
+    - coordinate: {x: 9, y: 16}
+      flags: 1
+      roomId: stable-v2:room:9
+      distanceFromEntrance: 18
+    - coordinate: {x: 9, y: 17}
+      flags: 1
+      roomId: stable-v2:room:9
+      distanceFromEntrance: 17
+    - coordinate: {x: 9, y: 18}
+      flags: 1
+      roomId: stable-v2:room:9
+      distanceFromEntrance: 18
+    - coordinate: {x: 9, y: 19}
+      flags: 1
+      roomId: stable-v2:room:9
+      distanceFromEntrance: 19
+    - coordinate: {x: 9, y: 23}
+      flags: 1
+      roomId: stable-v2:room:3
+      distanceFromEntrance: 7
+    - coordinate: {x: 9, y: 24}
+      flags: 1
+      roomId: stable-v2:room:3
+      distanceFromEntrance: 6
+    - coordinate: {x: 9, y: 25}
+      flags: 1
+      roomId: stable-v2:room:3
+      distanceFromEntrance: 5
+    - coordinate: {x: 9, y: 26}
+      flags: 1
+      roomId: stable-v2:room:3
+      distanceFromEntrance: 4
+    - coordinate: {x: 9, y: 27}
+      flags: 1
+      roomId: stable-v2:room:3
+      distanceFromEntrance: 5
+    - coordinate: {x: 9, y: 28}
+      flags: 1
+      roomId: stable-v2:room:3
+      distanceFromEntrance: 6
+    - coordinate: {x: 10, y: 6}
+      flags: 1
+      roomId: stable-v2:room:2
+      distanceFromEntrance: 29
+    - coordinate: {x: 10, y: 7}
+      flags: 1
+      roomId: stable-v2:room:2
+      distanceFromEntrance: 28
+    - coordinate: {x: 10, y: 8}
+      flags: 1
+      roomId: stable-v2:room:2
+      distanceFromEntrance: 27
+    - coordinate: {x: 10, y: 9}
+      flags: 1
+      roomId: stable-v2:room:2
+      distanceFromEntrance: 26
+    - coordinate: {x: 10, y: 10}
+      flags: 1
+      roomId: stable-v2:room:2
+      distanceFromEntrance: 25
+    - coordinate: {x: 10, y: 11}
+      flags: 1
+      roomId: stable-v2:room:2
+      distanceFromEntrance: 24
+    - coordinate: {x: 10, y: 12}
+      flags: 1
+      roomId: stable-v2:room:2
+      distanceFromEntrance: 23
+    - coordinate: {x: 10, y: 14}
+      flags: 1
+      roomId: stable-v2:room:9
+      distanceFromEntrance: 21
+    - coordinate: {x: 10, y: 15}
+      flags: 1
+      roomId: stable-v2:room:9
+      distanceFromEntrance: 20
+    - coordinate: {x: 10, y: 16}
+      flags: 1
+      roomId: stable-v2:room:9
+      distanceFromEntrance: 19
+    - coordinate: {x: 10, y: 17}
+      flags: 1
+      roomId: stable-v2:room:9
+      distanceFromEntrance: 18
+    - coordinate: {x: 10, y: 18}
+      flags: 1
+      roomId: stable-v2:room:9
+      distanceFromEntrance: 19
+    - coordinate: {x: 10, y: 19}
+      flags: 1
+      roomId: stable-v2:room:9
+      distanceFromEntrance: 20
+    - coordinate: {x: 10, y: 26}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 3
+    - coordinate: {x: 11, y: 9}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 27
+    - coordinate: {x: 11, y: 10}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 26
+    - coordinate: {x: 11, y: 11}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 25
+    - coordinate: {x: 11, y: 12}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 24
+    - coordinate: {x: 11, y: 13}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 23
+    - coordinate: {x: 11, y: 14}
+      flags: 1
+      roomId: stable-v2:room:9
+      distanceFromEntrance: 22
+    - coordinate: {x: 11, y: 15}
+      flags: 1
+      roomId: stable-v2:room:9
+      distanceFromEntrance: 21
+    - coordinate: {x: 11, y: 16}
+      flags: 1
+      roomId: stable-v2:room:9
+      distanceFromEntrance: 20
+    - coordinate: {x: 11, y: 17}
+      flags: 1
+      roomId: stable-v2:room:9
+      distanceFromEntrance: 19
+    - coordinate: {x: 11, y: 18}
+      flags: 1
+      roomId: stable-v2:room:9
+      distanceFromEntrance: 20
+    - coordinate: {x: 11, y: 19}
+      flags: 1
+      roomId: stable-v2:room:9
+      distanceFromEntrance: 21
+    - coordinate: {x: 11, y: 23}
+      flags: 1
+      roomId: stable-v2:room:0
+      distanceFromEntrance: 5
+    - coordinate: {x: 11, y: 24}
+      flags: 1
+      roomId: stable-v2:room:0
+      distanceFromEntrance: 4
+    - coordinate: {x: 11, y: 25}
+      flags: 1
+      roomId: stable-v2:room:0
+      distanceFromEntrance: 3
+    - coordinate: {x: 11, y: 26}
+      flags: 1
+      roomId: stable-v2:room:0
+      distanceFromEntrance: 2
+    - coordinate: {x: 11, y: 27}
+      flags: 1
+      roomId: stable-v2:room:0
+      distanceFromEntrance: 3
+    - coordinate: {x: 11, y: 28}
+      flags: 1
+      roomId: stable-v2:room:0
+      distanceFromEntrance: 4
+    - coordinate: {x: 11, y: 29}
+      flags: 1
+      roomId: stable-v2:room:0
+      distanceFromEntrance: 5
+    - coordinate: {x: 12, y: 9}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 28
+    - coordinate: {x: 12, y: 14}
+      flags: 1
+      roomId: stable-v2:room:9
+      distanceFromEntrance: 23
+    - coordinate: {x: 12, y: 15}
+      flags: 1
+      roomId: stable-v2:room:9
+      distanceFromEntrance: 22
+    - coordinate: {x: 12, y: 16}
+      flags: 1
+      roomId: stable-v2:room:9
+      distanceFromEntrance: 21
+    - coordinate: {x: 12, y: 17}
+      flags: 1
+      roomId: stable-v2:room:9
+      distanceFromEntrance: 20
+    - coordinate: {x: 12, y: 18}
+      flags: 1
+      roomId: stable-v2:room:9
+      distanceFromEntrance: 21
+    - coordinate: {x: 12, y: 19}
+      flags: 1
+      roomId: stable-v2:room:9
+      distanceFromEntrance: 22
+    - coordinate: {x: 12, y: 23}
+      flags: 1
+      roomId: stable-v2:room:0
+      distanceFromEntrance: 4
+    - coordinate: {x: 12, y: 24}
+      flags: 1
+      roomId: stable-v2:room:0
+      distanceFromEntrance: 3
+    - coordinate: {x: 12, y: 25}
+      flags: 1
+      roomId: stable-v2:room:0
+      distanceFromEntrance: 2
+    - coordinate: {x: 12, y: 26}
+      flags: 1
+      roomId: stable-v2:room:0
+      distanceFromEntrance: 1
+    - coordinate: {x: 12, y: 27}
+      flags: 1
+      roomId: stable-v2:room:0
+      distanceFromEntrance: 2
+    - coordinate: {x: 12, y: 28}
+      flags: 1
+      roomId: stable-v2:room:0
+      distanceFromEntrance: 3
+    - coordinate: {x: 12, y: 29}
+      flags: 1
+      roomId: stable-v2:room:0
+      distanceFromEntrance: 4
+    - coordinate: {x: 13, y: 9}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 29
+    - coordinate: {x: 13, y: 14}
+      flags: 1
+      roomId: stable-v2:room:9
+      distanceFromEntrance: 24
+    - coordinate: {x: 13, y: 15}
+      flags: 1
+      roomId: stable-v2:room:9
+      distanceFromEntrance: 23
+    - coordinate: {x: 13, y: 16}
+      flags: 1
+      roomId: stable-v2:room:9
+      distanceFromEntrance: 22
+    - coordinate: {x: 13, y: 17}
+      flags: 1
+      roomId: stable-v2:room:9
+      distanceFromEntrance: 21
+    - coordinate: {x: 13, y: 18}
+      flags: 1
+      roomId: stable-v2:room:9
+      distanceFromEntrance: 22
+    - coordinate: {x: 13, y: 19}
+      flags: 1
+      roomId: stable-v2:room:9
+      distanceFromEntrance: 23
+    - coordinate: {x: 13, y: 23}
+      flags: 1
+      roomId: stable-v2:room:0
+      distanceFromEntrance: 3
+    - coordinate: {x: 13, y: 24}
+      flags: 1
+      roomId: stable-v2:room:0
+      distanceFromEntrance: 2
+    - coordinate: {x: 13, y: 25}
+      flags: 1
+      roomId: stable-v2:room:0
+      distanceFromEntrance: 1
+    - coordinate: {x: 13, y: 26}
+      flags: 1
+      roomId: stable-v2:room:0
+      distanceFromEntrance: 0
+    - coordinate: {x: 13, y: 27}
+      flags: 1
+      roomId: stable-v2:room:0
+      distanceFromEntrance: 1
+    - coordinate: {x: 13, y: 28}
+      flags: 1
+      roomId: stable-v2:room:0
+      distanceFromEntrance: 2
+    - coordinate: {x: 13, y: 29}
+      flags: 1
+      roomId: stable-v2:room:0
+      distanceFromEntrance: 3
+    - coordinate: {x: 14, y: 1}
+      flags: 1
+      roomId: stable-v2:room:4
+      distanceFromEntrance: 42
+    - coordinate: {x: 14, y: 2}
+      flags: 1
+      roomId: stable-v2:room:4
+      distanceFromEntrance: 41
+    - coordinate: {x: 14, y: 3}
+      flags: 1
+      roomId: stable-v2:room:4
+      distanceFromEntrance: 40
+    - coordinate: {x: 14, y: 4}
+      flags: 1
+      roomId: stable-v2:room:4
+      distanceFromEntrance: 39
+    - coordinate: {x: 14, y: 5}
+      flags: 1
+      roomId: stable-v2:room:4
+      distanceFromEntrance: 38
+    - coordinate: {x: 14, y: 6}
+      flags: 1
+      roomId: stable-v2:room:4
+      distanceFromEntrance: 37
+    - coordinate: {x: 14, y: 7}
+      flags: 1
+      roomId: stable-v2:room:4
+      distanceFromEntrance: 36
+    - coordinate: {x: 14, y: 9}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 30
+    - coordinate: {x: 14, y: 23}
+      flags: 1
+      roomId: stable-v2:room:0
+      distanceFromEntrance: 4
+    - coordinate: {x: 14, y: 24}
+      flags: 1
+      roomId: stable-v2:room:0
+      distanceFromEntrance: 3
+    - coordinate: {x: 14, y: 25}
+      flags: 1
+      roomId: stable-v2:room:0
+      distanceFromEntrance: 2
+    - coordinate: {x: 14, y: 26}
+      flags: 1
+      roomId: stable-v2:room:0
+      distanceFromEntrance: 1
+    - coordinate: {x: 14, y: 27}
+      flags: 1
+      roomId: stable-v2:room:0
+      distanceFromEntrance: 2
+    - coordinate: {x: 14, y: 28}
+      flags: 1
+      roomId: stable-v2:room:0
+      distanceFromEntrance: 3
+    - coordinate: {x: 14, y: 29}
+      flags: 1
+      roomId: stable-v2:room:0
+      distanceFromEntrance: 4
+    - coordinate: {x: 15, y: 1}
+      flags: 1
+      roomId: stable-v2:room:4
+      distanceFromEntrance: 41
+    - coordinate: {x: 15, y: 2}
+      flags: 1
+      roomId: stable-v2:room:4
+      distanceFromEntrance: 40
+    - coordinate: {x: 15, y: 3}
+      flags: 1
+      roomId: stable-v2:room:4
+      distanceFromEntrance: 39
+    - coordinate: {x: 15, y: 4}
+      flags: 1
+      roomId: stable-v2:room:4
+      distanceFromEntrance: 38
+    - coordinate: {x: 15, y: 5}
+      flags: 1
+      roomId: stable-v2:room:4
+      distanceFromEntrance: 37
+    - coordinate: {x: 15, y: 6}
+      flags: 1
+      roomId: stable-v2:room:4
+      distanceFromEntrance: 36
+    - coordinate: {x: 15, y: 7}
+      flags: 1
+      roomId: stable-v2:room:4
+      distanceFromEntrance: 35
+    - coordinate: {x: 15, y: 9}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 31
+    - coordinate: {x: 15, y: 23}
+      flags: 1
+      roomId: stable-v2:room:0
+      distanceFromEntrance: 5
+    - coordinate: {x: 15, y: 24}
+      flags: 1
+      roomId: stable-v2:room:0
+      distanceFromEntrance: 4
+    - coordinate: {x: 15, y: 25}
+      flags: 1
+      roomId: stable-v2:room:0
+      distanceFromEntrance: 3
+    - coordinate: {x: 15, y: 26}
+      flags: 1
+      roomId: stable-v2:room:0
+      distanceFromEntrance: 2
+    - coordinate: {x: 15, y: 27}
+      flags: 1
+      roomId: stable-v2:room:0
+      distanceFromEntrance: 3
+    - coordinate: {x: 15, y: 28}
+      flags: 1
+      roomId: stable-v2:room:0
+      distanceFromEntrance: 4
+    - coordinate: {x: 15, y: 29}
+      flags: 1
+      roomId: stable-v2:room:0
+      distanceFromEntrance: 5
+    - coordinate: {x: 16, y: 1}
+      flags: 1
+      roomId: stable-v2:room:4
+      distanceFromEntrance: 40
+    - coordinate: {x: 16, y: 2}
+      flags: 1
+      roomId: stable-v2:room:4
+      distanceFromEntrance: 39
+    - coordinate: {x: 16, y: 3}
+      flags: 1
+      roomId: stable-v2:room:4
+      distanceFromEntrance: 38
+    - coordinate: {x: 16, y: 4}
+      flags: 1
+      roomId: stable-v2:room:4
+      distanceFromEntrance: 37
+    - coordinate: {x: 16, y: 5}
+      flags: 1
+      roomId: stable-v2:room:4
+      distanceFromEntrance: 36
+    - coordinate: {x: 16, y: 6}
+      flags: 1
+      roomId: stable-v2:room:4
+      distanceFromEntrance: 35
+    - coordinate: {x: 16, y: 7}
+      flags: 1
+      roomId: stable-v2:room:4
+      distanceFromEntrance: 34
+    - coordinate: {x: 16, y: 8}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 33
+    - coordinate: {x: 16, y: 9}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 32
+    - coordinate: {x: 17, y: 1}
+      flags: 1
+      roomId: stable-v2:room:4
+      distanceFromEntrance: 41
+    - coordinate: {x: 17, y: 2}
+      flags: 1
+      roomId: stable-v2:room:4
+      distanceFromEntrance: 40
+    - coordinate: {x: 17, y: 3}
+      flags: 1
+      roomId: stable-v2:room:4
+      distanceFromEntrance: 39
+    - coordinate: {x: 17, y: 4}
+      flags: 1
+      roomId: stable-v2:room:4
+      distanceFromEntrance: 38
+    - coordinate: {x: 17, y: 5}
+      flags: 1
+      roomId: stable-v2:room:4
+      distanceFromEntrance: 37
+    - coordinate: {x: 17, y: 6}
+      flags: 1
+      roomId: stable-v2:room:4
+      distanceFromEntrance: 36
+    - coordinate: {x: 17, y: 7}
+      flags: 1
+      roomId: stable-v2:room:4
+      distanceFromEntrance: 35
+    - coordinate: {x: 17, y: 9}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 33
+    - coordinate: {x: 18, y: 1}
+      flags: 1
+      roomId: stable-v2:room:4
+      distanceFromEntrance: 42
+    - coordinate: {x: 18, y: 2}
+      flags: 1
+      roomId: stable-v2:room:4
+      distanceFromEntrance: 41
+    - coordinate: {x: 18, y: 3}
+      flags: 1
+      roomId: stable-v2:room:4
+      distanceFromEntrance: 40
+    - coordinate: {x: 18, y: 4}
+      flags: 1
+      roomId: stable-v2:room:4
+      distanceFromEntrance: 39
+    - coordinate: {x: 18, y: 5}
+      flags: 1
+      roomId: stable-v2:room:4
+      distanceFromEntrance: 38
+    - coordinate: {x: 18, y: 6}
+      flags: 1
+      roomId: stable-v2:room:4
+      distanceFromEntrance: 37
+    - coordinate: {x: 18, y: 7}
+      flags: 1
+      roomId: stable-v2:room:4
+      distanceFromEntrance: 36
+    - coordinate: {x: 18, y: 9}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 34
+    - coordinate: {x: 19, y: 4}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 40
+    - coordinate: {x: 19, y: 9}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 35
+    - coordinate: {x: 19, y: 25}
+      flags: 1
+      roomId: stable-v2:room:5
+      distanceFromEntrance: 59
+    - coordinate: {x: 19, y: 26}
+      flags: 1
+      roomId: stable-v2:room:5
+      distanceFromEntrance: 60
+    - coordinate: {x: 19, y: 27}
+      flags: 1
+      roomId: stable-v2:room:5
+      distanceFromEntrance: 61
+    - coordinate: {x: 19, y: 28}
+      flags: 1
+      roomId: stable-v2:room:5
+      distanceFromEntrance: 62
+    - coordinate: {x: 19, y: 29}
+      flags: 1
+      roomId: stable-v2:room:5
+      distanceFromEntrance: 63
+    - coordinate: {x: 19, y: 30}
+      flags: 1
+      roomId: stable-v2:room:5
+      distanceFromEntrance: 64
+    - coordinate: {x: 20, y: 4}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 41
+    - coordinate: {x: 20, y: 9}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 36
+    - coordinate: {x: 20, y: 18}
+      flags: 1
+      roomId: stable-v2:room:1
+      distanceFromEntrance: 51
+    - coordinate: {x: 20, y: 19}
+      flags: 1
+      roomId: stable-v2:room:1
+      distanceFromEntrance: 52
+    - coordinate: {x: 20, y: 20}
+      flags: 1
+      roomId: stable-v2:room:1
+      distanceFromEntrance: 53
+    - coordinate: {x: 20, y: 21}
+      flags: 1
+      roomId: stable-v2:room:1
+      distanceFromEntrance: 54
+    - coordinate: {x: 20, y: 22}
+      flags: 1
+      roomId: stable-v2:room:1
+      distanceFromEntrance: 55
+    - coordinate: {x: 20, y: 25}
+      flags: 1
+      roomId: stable-v2:room:5
+      distanceFromEntrance: 58
+    - coordinate: {x: 20, y: 26}
+      flags: 1
+      roomId: stable-v2:room:5
+      distanceFromEntrance: 59
+    - coordinate: {x: 20, y: 27}
+      flags: 1
+      roomId: stable-v2:room:5
+      distanceFromEntrance: 60
+    - coordinate: {x: 20, y: 28}
+      flags: 1
+      roomId: stable-v2:room:5
+      distanceFromEntrance: 61
+    - coordinate: {x: 20, y: 29}
+      flags: 1
+      roomId: stable-v2:room:5
+      distanceFromEntrance: 62
+    - coordinate: {x: 20, y: 30}
+      flags: 1
+      roomId: stable-v2:room:5
+      distanceFromEntrance: 63
+    - coordinate: {x: 21, y: 4}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 42
+    - coordinate: {x: 21, y: 9}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 37
+    - coordinate: {x: 21, y: 18}
+      flags: 1
+      roomId: stable-v2:room:1
+      distanceFromEntrance: 50
+    - coordinate: {x: 21, y: 19}
+      flags: 1
+      roomId: stable-v2:room:1
+      distanceFromEntrance: 51
+    - coordinate: {x: 21, y: 20}
+      flags: 1
+      roomId: stable-v2:room:1
+      distanceFromEntrance: 52
+    - coordinate: {x: 21, y: 21}
+      flags: 1
+      roomId: stable-v2:room:1
+      distanceFromEntrance: 53
+    - coordinate: {x: 21, y: 22}
+      flags: 1
+      roomId: stable-v2:room:1
+      distanceFromEntrance: 54
+    - coordinate: {x: 21, y: 25}
+      flags: 1
+      roomId: stable-v2:room:5
+      distanceFromEntrance: 57
+    - coordinate: {x: 21, y: 26}
+      flags: 1
+      roomId: stable-v2:room:5
+      distanceFromEntrance: 58
+    - coordinate: {x: 21, y: 27}
+      flags: 1
+      roomId: stable-v2:room:5
+      distanceFromEntrance: 59
+    - coordinate: {x: 21, y: 28}
+      flags: 1
+      roomId: stable-v2:room:5
+      distanceFromEntrance: 60
+    - coordinate: {x: 21, y: 29}
+      flags: 1
+      roomId: stable-v2:room:5
+      distanceFromEntrance: 61
+    - coordinate: {x: 21, y: 30}
+      flags: 1
+      roomId: stable-v2:room:5
+      distanceFromEntrance: 62
+    - coordinate: {x: 22, y: 4}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 43
+    - coordinate: {x: 22, y: 9}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 38
+    - coordinate: {x: 22, y: 18}
+      flags: 1
+      roomId: stable-v2:room:1
+      distanceFromEntrance: 49
+    - coordinate: {x: 22, y: 19}
+      flags: 1
+      roomId: stable-v2:room:1
+      distanceFromEntrance: 50
+    - coordinate: {x: 22, y: 20}
+      flags: 1
+      roomId: stable-v2:room:1
+      distanceFromEntrance: 51
+    - coordinate: {x: 22, y: 21}
+      flags: 1
+      roomId: stable-v2:room:1
+      distanceFromEntrance: 52
+    - coordinate: {x: 22, y: 22}
+      flags: 1
+      roomId: stable-v2:room:1
+      distanceFromEntrance: 53
+    - coordinate: {x: 22, y: 25}
+      flags: 1
+      roomId: stable-v2:room:5
+      distanceFromEntrance: 56
+    - coordinate: {x: 22, y: 26}
+      flags: 1
+      roomId: stable-v2:room:5
+      distanceFromEntrance: 57
+    - coordinate: {x: 22, y: 27}
+      flags: 1
+      roomId: stable-v2:room:5
+      distanceFromEntrance: 58
+    - coordinate: {x: 22, y: 28}
+      flags: 1
+      roomId: stable-v2:room:5
+      distanceFromEntrance: 59
+    - coordinate: {x: 22, y: 29}
+      flags: 1
+      roomId: stable-v2:room:5
+      distanceFromEntrance: 60
+    - coordinate: {x: 22, y: 30}
+      flags: 1
+      roomId: stable-v2:room:5
+      distanceFromEntrance: 61
+    - coordinate: {x: 22, y: 31}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 62
+    - coordinate: {x: 22, y: 32}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 63
+    - coordinate: {x: 23, y: 4}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 44
+    - coordinate: {x: 23, y: 9}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 39
+    - coordinate: {x: 23, y: 10}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 40
+    - coordinate: {x: 23, y: 11}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 41
+    - coordinate: {x: 23, y: 12}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 42
+    - coordinate: {x: 23, y: 13}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 43
+    - coordinate: {x: 23, y: 14}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 44
+    - coordinate: {x: 23, y: 15}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 45
+    - coordinate: {x: 23, y: 16}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 46
+    - coordinate: {x: 23, y: 17}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 47
+    - coordinate: {x: 23, y: 18}
+      flags: 1
+      roomId: stable-v2:room:1
+      distanceFromEntrance: 48
+    - coordinate: {x: 23, y: 19}
+      flags: 1
+      roomId: stable-v2:room:1
+      distanceFromEntrance: 49
+    - coordinate: {x: 23, y: 20}
+      flags: 1
+      roomId: stable-v2:room:1
+      distanceFromEntrance: 50
+    - coordinate: {x: 23, y: 21}
+      flags: 1
+      roomId: stable-v2:room:1
+      distanceFromEntrance: 51
+    - coordinate: {x: 23, y: 22}
+      flags: 1
+      roomId: stable-v2:room:1
+      distanceFromEntrance: 52
+    - coordinate: {x: 23, y: 23}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 53
+    - coordinate: {x: 23, y: 24}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 54
+    - coordinate: {x: 23, y: 25}
+      flags: 1
+      roomId: stable-v2:room:5
+      distanceFromEntrance: 55
+    - coordinate: {x: 23, y: 26}
+      flags: 1
+      roomId: stable-v2:room:5
+      distanceFromEntrance: 56
+    - coordinate: {x: 23, y: 27}
+      flags: 1
+      roomId: stable-v2:room:5
+      distanceFromEntrance: 57
+    - coordinate: {x: 23, y: 28}
+      flags: 1
+      roomId: stable-v2:room:5
+      distanceFromEntrance: 58
+    - coordinate: {x: 23, y: 29}
+      flags: 1
+      roomId: stable-v2:room:5
+      distanceFromEntrance: 59
+    - coordinate: {x: 23, y: 30}
+      flags: 1
+      roomId: stable-v2:room:5
+      distanceFromEntrance: 60
+    - coordinate: {x: 23, y: 32}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 64
+    - coordinate: {x: 24, y: 4}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 45
+    - coordinate: {x: 24, y: 8}
+      flags: 1
+      roomId: stable-v2:room:6
+      distanceFromEntrance: 41
+    - coordinate: {x: 24, y: 9}
+      flags: 1
+      roomId: stable-v2:room:6
+      distanceFromEntrance: 40
+    - coordinate: {x: 24, y: 10}
+      flags: 1
+      roomId: stable-v2:room:6
+      distanceFromEntrance: 41
+    - coordinate: {x: 24, y: 11}
+      flags: 1
+      roomId: stable-v2:room:6
+      distanceFromEntrance: 42
+    - coordinate: {x: 24, y: 12}
+      flags: 1
+      roomId: stable-v2:room:6
+      distanceFromEntrance: 43
+    - coordinate: {x: 24, y: 13}
+      flags: 1
+      roomId: stable-v2:room:6
+      distanceFromEntrance: 44
+    - coordinate: {x: 24, y: 15}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 46
+    - coordinate: {x: 24, y: 18}
+      flags: 1
+      roomId: stable-v2:room:1
+      distanceFromEntrance: 49
+    - coordinate: {x: 24, y: 19}
+      flags: 1
+      roomId: stable-v2:room:1
+      distanceFromEntrance: 50
+    - coordinate: {x: 24, y: 20}
+      flags: 1
+      roomId: stable-v2:room:1
+      distanceFromEntrance: 51
+    - coordinate: {x: 24, y: 21}
+      flags: 1
+      roomId: stable-v2:room:1
+      distanceFromEntrance: 52
+    - coordinate: {x: 24, y: 22}
+      flags: 1
+      roomId: stable-v2:room:1
+      distanceFromEntrance: 53
+    - coordinate: {x: 24, y: 25}
+      flags: 1
+      roomId: stable-v2:room:5
+      distanceFromEntrance: 56
+    - coordinate: {x: 24, y: 26}
+      flags: 1
+      roomId: stable-v2:room:5
+      distanceFromEntrance: 57
+    - coordinate: {x: 24, y: 27}
+      flags: 1
+      roomId: stable-v2:room:5
+      distanceFromEntrance: 58
+    - coordinate: {x: 24, y: 28}
+      flags: 1
+      roomId: stable-v2:room:5
+      distanceFromEntrance: 59
+    - coordinate: {x: 24, y: 29}
+      flags: 1
+      roomId: stable-v2:room:5
+      distanceFromEntrance: 60
+    - coordinate: {x: 24, y: 30}
+      flags: 1
+      roomId: stable-v2:room:5
+      distanceFromEntrance: 61
+    - coordinate: {x: 24, y: 32}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 65
+    - coordinate: {x: 25, y: 4}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 46
+    - coordinate: {x: 25, y: 8}
+      flags: 1
+      roomId: stable-v2:room:6
+      distanceFromEntrance: 42
+    - coordinate: {x: 25, y: 9}
+      flags: 1
+      roomId: stable-v2:room:6
+      distanceFromEntrance: 41
+    - coordinate: {x: 25, y: 10}
+      flags: 1
+      roomId: stable-v2:room:6
+      distanceFromEntrance: 42
+    - coordinate: {x: 25, y: 11}
+      flags: 1
+      roomId: stable-v2:room:6
+      distanceFromEntrance: 43
+    - coordinate: {x: 25, y: 12}
+      flags: 1
+      roomId: stable-v2:room:6
+      distanceFromEntrance: 44
+    - coordinate: {x: 25, y: 13}
+      flags: 1
+      roomId: stable-v2:room:6
+      distanceFromEntrance: 45
+    - coordinate: {x: 25, y: 15}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 47
+    - coordinate: {x: 25, y: 18}
+      flags: 1
+      roomId: stable-v2:room:1
+      distanceFromEntrance: 50
+    - coordinate: {x: 25, y: 19}
+      flags: 1
+      roomId: stable-v2:room:1
+      distanceFromEntrance: 51
+    - coordinate: {x: 25, y: 20}
+      flags: 1
+      roomId: stable-v2:room:1
+      distanceFromEntrance: 52
+    - coordinate: {x: 25, y: 21}
+      flags: 1
+      roomId: stable-v2:room:1
+      distanceFromEntrance: 53
+    - coordinate: {x: 25, y: 22}
+      flags: 1
+      roomId: stable-v2:room:1
+      distanceFromEntrance: 54
+    - coordinate: {x: 25, y: 32}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 66
+    - coordinate: {x: 26, y: 4}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 47
+    - coordinate: {x: 26, y: 5}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 46
+    - coordinate: {x: 26, y: 6}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 45
+    - coordinate: {x: 26, y: 7}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 44
+    - coordinate: {x: 26, y: 8}
+      flags: 1
+      roomId: stable-v2:room:6
+      distanceFromEntrance: 43
+    - coordinate: {x: 26, y: 9}
+      flags: 1
+      roomId: stable-v2:room:6
+      distanceFromEntrance: 42
+    - coordinate: {x: 26, y: 10}
+      flags: 1
+      roomId: stable-v2:room:6
+      distanceFromEntrance: 43
+    - coordinate: {x: 26, y: 11}
+      flags: 1
+      roomId: stable-v2:room:6
+      distanceFromEntrance: 44
+    - coordinate: {x: 26, y: 12}
+      flags: 1
+      roomId: stable-v2:room:6
+      distanceFromEntrance: 45
+    - coordinate: {x: 26, y: 13}
+      flags: 1
+      roomId: stable-v2:room:6
+      distanceFromEntrance: 46
+    - coordinate: {x: 26, y: 15}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 48
+    - coordinate: {x: 26, y: 32}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 67
+    - coordinate: {x: 27, y: 8}
+      flags: 1
+      roomId: stable-v2:room:6
+      distanceFromEntrance: 44
+    - coordinate: {x: 27, y: 9}
+      flags: 1
+      roomId: stable-v2:room:6
+      distanceFromEntrance: 43
+    - coordinate: {x: 27, y: 10}
+      flags: 1
+      roomId: stable-v2:room:6
+      distanceFromEntrance: 44
+    - coordinate: {x: 27, y: 11}
+      flags: 1
+      roomId: stable-v2:room:6
+      distanceFromEntrance: 45
+    - coordinate: {x: 27, y: 12}
+      flags: 1
+      roomId: stable-v2:room:6
+      distanceFromEntrance: 46
+    - coordinate: {x: 27, y: 13}
+      flags: 1
+      roomId: stable-v2:room:6
+      distanceFromEntrance: 47
+    - coordinate: {x: 27, y: 15}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 49
+    - coordinate: {x: 27, y: 32}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 68
+    - coordinate: {x: 28, y: 8}
+      flags: 1
+      roomId: stable-v2:room:6
+      distanceFromEntrance: 45
+    - coordinate: {x: 28, y: 9}
+      flags: 1
+      roomId: stable-v2:room:6
+      distanceFromEntrance: 44
+    - coordinate: {x: 28, y: 10}
+      flags: 1
+      roomId: stable-v2:room:6
+      distanceFromEntrance: 45
+    - coordinate: {x: 28, y: 11}
+      flags: 1
+      roomId: stable-v2:room:6
+      distanceFromEntrance: 46
+    - coordinate: {x: 28, y: 12}
+      flags: 1
+      roomId: stable-v2:room:6
+      distanceFromEntrance: 47
+    - coordinate: {x: 28, y: 13}
+      flags: 1
+      roomId: stable-v2:room:6
+      distanceFromEntrance: 48
+    - coordinate: {x: 28, y: 15}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 50
+    - coordinate: {x: 28, y: 29}
+      flags: 1
+      roomId: stable-v2:room:7
+      distanceFromEntrance: 72
+    - coordinate: {x: 28, y: 30}
+      flags: 1
+      roomId: stable-v2:room:7
+      distanceFromEntrance: 71
+    - coordinate: {x: 28, y: 31}
+      flags: 1
+      roomId: stable-v2:room:7
+      distanceFromEntrance: 70
+    - coordinate: {x: 28, y: 32}
+      flags: 1
+      roomId: stable-v2:room:7
+      distanceFromEntrance: 69
+    - coordinate: {x: 28, y: 33}
+      flags: 1
+      roomId: stable-v2:room:7
+      distanceFromEntrance: 70
+    - coordinate: {x: 28, y: 34}
+      flags: 1
+      roomId: stable-v2:room:7
+      distanceFromEntrance: 71
+    - coordinate: {x: 29, y: 15}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 51
+    - coordinate: {x: 29, y: 29}
+      flags: 1
+      roomId: stable-v2:room:7
+      distanceFromEntrance: 71
+    - coordinate: {x: 29, y: 30}
+      flags: 1
+      roomId: stable-v2:room:7
+      distanceFromEntrance: 72
+    - coordinate: {x: 29, y: 31}
+      flags: 1
+      roomId: stable-v2:room:7
+      distanceFromEntrance: 71
+    - coordinate: {x: 29, y: 32}
+      flags: 1
+      roomId: stable-v2:room:7
+      distanceFromEntrance: 70
+    - coordinate: {x: 29, y: 33}
+      flags: 1
+      roomId: stable-v2:room:7
+      distanceFromEntrance: 71
+    - coordinate: {x: 29, y: 34}
+      flags: 1
+      roomId: stable-v2:room:7
+      distanceFromEntrance: 72
+    - coordinate: {x: 30, y: 15}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 52
+    - coordinate: {x: 30, y: 29}
+      flags: 1
+      roomId: stable-v2:room:7
+      distanceFromEntrance: 70
+    - coordinate: {x: 30, y: 30}
+      flags: 1
+      roomId: stable-v2:room:7
+      distanceFromEntrance: 71
+    - coordinate: {x: 30, y: 31}
+      flags: 1
+      roomId: stable-v2:room:7
+      distanceFromEntrance: 72
+    - coordinate: {x: 30, y: 32}
+      flags: 1
+      roomId: stable-v2:room:7
+      distanceFromEntrance: 71
+    - coordinate: {x: 30, y: 33}
+      flags: 1
+      roomId: stable-v2:room:7
+      distanceFromEntrance: 72
+    - coordinate: {x: 30, y: 34}
+      flags: 1
+      roomId: stable-v2:room:7
+      distanceFromEntrance: 73
+    - coordinate: {x: 31, y: 15}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 53
+    - coordinate: {x: 31, y: 29}
+      flags: 1
+      roomId: stable-v2:room:7
+      distanceFromEntrance: 69
+    - coordinate: {x: 31, y: 30}
+      flags: 1
+      roomId: stable-v2:room:7
+      distanceFromEntrance: 70
+    - coordinate: {x: 31, y: 31}
+      flags: 1
+      roomId: stable-v2:room:7
+      distanceFromEntrance: 71
+    - coordinate: {x: 31, y: 32}
+      flags: 1
+      roomId: stable-v2:room:7
+      distanceFromEntrance: 72
+    - coordinate: {x: 31, y: 33}
+      flags: 1
+      roomId: stable-v2:room:7
+      distanceFromEntrance: 73
+    - coordinate: {x: 31, y: 34}
+      flags: 1
+      roomId: stable-v2:room:7
+      distanceFromEntrance: 74
+    - coordinate: {x: 32, y: 15}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 54
+    - coordinate: {x: 32, y: 16}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 55
+    - coordinate: {x: 32, y: 17}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 56
+    - coordinate: {x: 32, y: 18}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 57
+    - coordinate: {x: 32, y: 19}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 58
+    - coordinate: {x: 32, y: 20}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 59
+    - coordinate: {x: 32, y: 21}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 60
+    - coordinate: {x: 32, y: 22}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 61
+    - coordinate: {x: 32, y: 23}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 62
+    - coordinate: {x: 32, y: 24}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 63
+    - coordinate: {x: 32, y: 25}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 64
+    - coordinate: {x: 32, y: 26}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 65
+    - coordinate: {x: 32, y: 27}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 66
+    - coordinate: {x: 32, y: 28}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 67
+    - coordinate: {x: 32, y: 29}
+      flags: 1
+      roomId: stable-v2:room:7
+      distanceFromEntrance: 68
+    - coordinate: {x: 32, y: 30}
+      flags: 1
+      roomId: stable-v2:room:7
+      distanceFromEntrance: 69
+    - coordinate: {x: 32, y: 31}
+      flags: 1
+      roomId: stable-v2:room:7
+      distanceFromEntrance: 70
+    - coordinate: {x: 32, y: 32}
+      flags: 1
+      roomId: stable-v2:room:7
+      distanceFromEntrance: 71
+    - coordinate: {x: 32, y: 33}
+      flags: 1
+      roomId: stable-v2:room:7
+      distanceFromEntrance: 72
+    - coordinate: {x: 32, y: 34}
+      flags: 1
+      roomId: stable-v2:room:7
+      distanceFromEntrance: 73
+    - coordinate: {x: 33, y: 12}
+      flags: 1
+      roomId: stable-v2:room:8
+      distanceFromEntrance: 58
+    - coordinate: {x: 33, y: 13}
+      flags: 1
+      roomId: stable-v2:room:8
+      distanceFromEntrance: 57
+    - coordinate: {x: 33, y: 14}
+      flags: 1
+      roomId: stable-v2:room:8
+      distanceFromEntrance: 56
+    - coordinate: {x: 33, y: 15}
+      flags: 1
+      roomId: stable-v2:room:8
+      distanceFromEntrance: 55
+    - coordinate: {x: 33, y: 16}
+      flags: 1
+      roomId: stable-v2:room:8
+      distanceFromEntrance: 56
+    - coordinate: {x: 33, y: 17}
+      flags: 1
+      roomId: stable-v2:room:8
+      distanceFromEntrance: 57
+    - coordinate: {x: 33, y: 29}
+      flags: 1
+      roomId: stable-v2:room:7
+      distanceFromEntrance: 69
+    - coordinate: {x: 33, y: 30}
+      flags: 1
+      roomId: stable-v2:room:7
+      distanceFromEntrance: 70
+    - coordinate: {x: 33, y: 31}
+      flags: 1
+      roomId: stable-v2:room:7
+      distanceFromEntrance: 71
+    - coordinate: {x: 33, y: 32}
+      flags: 1
+      roomId: stable-v2:room:7
+      distanceFromEntrance: 72
+    - coordinate: {x: 33, y: 33}
+      flags: 1
+      roomId: stable-v2:room:7
+      distanceFromEntrance: 73
+    - coordinate: {x: 33, y: 34}
+      flags: 1
+      roomId: stable-v2:room:7
+      distanceFromEntrance: 74
+    - coordinate: {x: 34, y: 12}
+      flags: 1
+      roomId: stable-v2:room:8
+      distanceFromEntrance: 59
+    - coordinate: {x: 34, y: 13}
+      flags: 1
+      roomId: stable-v2:room:8
+      distanceFromEntrance: 58
+    - coordinate: {x: 34, y: 14}
+      flags: 1
+      roomId: stable-v2:room:8
+      distanceFromEntrance: 57
+    - coordinate: {x: 34, y: 15}
+      flags: 1
+      roomId: stable-v2:room:8
+      distanceFromEntrance: 56
+    - coordinate: {x: 34, y: 16}
+      flags: 1
+      roomId: stable-v2:room:8
+      distanceFromEntrance: 57
+    - coordinate: {x: 34, y: 17}
+      flags: 1
+      roomId: stable-v2:room:8
+      distanceFromEntrance: 58
+    - coordinate: {x: 34, y: 29}
+      flags: 1
+      roomId: stable-v2:room:7
+      distanceFromEntrance: 70
+    - coordinate: {x: 34, y: 30}
+      flags: 1
+      roomId: stable-v2:room:7
+      distanceFromEntrance: 71
+    - coordinate: {x: 34, y: 31}
+      flags: 1
+      roomId: stable-v2:room:7
+      distanceFromEntrance: 72
+    - coordinate: {x: 34, y: 32}
+      flags: 1
+      roomId: stable-v2:room:7
+      distanceFromEntrance: 73
+    - coordinate: {x: 34, y: 33}
+      flags: 1
+      roomId: stable-v2:room:7
+      distanceFromEntrance: 74
+    - coordinate: {x: 34, y: 34}
+      flags: 1
+      roomId: stable-v2:room:7
+      distanceFromEntrance: 75
+    - coordinate: {x: 35, y: 12}
+      flags: 1
+      roomId: stable-v2:room:8
+      distanceFromEntrance: 60
+    - coordinate: {x: 35, y: 13}
+      flags: 1
+      roomId: stable-v2:room:8
+      distanceFromEntrance: 59
+    - coordinate: {x: 35, y: 14}
+      flags: 1
+      roomId: stable-v2:room:8
+      distanceFromEntrance: 58
+    - coordinate: {x: 35, y: 15}
+      flags: 1
+      roomId: stable-v2:room:8
+      distanceFromEntrance: 57
+    - coordinate: {x: 35, y: 16}
+      flags: 1
+      roomId: stable-v2:room:8
+      distanceFromEntrance: 58
+    - coordinate: {x: 35, y: 17}
+      flags: 1
+      roomId: stable-v2:room:8
+      distanceFromEntrance: 59
+    - coordinate: {x: 35, y: 29}
+      flags: 1
+      roomId: stable-v2:room:7
+      distanceFromEntrance: 71
+    - coordinate: {x: 35, y: 30}
+      flags: 1
+      roomId: stable-v2:room:7
+      distanceFromEntrance: 72
+    - coordinate: {x: 35, y: 31}
+      flags: 1
+      roomId: stable-v2:room:7
+      distanceFromEntrance: 73
+    - coordinate: {x: 35, y: 32}
+      flags: 1
+      roomId: stable-v2:room:7
+      distanceFromEntrance: 74
+    - coordinate: {x: 35, y: 33}
+      flags: 1
+      roomId: stable-v2:room:7
+      distanceFromEntrance: 75
+    - coordinate: {x: 35, y: 34}
+      flags: 1
+      roomId: stable-v2:room:7
+      distanceFromEntrance: 76
+    - coordinate: {x: 36, y: 12}
+      flags: 1
+      roomId: stable-v2:room:8
+      distanceFromEntrance: 61
+    - coordinate: {x: 36, y: 13}
+      flags: 1
+      roomId: stable-v2:room:8
+      distanceFromEntrance: 60
+    - coordinate: {x: 36, y: 14}
+      flags: 1
+      roomId: stable-v2:room:8
+      distanceFromEntrance: 59
+    - coordinate: {x: 36, y: 15}
+      flags: 1
+      roomId: stable-v2:room:8
+      distanceFromEntrance: 58
+    - coordinate: {x: 36, y: 16}
+      flags: 1
+      roomId: stable-v2:room:8
+      distanceFromEntrance: 59
+    - coordinate: {x: 36, y: 17}
+      flags: 1
+      roomId: stable-v2:room:8
+      distanceFromEntrance: 60
+    - coordinate: {x: 36, y: 18}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 61
+    - coordinate: {x: 36, y: 19}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 62
+    - coordinate: {x: 36, y: 20}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 63
+    - coordinate: {x: 36, y: 21}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 64
+    - coordinate: {x: 36, y: 22}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 65
+    - coordinate: {x: 36, y: 23}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 66
+    - coordinate: {x: 36, y: 24}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 67
+    - coordinate: {x: 36, y: 25}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 68
+    - coordinate: {x: 36, y: 26}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 69
+    - coordinate: {x: 36, y: 27}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 70
+    - coordinate: {x: 36, y: 28}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 71
+    - coordinate: {x: 36, y: 29}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 72
+    - coordinate: {x: 36, y: 30}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 73
+    - coordinate: {x: 36, y: 31}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 74
+    - coordinate: {x: 36, y: 32}
+      flags: 1
+      roomId: 
+      distanceFromEntrance: 75
+    - coordinate: {x: 37, y: 12}
+      flags: 1
+      roomId: stable-v2:room:8
+      distanceFromEntrance: 62
+    - coordinate: {x: 37, y: 13}
+      flags: 1
+      roomId: stable-v2:room:8
+      distanceFromEntrance: 61
+    - coordinate: {x: 37, y: 14}
+      flags: 1
+      roomId: stable-v2:room:8
+      distanceFromEntrance: 60
+    - coordinate: {x: 37, y: 15}
+      flags: 1
+      roomId: stable-v2:room:8
+      distanceFromEntrance: 59
+    - coordinate: {x: 37, y: 16}
+      flags: 1
+      roomId: stable-v2:room:8
+      distanceFromEntrance: 60
+    - coordinate: {x: 37, y: 17}
+      flags: 1
+      roomId: stable-v2:room:8
+      distanceFromEntrance: 61
+    - coordinate: {x: 38, y: 12}
+      flags: 1
+      roomId: stable-v2:room:8
+      distanceFromEntrance: 63
+    - coordinate: {x: 38, y: 13}
+      flags: 1
+      roomId: stable-v2:room:8
+      distanceFromEntrance: 62
+    - coordinate: {x: 38, y: 14}
+      flags: 1
+      roomId: stable-v2:room:8
+      distanceFromEntrance: 61
+    - coordinate: {x: 38, y: 15}
+      flags: 1
+      roomId: stable-v2:room:8
+      distanceFromEntrance: 60
+    - coordinate: {x: 38, y: 16}
+      flags: 1
+      roomId: stable-v2:room:8
+      distanceFromEntrance: 61
+    - coordinate: {x: 38, y: 17}
+      flags: 1
+      roomId: stable-v2:room:8
+      distanceFromEntrance: 62
+    rooms:
+    - roomId: stable-v2:room:0
+      bounds:
+        x: 11
+        y: 23
+        width: 5
+        height: 7
+      tags: []
+    - roomId: stable-v2:room:1
+      bounds:
+        x: 20
+        y: 18
+        width: 6
+        height: 5
+      tags: []
+    - roomId: stable-v2:room:2
+      bounds:
+        x: 6
+        y: 6
+        width: 5
+        height: 7
+      tags: []
+    - roomId: stable-v2:room:3
+      bounds:
+        x: 4
+        y: 23
+        width: 6
+        height: 6
+      tags: []
+    - roomId: stable-v2:room:4
+      bounds:
+        x: 14
+        y: 1
+        width: 5
+        height: 7
+      tags: []
+    - roomId: stable-v2:room:5
+      bounds:
+        x: 19
+        y: 25
+        width: 6
+        height: 6
+      tags: []
+    - roomId: stable-v2:room:6
+      bounds:
+        x: 24
+        y: 8
+        width: 5
+        height: 6
+      tags: []
+    - roomId: stable-v2:room:7
+      bounds:
+        x: 28
+        y: 29
+        width: 8
+        height: 6
+      tags: []
+    - roomId: stable-v2:room:8
+      bounds:
+        x: 33
+        y: 12
+        width: 6
+        height: 6
+      tags: []
+    - roomId: stable-v2:room:9
+      bounds:
+        x: 9
+        y: 14
+        width: 5
+        height: 6
+      tags: []
+    entrance: {x: 13, y: 26}
+    exit: {x: 32, y: 32}
+    spawns:
+    - spawnId: stable-v2:marker:13:26:0
+      category: 0
+      contentKey: builtin/marker/entrance
+      instanceName: Entrance
+      cell: {x: 13, y: 26}
+      localPosition: {x: -21, y: 0.08, z: 19.5}
+      pitchDegrees: 0
+      yawDegrees: 0
+      rollDegrees: 0
+      localScale: {x: 1.15, y: 0.08, z: 1.15}
+      roomId: stable-v2:room:0
+      progression: 0
+      tags: []
+      variantSeed: 0
+    - spawnId: stable-v2:marker:32:32:1
+      category: 0
+      contentKey: builtin/marker/exit
+      instanceName: Exit
+      cell: {x: 32, y: 32}
+      localPosition: {x: 36, y: 0.08, z: 37.5}
+      pitchDegrees: 0
+      yawDegrees: 0
+      rollDegrees: 0
+      localScale: {x: 1.15, y: 0.08, z: 1.15}
+      roomId: stable-v2:room:7
+      progression: 1
+      tags: []
+      variantSeed: 0
+  hasAuthoringRecipeSnapshot: 1
+  authoringRecipeSnapshot:
+    formatVersion: 1
+    stageWidthCells: 41
+    stageDepthCells: 40
+    cellSize: 3
+    wallHeight: 3.01
+    desiredRoomCount: 10
+    roomSizeMin: {x: 5, y: 5}
+    roomSizeMax: {x: 8, y: 7}
+    roomPlacementAttempts: 80
+    corridorWidthCells: 1
+    extraConnectionChance: 0.38
+    specialGimmickCount: 0
+    contentSpacingCells: 0
+    reservedEntranceRadiusCells: 1
+    enemyProfile:
+      baseDensity: 0
+      overProgression:
+        preWrapMode: 8
+        postWrapMode: 8
+        keys:
+        - time: 0
+          value: 0.45
+          inTangent: 0
+          outTangent: 0
+          inWeight: 0
+          outWeight: 0
+          weightedMode: 0
+        - time: 0.35
+          value: 0.9
+          inTangent: 0
+          outTangent: 0
+          inWeight: 0
+          outWeight: 0
+          weightedMode: 0
+        - time: 1
+          value: 1.55
+          inTangent: 0
+          outTangent: 0
+          inWeight: 0
+          outWeight: 0
+          weightedMode: 0
+      roomBias: 0.78
+      clustering: 0.2
+      maxCount: 0
+    destructibleProfile:
+      baseDensity: 0
+      overProgression:
+        preWrapMode: 8
+        postWrapMode: 8
+        keys:
+        - time: 0
+          value: 1.15
+          inTangent: 0
+          outTangent: 0
+          inWeight: 0
+          outWeight: 0
+          weightedMode: 0
+        - time: 0.55
+          value: 1
+          inTangent: 0
+          outTangent: 0
+          inWeight: 0
+          outWeight: 0
+          weightedMode: 0
+        - time: 1
+          value: 0.75
+          inTangent: 0
+          outTangent: 0
+          inWeight: 0
+          outWeight: 0
+          weightedMode: 0
+      roomBias: 0.82
+      clustering: 0.42
+      maxCount: 0
+    propProfile:
+      baseDensity: 0
+      overProgression:
+        preWrapMode: 8
+        postWrapMode: 8
+        keys:
+        - time: 0
+          value: 0.8
+          inTangent: 0
+          outTangent: 0
+          inWeight: 0
+          outWeight: 0
+          weightedMode: 0
+        - time: 0.5
+          value: 1.25
+          inTangent: 0
+          outTangent: 0
+          inWeight: 0
+          outWeight: 0
+          weightedMode: 0
+        - time: 1
+          value: 0.95
+          inTangent: 0
+          outTangent: 0
+          inWeight: 0
+          outWeight: 0
+          weightedMode: 0
+      roomBias: 0.35
+      clustering: 0.7
+      maxCount: 0

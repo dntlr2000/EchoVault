@@ -1,0 +1,20 @@
+{
+  "name": "CodexRemix1.Game.Runtime",
+  "rootNamespace": "CodexRemix1.Game",
+  "references": [
+    "AiCharacterKit.Core",
+    "AiCharacterKit.Unity",
+    "Unity.InputSystem",
+    "Unity.ugui",
+    "RogueDungeonLab.Runtime"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

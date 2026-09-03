@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2de8dcbe01a6036429ea7c99ea883977, type: 3}
+  m_Name: BakeManifest
+  m_EditorClassIdentifier: RogueDungeonLab.Runtime::RogueDungeonLab.DungeonBakeManifest
+  formatVersion: 2
+  builderVersion: 2
+  sourceBlueprint: {fileID: 11400000, guid: ddf6691147845e34a8f56fb44a3c92c4, type: 2}
+  sourceOverrides: {fileID: 11400000, guid: 69c1a83e7a937664fa5d2a8553948ef4, type: 2}
+  sourceCatalog: {fileID: 11400000, guid: 30ff31cb088a2f9419367675b0babba5, type: 2}
+  sourceRuntimeSettings: {fileID: 11400000, guid: 4e7f8109a8ddf4449901f128dc62b434, type: 2}
+  materialSet: {fileID: 11400000, guid: 9b330ecf01910fc41b544cf5f391563b, type: 2}
+  bakedPrefab: {fileID: 7834390918019783684, guid: 502011bc48260454abd9b398730c1c58, type: 3}
+  ownedArtifacts:
+  - role: floor-mesh
+    assetGuid: db70925c1f8a5c2458aa89aac6c671c6
+    dependencyHash: 84e1a27bcf7c69ddd76d5ecf28257ffa
+  - role: wall-mesh
+    assetGuid: bbf58101149be964c93afa98d3948633
+    dependencyHash: 46c14fd301bf6a11518693a9fa076308
+  - role: baked-prefab
+    assetGuid: 502011bc48260454abd9b398730c1c58
+    dependencyHash: 94a3541107d1f8610226ab772ac6f140
+  sourceBlueprintHash: 609bc6002a9f96efdf72d3d979bb45783b0f747d204aacc1e58926c6e7e49953
+  finalBlueprintHash: e4883b5c929b79cb5fe38138492b2b8ba0c8a6de2a74c167520510bb9c09d838
+  catalogPlanningHash: 26bb0ffa1feac6845846d9275fbb75536df66cc2faeeb1fc27d10d1a22cf9c2c
+  contentRealizationHash: 13c01e1c83cf2218d9a2fb6187edc89c2b590afe02852f86d110b4c3b9598fcc
+  gameplayBuildConfigHash: 0819b0b6e7e78561bc50f9cfbfeaaad00894ecc6e91fc9d25c9849ebc116e41c
+  materialDependencyHash: e1674c1ec50ab6861c6b7720985f1eb2e8684b623a9785441d6527dfefa8325e
+  overrideHash: c48b3cbd790da3fa70b91978d625520e32500910365f3d57b7781b68013d758f

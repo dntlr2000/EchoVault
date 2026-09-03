@@ -1,4 +1,7 @@
 ﻿<Solution>
-  <Project Path="Assembly-CSharp-Editor.csproj" />
-  <Project Path="Assembly-CSharp.csproj" />
+  <Project Path="RogueDungeonLab.Runtime.csproj" />
+  <Project Path="CodexRemix1.Game.Runtime.csproj" />
+  <Project Path="CodexRemix1.Game.PlayModeTests.csproj" />
+  <Project Path="CodexRemix1.Game.Editor.csproj" />
+  <Project Path="CodexRemix1.Game.EditModeTests.csproj" />
 </Solution>

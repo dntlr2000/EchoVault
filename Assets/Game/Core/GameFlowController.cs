@@ -1,0 +1,74 @@
+using System.Collections;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+namespace CodexRemix1.Game
+{
+    [DisallowMultipleComponent]
+    public sealed class GameFlowController : MonoBehaviour
+    {
+        [SerializeField] private MissionDirector missionDirector;
+        [SerializeField, Min(0f)] private float briefingDuration = 1.25f;
+
+        private bool immediateStartRequested;
+
+        public MissionDirector MissionDirector { get { return missionDirector; } }
+
+        // 장면 내 MissionDirector 참조를 확정합니다.
+        private void Awake()
+        {
+            ResolveMissionDirector();
+        }
+
+        // 한 프레임 뒤 브리핑을 시작하고 지정 시간이 지나면 릴레이 단계로 진행합니다.
+        private IEnumerator Start()
+        {
+            yield return null;
+            if (missionDirector == null || immediateStartRequested)
+                yield break;
+
+            missionDirector.BeginMission();
+            if (briefingDuration > 0f)
+                yield return new WaitForSeconds(briefingDuration);
+
+            if (immediateStartRequested)
+                yield break;
+
+            missionDirector.BeginRelayPhase();
+        }
+
+        // 플레이어 사망을 현재 임무 실패로 전달합니다.
+        public void HandlePlayerFailed()
+        {
+            ResolveMissionDirector();
+            missionDirector?.FailMission();
+        }
+
+        // 활성 장면을 다시 로드해 모든 런타임 상태를 깨끗하게 초기화합니다.
+        public void RestartMission()
+        {
+            Scene activeScene = SceneManager.GetActiveScene();
+            if (activeScene.IsValid())
+                SceneManager.LoadScene(activeScene.buildIndex >= 0 ? activeScene.buildIndex : 0);
+        }
+
+        // 자동 검증이 브리핑 대기 없이 플레이 단계를 시작하게 합니다.
+        public void StartMissionImmediately()
+        {
+            immediateStartRequested = true;
+            ResolveMissionDirector();
+            if (missionDirector == null)
+                return;
+
+            missionDirector.BeginMission();
+            missionDirector.BeginRelayPhase();
+        }
+
+        // 비어 있는 참조를 장면의 MissionDirector로 보강합니다.
+        private void ResolveMissionDirector()
+        {
+            if (missionDirector == null)
+                missionDirector = FindAnyObjectByType<MissionDirector>();
+        }
+    }
+}

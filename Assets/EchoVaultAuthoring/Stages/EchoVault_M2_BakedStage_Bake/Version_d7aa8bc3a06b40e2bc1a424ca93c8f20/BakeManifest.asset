@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2de8dcbe01a6036429ea7c99ea883977, type: 3}
+  m_Name: BakeManifest
+  m_EditorClassIdentifier: RogueDungeonLab.Runtime::RogueDungeonLab.DungeonBakeManifest
+  formatVersion: 2
+  builderVersion: 2
+  sourceBlueprint: {fileID: 11400000, guid: ddf6691147845e34a8f56fb44a3c92c4, type: 2}
+  sourceOverrides: {fileID: 11400000, guid: 69c1a83e7a937664fa5d2a8553948ef4, type: 2}
+  sourceCatalog: {fileID: 11400000, guid: 30ff31cb088a2f9419367675b0babba5, type: 2}
+  sourceRuntimeSettings: {fileID: 11400000, guid: 4e7f8109a8ddf4449901f128dc62b434, type: 2}
+  materialSet: {fileID: 11400000, guid: 9b330ecf01910fc41b544cf5f391563b, type: 2}
+  bakedPrefab: {fileID: 8712313613257981616, guid: f21b1b24158242549a490ba689f9f143, type: 3}
+  ownedArtifacts:
+  - role: floor-mesh
+    assetGuid: 47537020cde018241821819e5d0cb92d
+    dependencyHash: 39bda5aab0679b39e85242b52ba629ca
+  - role: wall-mesh
+    assetGuid: 683a276184dca8b4a84664da00046c42
+    dependencyHash: b71c2930503c302532249a0b900c6e75
+  - role: baked-prefab
+    assetGuid: f21b1b24158242549a490ba689f9f143
+    dependencyHash: 86d65ad3d1fa5e2b8c6dea0372728061
+  sourceBlueprintHash: b9bdb97495d4106c65166cfe3e2edab8531eff8f5c937957739aac7aca25240f
+  finalBlueprintHash: 1b4e8c99951d0f1014d8f88549d583cb6fc6dc34a68d04adae36ddc3ad9862c9
+  catalogPlanningHash: 26bb0ffa1feac6845846d9275fbb75536df66cc2faeeb1fc27d10d1a22cf9c2c
+  contentRealizationHash: c179278bc01afd930908574994eaa43612d1fa71019676433ee5e69036a82592
+  gameplayBuildConfigHash: 0819b0b6e7e78561bc50f9cfbfeaaad00894ecc6e91fc9d25c9849ebc116e41c
+  materialDependencyHash: 292b62956a6c49c077d198fe100891bbfa9df1bfddd75ebac3590d5df2c79714
+  overrideHash: bd363dbad7f4d583db2fb88bdab9b66d67294ce38bad3aa9e5bdb79be34f8d14

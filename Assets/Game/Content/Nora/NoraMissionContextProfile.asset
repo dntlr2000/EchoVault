@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f1a97782eed323468bf2ede1b6c60eb, type: 3}
+  m_Name: NoraMissionContextProfile
+  m_EditorClassIdentifier: CodexRemix1.Game.Runtime::CodexRemix1.Game.NoraMissionContextProfile
+  briefing: "\uCE68\uD22C \uACBD\uB85C\uAC00 \uC5F4\uB838\uC2B5\uB2C8\uB2E4. \uB450
+    \uC804\uB825 \uC911\uACC4\uAE30\uB97C \uBCF5\uAD6C\uD558\uC138\uC694."
+  activatingRelays: "\uC911\uACC4\uAE30 \uC2E0\uD638\uB97C \uCD94\uC801 \uC911\uC785\uB2C8\uB2E4.
+    \uD544\uC694\uD558\uBA74 '\uBAA9\uD45C \uC704\uCE58 \uD45C\uC2DC'\uB97C \uC694\uCCAD\uD558\uC138\uC694."
+  vaultUnlocked: "\uB450 \uC911\uACC4\uAE30\uAC00 \uB3D9\uAE30\uD654\uB410\uC2B5\uB2C8\uB2E4.
+    \uC911\uC559 \uAE08\uACE0\uC5D0\uC11C \uC5D0\uCF54 \uCF54\uC5B4\uB97C \uD68C\uC218\uD558\uC138\uC694."
+  coreAcquired: "\uCF54\uC5B4 \uC5F0\uACB0\uC744 \uD655\uC778\uD588\uC2B5\uB2C8\uB2E4.
+    \uBCF4\uC548 \uACBD\uBCF4 \uC804\uD658\uC5D0 \uB300\uBE44\uD558\uC138\uC694."
+  alarmEscape: "\uBCF4\uC548 \uACBD\uBCF4\uAC00 \uD65C\uC131\uD654\uB410\uC2B5\uB2C8\uB2E4.
+    \uC785\uAD6C \uCD94\uCD9C \uAD6C\uC5ED\uC73C\uB85C \uBCF5\uADC0\uD558\uC138\uC694.
+    \uAC00\uAE4C\uC6B4 \uBE44\uC0C1\uBB38\uC740 1\uD68C \uC6B0\uD68C\uD560 \uC218
+    \uC788\uC2B5\uB2C8\uB2E4."
+  finalChoice: "\uCF54\uC5B4 \uC804\uC1A1\uC740 NORA \uD574\uBC29, \uCF54\uC5B4 \uD3D0\uAE30\uB294
+    \uC704\uD5D8 \uCC28\uB2E8\uC785\uB2C8\uB2E4. \uCD5C\uC885 \uACB0\uC815\uC744
+    \uC120\uD0DD\uD558\uC138\uC694."
+  completed: "\uC784\uBB34 \uC885\uB8CC\uB97C \uD655\uC778\uD588\uC2B5\uB2C8\uB2E4."

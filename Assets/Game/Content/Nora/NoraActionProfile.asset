@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f26a839bc534304c8395ea45d922250, type: 3}
+  m_Name: NoraActionProfile
+  m_EditorClassIdentifier: AiCharacterKit.Unity::AiCharacterKit.Unity.Actions.NpcActionProfile
+  bindings:
+  - triggerId: request_reveal_nearest_relay
+    conditionDescription: "사용자가 중계기나 다음 목표의 위치 표시를 요청하면 선택한다. 현재 단계·거리·남은 횟수는 추론하거나 거부하지 말고 게임 클라이언트의 CanExecute 검증에 맡긴다."
+    exampleUserText: "\uB2E4\uC74C \uC911\uACC4\uAE30 \uD45C\uC2DC"
+    actionId: reveal_nearest_relay
+    priority: 100
+  - triggerId: request_open_emergency_gate
+    conditionDescription: "사용자가 비상문 개방이나 우회를 요청하면 선택한다. 현재 단계·거리·문 상태·남은 횟수는 추론하거나 거부하지 말고 게임 클라이언트의 CanExecute 검증에 맡긴다."
+    exampleUserText: "\uBE44\uC0C1\uBB38 \uC5F4\uAE30"
+    actionId: open_emergency_gate
+    priority: 300
+  - triggerId: request_emergency_repair
+    conditionDescription: "사용자가 드론 긴급 수리나 체력 회복을 요청하면 선택한다. 생존·손상·진행 단계·남은 횟수는 추론하거나 거부하지 말고 게임 클라이언트의 CanExecute 검증에 맡긴다."
+    exampleUserText: "\uAE34\uAE09 \uC218\uB9AC"
+    actionId: emergency_repair
+    priority: 200

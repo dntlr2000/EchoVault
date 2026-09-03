@@ -1,0 +1,25 @@
+{
+  "name": "CodexRemix1.Game.PlayModeTests",
+  "rootNamespace": "CodexRemix1.Game.Tests.PlayMode",
+  "references": [
+    "AiCharacterKit.Core",
+    "AiCharacterKit.Unity",
+    "CodexRemix1.Game.Runtime",
+    "RogueDungeonLab.Runtime",
+    "Unity.InputSystem"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [
+    "UNITY_INCLUDE_TESTS"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

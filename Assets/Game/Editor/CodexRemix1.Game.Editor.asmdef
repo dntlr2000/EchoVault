@@ -1,0 +1,21 @@
+{
+  "name": "CodexRemix1.Game.Editor",
+  "rootNamespace": "CodexRemix1.Game.Editor",
+  "references": [
+    "AiCharacterKit.Core",
+    "AiCharacterKit.Unity",
+    "CodexRemix1.Game.Runtime",
+    "RogueDungeonLab.Runtime"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

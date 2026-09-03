@@ -1,0 +1,271 @@
+{
+  "schemaVersion": 1,
+  "collection": "ECHO VAULT M4",
+  "blender": "5.0.1",
+  "source": "../HeroAssets.blend",
+  "axis": "Y-up / +Z-forward in Unity",
+  "assets": [
+    {
+      "name": "EchoCore",
+      "file": "EchoCore.fbx",
+      "sha256": "11231e4a9237f3741cd3f355a6820cdcd883d187b365e9059ada6f9ec7922f64",
+      "triangles": 4636,
+      "meshCount": 10,
+      "unit": "meter",
+      "anchors": [
+        "EchoCore",
+        "CoreRotor"
+      ],
+      "materials": [
+        "M4_Armor",
+        "M4_Brass",
+        "M4_Ceramic",
+        "M4_Emit_Cyan",
+        "M4_Emit_Violet",
+        "M4_Titanium"
+      ]
+    },
+    {
+      "name": "PlayerDrone",
+      "file": "PlayerDrone.fbx",
+      "sha256": "61fe170a08ab4ddff8ad3be6aa78ac047049fc279f48b613a5fdaad21b43b3d6",
+      "triangles": 15928,
+      "meshCount": 42,
+      "unit": "meter",
+      "anchors": [
+        "PlayerDrone",
+        "Muzzle"
+      ],
+      "materials": [
+        "M4_Armor",
+        "M4_Ceramic",
+        "M4_Emit_Cyan",
+        "M4_Emit_White",
+        "M4_Rubber",
+        "M4_Titanium"
+      ]
+    },
+    {
+      "name": "PowerRelay",
+      "file": "PowerRelay.fbx",
+      "sha256": "379b25e41998db67e552a2ee98467a61df0220d1a83aba0ddd0c823c94e823f1",
+      "triangles": 8020,
+      "meshCount": 22,
+      "unit": "meter",
+      "anchors": [
+        "PowerRelay",
+        "InteractionAnchor"
+      ],
+      "materials": [
+        "M4_Armor",
+        "M4_Brass",
+        "M4_Caution",
+        "M4_Ceramic",
+        "M4_Emit_Amber",
+        "M4_Rubber",
+        "M4_Titanium"
+      ]
+    },
+    {
+      "name": "SecurityTurret",
+      "file": "SecurityTurret.fbx",
+      "sha256": "a8a1fe66a2317664b094dc0937e2d6d05bde1e9e52fef654a9ff1b77c3892aa9",
+      "triangles": 4928,
+      "meshCount": 16,
+      "unit": "meter",
+      "anchors": [
+        "SecurityTurret",
+        "Head",
+        "Muzzle.001"
+      ],
+      "materials": [
+        "M4_Armor",
+        "M4_Ceramic",
+        "M4_Emit_Red",
+        "M4_Rubber",
+        "M4_Titanium"
+      ]
+    },
+    {
+      "name": "EmergencyGate",
+      "file": "EmergencyGate.fbx",
+      "sha256": "b6b5d81d79d7642e0dfd6165b40790154757781c4db2f355bb93d7efd40a2ee7",
+      "triangles": 10152,
+      "meshCount": 54,
+      "unit": "meter",
+      "anchors": [
+        "EmergencyGate",
+        "Panel",
+        "ShutterVisual"
+      ],
+      "materials": [
+        "M4_Armor",
+        "M4_Caution",
+        "M4_Emit_Amber",
+        "M4_Rubber",
+        "M4_Titanium"
+      ]
+    },
+    {
+      "name": "DataCache",
+      "file": "DataCache.fbx",
+      "sha256": "dbe26e47127910dd8c39ec90238becbebd33fc2d86ef21b8050c39c6b2b2172b",
+      "triangles": 3400,
+      "meshCount": 14,
+      "unit": "meter",
+      "anchors": [
+        "DataCache",
+        "InteractionAnchor.001"
+      ],
+      "materials": [
+        "M4_Armor",
+        "M4_Ceramic",
+        "M4_Emit_Violet",
+        "M4_Rubber",
+        "M4_Titanium"
+      ]
+    },
+    {
+      "name": "PowerCell",
+      "file": "PowerCell.fbx",
+      "sha256": "c75f4cb61b5b860397fe30c3c3f587b9de2e2116ff883e4da83f4ac412bea297",
+      "triangles": 6908,
+      "meshCount": 19,
+      "unit": "meter",
+      "anchors": [
+        "PowerCell"
+      ],
+      "materials": [
+        "M4_Armor",
+        "M4_Caution",
+        "M4_Ceramic",
+        "M4_Emit_Amber",
+        "M4_Rubber",
+        "M4_Titanium"
+      ]
+    }
+  ],
+  "materials": {
+    "M4_Titanium": {
+      "color": [
+        0.42,
+        0.52,
+        0.61,
+        1
+      ],
+      "metallic": 0.82,
+      "roughness": 0.3,
+      "emissionStrength": 0
+    },
+    "M4_Armor": {
+      "color": [
+        0.035,
+        0.075,
+        0.105,
+        1
+      ],
+      "metallic": 0.65,
+      "roughness": 0.38,
+      "emissionStrength": 0
+    },
+    "M4_Ceramic": {
+      "color": [
+        0.72,
+        0.85,
+        0.88,
+        1
+      ],
+      "metallic": 0.35,
+      "roughness": 0.26,
+      "emissionStrength": 0
+    },
+    "M4_Rubber": {
+      "color": [
+        0.012,
+        0.019,
+        0.027,
+        1
+      ],
+      "metallic": 0.1,
+      "roughness": 0.68,
+      "emissionStrength": 0
+    },
+    "M4_Brass": {
+      "color": [
+        0.57,
+        0.28,
+        0.06,
+        1
+      ],
+      "metallic": 0.8,
+      "roughness": 0.27,
+      "emissionStrength": 0
+    },
+    "M4_Caution": {
+      "color": [
+        0.98,
+        0.52,
+        0.055,
+        1
+      ],
+      "metallic": 0.25,
+      "roughness": 0.4,
+      "emissionStrength": 0
+    },
+    "M4_Emit_Cyan": {
+      "color": [
+        0.06,
+        0.78,
+        1.0,
+        1
+      ],
+      "metallic": 0.25,
+      "roughness": 0.23,
+      "emissionStrength": 2.5
+    },
+    "M4_Emit_Amber": {
+      "color": [
+        1.0,
+        0.38,
+        0.025,
+        1
+      ],
+      "metallic": 0.25,
+      "roughness": 0.23,
+      "emissionStrength": 2.0
+    },
+    "M4_Emit_Red": {
+      "color": [
+        1.0,
+        0.06,
+        0.08,
+        1
+      ],
+      "metallic": 0.25,
+      "roughness": 0.23,
+      "emissionStrength": 2.0
+    },
+    "M4_Emit_Violet": {
+      "color": [
+        0.53,
+        0.15,
+        1.0,
+        1
+      ],
+      "metallic": 0.25,
+      "roughness": 0.23,
+      "emissionStrength": 2.4
+    },
+    "M4_Emit_White": {
+      "color": [
+        0.65,
+        0.95,
+        1.0,
+        1
+      ],
+      "metallic": 0.25,
+      "roughness": 0.23,
+      "emissionStrength": 1.5
+    }
+  }
+}

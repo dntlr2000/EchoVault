@@ -6,6 +6,12 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Game/Scenes/M2_EchoVault.unity
+    guid: 22082134c788dd64fa33818a3a5b6a21
+  - enabled: 1
+    path: Assets/Game/Scenes/M1_Graybox.unity
+    guid: 7869a94533d1d1f41aba1515ff77c8e9
+  - enabled: 1
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
   m_configObjects:

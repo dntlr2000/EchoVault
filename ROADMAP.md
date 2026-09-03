@@ -2,7 +2,7 @@
 
 > 3D 탑다운 마이크로 익스트랙션 액션 프로토타입
 
-- 기준일: 2026-09-02
+- 기준일: 2026-09-03
 - 대상 프로젝트: `Codex_Remix1`
 - 기준 엔진: Unity `6000.5.3f1`
 - 기준 플랫폼: Windows PC
@@ -45,20 +45,29 @@
 - [x] PC/Mobile URP 품질 프로파일 생성
 - [x] `SampleScene`이 Build Settings에 등록됨
 - [x] 기존 에디터 로그에서 C# 컴파일 오류가 발견되지 않음
+- [x] `Assets/Game` 런타임·에디터·테스트 Assembly Definition 경계 구성
+- [x] M1 회색 상자 장면, 게임플레이 Prefab과 전체 임무 흐름 구현
+- [x] M1 EditMode·PlayMode·Windows Player 자동 검증 구성
+- [x] Git 저장소와 Unity용 ignore 기준선 구성
+- [x] LevelMaker Core `0.12.0` 임베디드 패키지 및 ECHO VAULT modular Stage 통합
+- [x] M2 Baked 대표 임무, Content Binder, 결정성·Clean Restart 검증 구성
+- [x] M2 EditMode·PlayMode·Windows Player 전체 흐름 자동 검증 구성
+- [x] 새 seed `1124437154`, 10방/446셀 Baked Stage 재통합 및 소비자 시드·해시·경보등 계약 갱신
+- [x] AI Character Kit `0.3.0`과 NORA 오프라인 Mock 프로파일 통합
+- [x] M3 제한 행동 3종, 통신 패널, 선택 data cache와 안전 경로 구현
+- [x] M3 Mono Windows Test Player 전체 PlayMode 검증 구성
+- [x] M3 비상문 실물 차단·독립 셔터·NORA 없는 실제 우회 이동 및 채팅 포커스 소유권 보완
+- [x] M4 영웅 자산 6세트/7모델, URP 재질, Model Prefab Variant와 portable ZIP 제작
+- [x] 최신 EditMode `23/23`, PlayMode `27/27`, Mono Standalone `60/60` 및 화면 17장 검수
 
 ### 아직 없는 요소
 
-- [ ] Git 저장소와 Unity용 ignore 규칙
-- [ ] 게임 전용 폴더 및 Assembly Definition 경계
-- [ ] AI Character Kit 통합
-- [ ] LevelMaker 통합
-- [ ] 게임플레이 코드와 프리팹
-- [ ] 대표 임무와 리믹스 임무
-- [ ] 게임 전용 메시, 재질, VFX, UI, 음향
-- [ ] EditMode/PlayMode/Player 검증 시나리오
+- [ ] 선별한 LevelMaker 리믹스 후보 두 개의 실제 Stage 제작·실플레이 검수
+- [ ] 환경 세부 재질·VFX·완성형 UI·음향 폴리시와 전체 전투 수동 완주 검수
 
-현재 프로젝트는 URP Empty Template에 가까우므로 기존 게임 코드를 마이그레이션하는 단계 없이
-아키텍처와 전체 플레이 흐름을 처음부터 세울 수 있다.
+새 M2 대표 Stage를 보존한 채 M3 잔여 기능과 M4 자산 교체를 완료했다. 다음 우선 작업은 M5 폴리시다.
+이번 완료는 자동 기능 검증과 제작자 화면 검수 기준이며, 7~10분 조작감·전투 난이도·OS IME 조합의
+최종 수동 승인은 M6에 남긴다. 상세 증거는 [M3_M4_COMPLETION.md](M3_M4_COMPLETION.md)를 참고한다.
 
 ## 3. 범위와 우선순위
 
@@ -134,16 +143,20 @@ M1에서 처음부터 끝까지 플레이할 수 있어야 한다. 이후 단계
 
 ### 작업
 
-- [ ] `M0-01` Git 저장소와 Unity용 `.gitignore` 구성
-- [ ] `M0-02` 현재 빈 템플릿을 기준 커밋으로 보존
-- [ ] `M0-03` `Assets/Game` 중심의 런타임·에디터·테스트 폴더 구성
-- [ ] `M0-04` Runtime, Editor, Tests Assembly Definition 경계 정의
-- [ ] `M0-05` 네임스페이스, Prefab, ScriptableObject, Content Key 명명 규칙 기록
-- [ ] `M0-06` AI Character Kit `0.3.0`의 실제 입수 경로와 Unity 6.5 호환성 확인 후 버전 고정
-- [ ] `M0-07` LevelMaker Runtime Core/Bake Authoring의 실제 입수 경로와 호환성 확인 후 버전 고정
-- [ ] `M0-08` Player Verification Pipeline `0.4.0` 적용 방법과 필수 공개 Facade 계약 확인
-- [ ] `M0-09` Input Actions를 게임 조작표에 맞게 정리
-- [ ] `M0-10` 튜토리얼 `Readme` 자산 제거 여부를 결정하고 기준선 이후 처리
+- [x] `M0-01` Git 저장소와 Unity용 `.gitignore` 구성
+- [x] `M0-02` 현재 빈 템플릿을 기준 커밋으로 보존
+- [x] `M0-03` `Assets/Game` 중심의 런타임·에디터·테스트 폴더 구성
+- [x] `M0-04` Runtime, Editor, Tests Assembly Definition 경계 정의
+- [x] `M0-05` 네임스페이스, Prefab, ScriptableObject, Content Key 명명 규칙 기록
+- [x] `M0-06` AI Character Kit `0.3.0`의 실제 입수 경로와 Unity 6.5 호환성 확인 후 버전 고정
+- [x] `M0-07` LevelMaker Runtime Core/Bake Authoring의 실제 입수 경로와 호환성 확인 후 버전 고정
+- [x] `M0-08` 세션 Player Verification skill 우선·명령줄 fallback·Mono Player 공개 검증 계약 고정
+- [x] `M0-09` Input Actions를 게임 조작표에 맞게 정리하고 런타임 입력 경로에 연결
+- [x] `M0-10` 기준 커밋 이후 Unity 템플릿 `Readme`·`TutorialInfo` 자산 제거
+
+> M0는 2026-09-03에 완료했다. Player Verification 기능은 프로젝트 UPM 의존성으로 복사하지 않고
+> 세션 skill을 우선 사용한다. skill이 노출되지 않은 세션에서는 기존 명령줄 스모크를 사용하며,
+> Windows 검증 Player의 스크립팅 백엔드는 Mono로 고정한다.
 
 ### 계획 폴더 경계
 
@@ -164,8 +177,19 @@ Assets/Game
 
 - 버전이 고정된 `Packages/manifest.json`과 lock 파일
 - 게임 전용 Assembly Definition과 폴더 구조
-- 프로젝트 명명·의존성 규칙 문서
+- 프로젝트 명명·의존성 규칙 문서 `PROJECT_CONVENTIONS.md`
 - 변경 이력을 보존할 수 있는 저장소 기준선
+
+### 완료 증거
+
+- `PROJECT_CONVENTIONS.md`에 프로토타입 규칙 v0.1과 기존 식별자 보존 원칙 기록
+- 프로젝트 전역 `InputSystem_Actions.inputactions`에 Gameplay `8개`, UI `6개` Action 고정
+- `PlayerDroneController`의 `Keyboard.current`·`Mouse.current` 직접 폴링 제거
+- Unity 템플릿 `Assets/Readme.asset`과 `Assets/TutorialInfo` 제거
+- Standalone scripting backend를 `Mono2x`로 명시하고 M1·M2 Player Builder에서 빌드 전 검증
+- EditMode `8/8`, PlayMode `6/6` 통과
+- Windows64 Development Mono Player 빌드 성공, 경고 `0`
+- Mono Player M2 자동 완주: `Completed / ReleaseNora`, 종료 코드 `0`
 
 ### 완료 게이트
 
@@ -182,20 +206,23 @@ Assets/Game
 
 ### 작업
 
-- [ ] `M1-01` `MissionDirector`와 명시적 임무 상태 전이 구현
-- [ ] `M1-02` 게임 시작, 실패, 재시작, 결과 처리를 담당하는 `GameFlowController` 구현
-- [ ] `M1-03` WASD 이동과 탑다운 마우스 조준 구현
-- [ ] `M1-04` 과열 기반 펄스 무기 구현
-- [ ] `M1-05` 재사용 대기시간 기반 대시 구현
-- [ ] `M1-06` 목표·위협·상호작용 대상을 표시하는 스캔 구현
-- [ ] `M1-07` 공통 피해, 체력, 파괴 계약 구현
-- [ ] `M1-08` 회색 상자 감시 포탑과 순찰 감시구 구현
-- [ ] `M1-09` 전력 중계기, 레이저 격자, 불안정 전력 셀 구현
-- [ ] `M1-10` 두 중계기 활성화 후 금고가 열리는 규칙 구현
-- [ ] `M1-11` 코어 회수 후 경보·탈출 상태 전환 구현
-- [ ] `M1-12` NORA 해방/코어 폐기 선택과 임시 결과 화면 구현
-- [ ] `M1-13` 목표, 체력, 과열, 대시 상태를 보여주는 최소 HUD 구현
-- [ ] `M1-14` 고정 회색 상자 씬으로 7~10분 흐름 플레이테스트
+- [x] `M1-01` `MissionDirector`와 명시적 임무 상태 전이 구현
+- [x] `M1-02` 게임 시작, 실패, 재시작, 결과 처리를 담당하는 `GameFlowController` 구현
+- [x] `M1-03` WASD 이동과 탑다운 마우스 조준 구현
+- [x] `M1-04` 과열 기반 펄스 무기 구현
+- [x] `M1-05` 재사용 대기시간 기반 대시 구현
+- [x] `M1-06` 목표·위협·상호작용 대상을 표시하는 스캔 구현
+- [x] `M1-07` 공통 피해, 체력, 파괴 계약 구현
+- [x] `M1-08` 회색 상자 감시 포탑과 순찰 감시구 구현
+- [x] `M1-09` 전력 중계기, 레이저 격자, 불안정 전력 셀 구현
+- [x] `M1-10` 두 중계기 활성화 후 금고가 열리는 규칙 구현
+- [x] `M1-11` 코어 회수 후 경보·탈출 상태 전환 구현
+- [x] `M1-12` NORA 해방/코어 폐기 선택과 임시 결과 화면 구현
+- [x] `M1-13` 목표, 체력, 과열, 대시 상태를 보여주는 최소 HUD 구현
+- [x] `M1-14` 고정 회색 상자 씬의 전체 흐름을 PlayMode와 Windows Player 자동 완주로 검증
+
+> M1의 구현·기능 게이트는 2026-09-02에 완료했다. 목표 플레이 시간 7~10분과 실제
+> 키보드·마우스 조작감은 자동 결과로 대체하지 않으며 M6 수동 검수에서 별도로 승인한다.
 
 ### 구현 원칙
 
@@ -211,6 +238,17 @@ Assets/Game
 - 적 2종과 기믹 3종의 임시 Prefab
 - 최소 HUD와 결과 화면
 - 전체 흐름 PlayMode 스모크 테스트
+
+### 완료 증거
+
+- 대표 장면: `Assets/Game/Scenes/M1_Graybox.unity`
+- 생성 Prefab: `Assets/Game/Generated/M1/Prefabs`
+- EditMode: 3/3 통과
+- PlayMode: 2/2 통과 — 전체 진행과 실패 후 Clean Restart
+- Windows64 Development Player: 경고 0으로 빌드
+- Player 자동 완주: `Completed / ReleaseNora`, 종료 코드 0
+- 두 엔딩: EditMode/Player에서 NORA 해방, PlayMode에서 코어 폐기 검증
+- 정상·경보 화면 캡처에서 냉색/적색 환경 전환과 목표 상태 변화를 확인
 
 ### 완료 게이트
 
@@ -229,17 +267,25 @@ Assets/Game
 
 ### 작업
 
-- [ ] `M2-01` LevelMaker Runtime Core와 Bake Authoring 통합
-- [ ] `M2-02` 방, 연결부, 적, 기믹, 소품의 Content Key 카탈로그 정의
-- [ ] `M2-03` StableV2 후보 시드 생성
-- [ ] `M2-04` 6~8개 방으로 구성된 플레이 흐름 후보를 수동 검수
-- [ ] `M2-05` 대표 시드를 `DungeonBlueprintAsset`으로 저장
-- [ ] `M2-06` `DungeonStageOverrides`로 중계기, 금고, 특수문, 탈출 연출 위치 조정
-- [ ] `M2-07` 대표 임무 `BakedPrefab` 생성
-- [ ] `M2-08` `DungeonStageBootstrap`과 `DungeonContentBinder` 구현
-- [ ] `M2-09` Stable ID와 게임플레이 객체를 연결하고 누락 Content Key를 실패로 처리
-- [ ] `M2-10` 같은 Blueprint/hash가 반복 로드되는지 검증
-- [ ] `M2-11` 대표 임무 안정화 후 리믹스 후보 시드 두 개 선별
+- [x] `M2-01` LevelMaker Runtime Core와 Bake Authoring 통합
+- [x] `M2-02` 방, 연결부, 적, 기믹, 소품의 Content Key 카탈로그 정의
+- [x] `M2-03` StableV2 후보 시드 생성
+- [x] `M2-04` 초기 6~8방 후보 검수 후 사용자 재저작한 10방 대표 Stage의 배치·연결 구조 반영
+- [x] `M2-05` 대표 시드를 `DungeonBlueprintAsset`으로 저장
+- [x] `M2-06` `DungeonStageOverrides`로 중계기, 금고, 특수문, 탈출 연출 위치 조정
+- [x] `M2-07` 대표 임무 `BakedPrefab` 생성
+- [x] `M2-08` `DungeonStageBootstrap`과 `DungeonContentBinder` 구현
+- [x] `M2-09` Stable ID와 게임플레이 객체를 연결하고 누락 Content Key를 실패로 처리
+- [x] `M2-10` 같은 Blueprint/hash가 반복 로드되는지 검증
+- [x] `M2-11` 초기 7방 설정의 리믹스 후보 두 개 선별 — 새 10방 기준 재검증은 M7
+- [x] `M2-12` seed `1124437154`의 modular Stage 재반영, 시드·해시·경보등 좌표 갱신, 기존 M3 설정 보존
+- [x] `M2-13` 새 16개 배치, 비상문 차단 가정 대체 경로, 이전 RunState 거부와 소비자 Player 회귀 검증
+
+> M2는 2026-09-03에 새 10방 Stage로 재통합했다. 소비자 EditMode `15/15`, M2 PlayMode `5/5`,
+> skill의 Mono `INSTRUMENTED_STANDALONE` assertion `31/31`, `PLAYER_VERIFIED`다.
+> 재통합 당시 전체 Editor PlayMode는 `17/20`이었다. NORA 클릭 포커스 3개 실패 이력은 보존했으며,
+> 후속 M3/M4에서 원인을 수정해 최신 전체 `27/27`을 통과했다. 문 Collider와 실제 우회 이동도 검증했다.
+> 실제 7~10분 전투 포함 완주와 OS IME 조합은 M6 수동 게이트로 남긴다.
 
 ### 대표 임무 공간 목표
 
@@ -257,11 +303,41 @@ Assets/Game
 
 ### 산출물
 
-- Content Key 카탈로그
-- 대표 Saved Blueprint와 Override
-- 대표 Baked Prefab
-- 대표 Stage ID와 Blueprint hash 검증 자료
-- 검수된 리믹스 후보 두 개
+- 임베디드 Runtime Core: `Packages/com.dntlr2000.rogue-dungeon-lab.core` (`0.12.0`)
+- 대표 Stage Definition: `Assets/EchoVaultAuthoring/Stages/EchoVault_M2_BakedStage.asset`
+- 대표 Baked Prefab: `Assets/EchoVaultAuthoring/Stages/EchoVault_M2_BakedStage_Bake/Version_d7aa8bc3a06b40e2bc1a424ca93c8f20/Stage.prefab`
+- 통합 씬: `Assets/Game/Scenes/M2_EchoVault.unity`
+- Content Key·Stable ID 계약 및 Binder: `Assets/Game/DungeonIntegration`
+- 소비자 통합 인계서: `ECHO_VAULT_M2_INTEGRATION.md`
+
+### 대표 Stage 고정값
+
+| 항목 | 값 |
+|---|---|
+| Stage ID | `echo-vault-representative-v1` |
+| Seed / Generator | `1124437154` / StableV2 `2` |
+| 공간 | `41×40`, 셀 `3m`, 벽 `3.01m`, 방 `10`, 바닥 `446`셀 |
+| Source hash | `b9bdb97495d4106c65166cfe3e2edab8531eff8f5c937957739aac7aca25240f` |
+| Override hash | `bd363dbad7f4d583db2fb88bdab9b66d67294ce38bad3aa9e5bdb79be34f8d14` |
+| Final hash | `1b4e8c99951d0f1014d8f88549d583cb6fc6dc34a68d04adae36ddc3ad9862c9` |
+| Package SHA-256 | `9055fbd16a2320c344915ce88bbd25c999c7d149cf036cdfd1e615b4787c7c98` |
+
+### 완료 증거
+
+- Content 배치 `16/16`, Stable ID `16/16` 고유, 9개 제품 Content Key의 예상 수량 일치
+- 알 수 없는 Content Key, 중복 Stable ID, Stage/hash 불일치는 `DungeonStageBootstrap`이 실패로 종료
+- Baked Stage 반복 로드에서 Final hash와 Stable ID 집합 동일
+- 대표 흐름 `relay → core → alarm → extraction → final choice → Completed` 통과
+- Enemy/Destructible 제거 상태를 Stable ID별 정확히 한 번 기록하고 Clean Restart에서 초기화
+- M2 재통합 당시 EditMode `15/15`, M2 PlayMode `5/5`; 전체 `17/20`의 UI 실패 3개는 후속 M3/M4에서 해결 (M6-08)
+- Windows64 Mono `INSTRUMENTED_STANDALONE`: assertion `31/31`, `PLAYER_VERIFIED`, 두 엔딩·재시작·NORA 제거 후 공개 API 완주
+- 빌드 오류 `0`, 외부 검증 시나리오의 deprecated API 경고 `2`; skill 최종 blockers/failures `0`
+- Player 캡처 4장: 새 입구·한글 입력·경보 금고·비상문 확인. 실제 OS IME 조합이나 전체 동선 이동을 대신하지 않음
+- 새 Blueprint는 비상문 셀을 차단해도 필수 목표에 도달. 코어→추출 최단 거리 개방 `73`셀 / 차단 `75`셀 (물리 Collider 검증 아님)
+- 이전 seed/hash의 RunState는 동일 Stable ID 여부와 관계없이 기본 Reject 정책으로 거부
+- 증거: `E:\CodexValidation\M2Reimport1124437154_20260903` (`ECHO_VAULT_M2_INTEGRATION.md` 상세 참조)
+- 이전 7방 리믹스 후보 seed `42448` / `43318`은 이력으로만 보존하며 새 10방 설정에서 M7 재검증 필요
+- M3/M4 회귀: 동일 seed/hash/식별자 유지, EditMode `23/23`, 전체 PlayMode `27/27`, Mono Standalone `60/60`
 
 ### 완료 게이트
 
@@ -279,16 +355,24 @@ Assets/Game
 
 ### 작업
 
-- [ ] `M3-01` NORA Character Profile과 임무 단계별 대화 컨텍스트 작성
-- [ ] `M3-02` 자막, 상태, 빠른 명령을 표시하는 `NoraPresentationDriver` 구현
-- [ ] `M3-03` `reveal_nearest_relay` Action Profile/Handler 구현
-- [ ] `M3-04` `open_emergency_gate` Action Profile/Handler 구현
-- [ ] `M3-05` `emergency_repair` Action Profile/Handler 구현
-- [ ] `M3-06` 세 행동의 `CanExecute` 조건을 게임 코드에서 최종 검증
-- [ ] `M3-07` 목표 위치, 문 우회, 긴급 수리 빠른 명령 버튼 구현
-- [ ] `M3-08` Mock 응답과 진행 필수 안내문 작성
-- [ ] `M3-09` 허용·거부·중복 요청·잘못된 상태 시나리오 테스트
-- [ ] `M3-10` AI 컴포넌트가 없어도 핵심 임무가 진행되는 안전 경로 확인
+- [x] `M3-01` NORA Character Profile과 임무 단계별 대화 컨텍스트 작성
+- [x] `M3-02` 고대비 최신 대화, UI Toolkit `TextField` 기반 한글 IME 자유 입력, 상태와 빠른 명령을 표시하는 `NoraPresentationDriver` 구현
+- [x] `M3-03` `reveal_nearest_relay` Action Profile/Handler 구현
+- [x] `M3-04` `open_emergency_gate` Action Profile/Handler 구현
+- [x] `M3-05` `emergency_repair` Action Profile/Handler 구현
+- [x] `M3-06` 세 행동의 `CanExecute` 조건을 게임 코드에서 최종 검증
+- [x] `M3-07` Backend 의도 분류와 분리되고 소비자 `CanExecute`를 거치는 목표 위치, 문 우회, 긴급 수리 빠른 명령 매크로 구현
+- [x] `M3-08` Mock 응답과 진행 필수 안내문 작성
+- [x] `M3-09` 허용·거부·중복 요청·잘못된 상태 시나리오 테스트
+- [x] `M3-10` AI 컴포넌트가 없어도 핵심 임무가 진행되는 안전 경로 확인
+- [x] `M3-11` HUD 자원 막대와 NORA 패널의 고대비 프로토타입 가독성 보강
+- [x] `M3-12` 비상문 문짝·차단 Collider를 구현하고 고정 문틀과 이동 Panel을 분리 (기존 Content Key·Stable ID 유지)
+- [x] `M3-13` 닫힌 문 이동·대시 차단, 열린 문 통과, NORA 없는 80셀/240m 실제 우회 이동 및 개방 이득 검수
+- [x] `M3-14` 채팅창 직접 클릭만 편집에 진입하도록 포커스 분리; 이동키·Tab·패널 재활성화의 자동 포커스와 클릭 관통 사격 방지
+
+> M3는 기능 게이트를 완료했다. 원본 Bake의 Placeholder는 보존하고 소비자 M4 Variant로 실물 비상문을 연결했다.
+> 개방 이득은 바닥 그래프 최단 거리 기준 2셀(6m)의 작은 선택 단축이며 필수 진행 조건이 아니다.
+> 적·시설 Collider까지 유지한 별도 우회 경로는 80셀/240m를 실제 이동했다. 전투 난이도 검수와는 구분한다.
 
 ### 권한 경계
 
@@ -301,7 +385,7 @@ Assets/Game
 ### 산출물
 
 - NORA Mock 프로파일
-- 통신 패널과 빠른 명령 UI
+- 최신 대화·한글 IME 자유 입력·빠른 명령을 갖춘 고대비 통신 패널
 - 제한 행동 Handler 3종
 - 허용/거부 자동 테스트
 
@@ -312,6 +396,33 @@ Assets/Game
 - 조건 충족 행동은 한 번만 정확히 실행된다.
 - NORA 응답 지연이나 실패가 임무 상태를 잠그지 않는다.
 - 긴급 수리와 문 우회의 사용 제한이 재시작 시 올바르게 초기화된다.
+
+### 완료 기준선 (2026-09-03)
+
+- Character/Action/단계 컨텍스트 프로파일: `Assets/Game/Content/Nora`
+- 오프라인 구성: AI Character Kit `NpcConversationBehaviour`의 `Mock` 모드와 `NpcActionCoordinator`
+- 하이브리드 UI: 최근 대화 한 건만 표시하고, 자유 입력은 한글 IME를 지원하는 UI Toolkit `TextField`를 사용
+- 입력 비활성 회귀 수정: Resources 패널 설정에 기본 테마·Player ICU 의존성을 포함하고, 배경을 입력창 뒤로 이동
+- 응답 대기 중 초안 편집 유지, 중복 전송만 차단, `UIDocument` 재활성화 시 초안과 클릭 연결 복구
+- 입력창 직접 클릭만 편집 시작; WASD·방향키·Space·Enter·Tab, 응답 완료와 패널/문서 재활성화로 자동 포커스하지 않음
+- Escape·창 밖 클릭·전송·패널 닫기로 초안을 보존하며 편집 종료; 클릭 관통 사격과 해제 프레임의 게임 입력 재사용 차단
+- 제출 경계: 자유 문장은 Mock/Backend 대화 경로, 신뢰된 빠른 명령 버튼은 로컬 Coordinator 경로를 사용하되 둘 다 소비자 `CanExecute`에서 최종 승인
+- 빠른 명령: 중계기 표시 최대 3회, 경보 중 8m 이내 비상문 우회 1회, 손상 시 긴급 수리 1회
+- M2 후속 연결: 기존 emergency gate/data cache Content Key와 Stable ID를 변경하지 않고 소비자 규칙 연결
+- 권한 경계: Handler가 거리·단계·사용 횟수·대상 상태를 재검증하며 `MissionDirector` 단계를 직접 변경하지 않음
+- 안전 경로: NORA GameObject 전체 제거 뒤에도 relay→core→extraction→final choice 완주
+- 최신 Unity EditMode: `23/23` 통과 — M2 결정성·식별자, UI 설정, 7모델의 축·크기·재질·피벗 포함
+- 최신 Editor PlayMode: `27/27` 통과, skip `0`; 기존 클릭 회귀 3개와 새 포커스·충돌·자산 호환성 검증 모두 통과
+- 배치 입력 원인 해결: 포인터 전용 `NoraUiInputBridge`와 테스트 한정 `EditorInputTestScope`로 이벤트 전달을 분리하고 검사 후 설정 복원
+- 이전 로컬 V3 Backend 의미 분류: `중계기 위치 표시해 줘`가 `request_reveal_nearest_relay`를 반환 (이번 외부 Backend 재검증은 아님)
+- 이전 `unity-player-verification` TEST_PLAYER / Mono: `19/19`, `PLAYER_VERIFIED` (`E:\CodexValidation\NoraInputRecovery_20260903`)
+- 최신 `INSTRUMENTED_STANDALONE` / Mono: assertion `60/60`, `PLAYER_VERIFIED`; 비개발 `BuildOptions.None`, 빌드 오류·경고 `0`
+- 닫힌 문이 이동·대시를 차단하고 열린 문은 실제 입력으로 통과. 문틀·Stable 루트는 고정되며 셔터 외형만 하우징 안에 수납
+- NORA 제거 후 80셀/240m의 대체 경로를 CharacterController로 이동해 실제 추출 Trigger 진입; 전투 AI만 격리하고 물리 차단체는 유지
+- 최신 증거: `E:\CodexValidation\EchoVaultM3M4_20260903`, Player 세션 `s-46d6db13877b41cd9929e9079f7c54de`; Scene Backend 설정과 M2 원본은 보존
+- 이전 TEST_PLAYER 검증의 C: 중복 로그는 E: 보존 후 제거했다. 이번 INSTRUMENTED_STANDALONE은 native/성능 로그를 E:에 기록했으며, TEST_PLAYER 재사용 전에는 출력 경로 보완이 필요하다 (`NORA_M3_OFFLINE_MODE.md` 참고).
+- Windows Editor/Game View의 실제 한글 IME 조합 입력은 자동 문자열 주입과 구분해 수동 재검수한다.
+- 상세 계약: `NORA_M3_OFFLINE_MODE.md`
 
 ## M4. 영웅 자산 제작 및 교체
 
@@ -330,16 +441,31 @@ Assets/Game
 
 ### 자산별 작업
 
-- [ ] 레퍼런스와 실루엣 승인
-- [ ] Blender 형상 제작
-- [ ] 금속, 어두운 도장, 발광 패널 재질군 적용
-- [ ] Visual QA 수행
-- [ ] FBX portable package 생성
-- [ ] Unity import 설정 확인
-- [ ] 미터 기준 스케일, 축, 피벗, 명명 규칙 확인
-- [ ] Collider와 상호작용 기준점 설정
-- [ ] Prefab Variant와 발광 상태 구성
-- [ ] 대표 카메라 시점에서 가독성 승인
+- [x] 자체 제작 레퍼런스와 실루엣 제작자 검수
+- [x] Blender 형상 제작
+- [x] 금속, 어두운 도장, 발광 패널 재질군 적용
+- [x] Visual QA 수행 — Blender 14장, 실제 Player 17장
+- [x] FBX portable package 생성 — `EchoVault_M4_HeroAssets_v1.1.zip`
+- [x] Unity import 설정 확인
+- [x] 미터 기준 스케일, 축, 피벗, 명명 규칙 확인
+- [x] Collider와 상호작용 기준점 설정
+- [x] Model Prefab Variant와 발광 상태 구성
+- [x] 대표 카메라 시점의 역할·상태 가독성 제작자 검수
+
+> M4는 2026-09-03 제작·통합 게이트를 완료했다. 체크된 Visual QA는 Codex의 화면 검수이며
+> 사용자 미적 승인이나 M6 최종 플레이 품질 승인을 대신하지 않는다. 기존 M1/LevelMaker 원본은 삭제하지 않았다.
+
+### 산출물과 완료 증거
+
+- 6세트/7모델: EchoCore, PlayerDrone, PowerRelay, SecurityTurret, EmergencyGate, DataCache, PowerCell
+- 제작 원본과 기준: [ArtSource/M4/ART_DIRECTION.md](ArtSource/M4/ART_DIRECTION.md), `HeroAssets.blend`, 재현 Python, Blender 렌더 14장
+- Unity: `Assets/Game/Art/M4`, `Assets/Game/Resources/HeroAssets/M4`, `M4_HeroAssetGallery.unity`
+- 11 URP 재질 슬롯, 53,972 triangles, 루트 회전 0·배율 1, 의미 자식 피벗·고정/이동 Collider 분리
+- Binder가 기존 Stable 객체 11개와 플레이어에 런타임 시각을 연결; 16개 미션 배치/18개 전체 ID와 Baked hash 유지
+- core 회전체·포탑 Head·드론 Muzzle 연동, 중계기 상태/스캔 복귀, 실제 사격·상호작용·문 통행·재시작 검사 통과
+- 양면·상단 신호와 수납 셔터로 실제 카메라의 어두운 뒷면·상승 문짝 가림 문제 보완
+- EditMode `23/23`, PlayMode `27/27`, Mono Player `60/60` 및 3개 Scene 검증; Missing Mesh/Material·미지원 셰이더 없음
+- [portable 안내](ArtSource/M4/Portable/README_KO.md), [v1.1 ZIP](Distribution/M4/EchoVault_M4_HeroAssets_v1.1.zip), [완료 보고서](M3_M4_COMPLETION.md)
 
 ### 구현 원칙
 
@@ -425,6 +551,10 @@ Assets/Game
 - [ ] `M6-05` 실패 시 증거가 부족하면 성공으로 간주하지 않는 fail-closed 처리
 - [ ] `M6-06` 깨끗한 검증 사본에서 패키지 복원과 Player 빌드 확인
 - [ ] `M6-07` 두 엔딩과 재시작 회귀 테스트
+- [x] `M6-08` NORA 클릭 포커스의 배치 Editor 입력 전달 원인 분리; 테스트 격리·포인터 브리지 적용 후 Editor `27/27`과 Mono Player 대응 경로 통과
+
+M3/M4의 자동 시나리오는 위 M6 회귀 항목의 선행 증거다. M5 폴리시 후의 최종 배포 후보·수동 승인과
+M6 검증 공개 표면 정리는 별도이며, 선행 통과만으로 M6 전체를 완료 처리하지 않는다.
 
 ### 수동 검수
 
@@ -449,7 +579,7 @@ Assets/Game
 
 ### 목표
 
-P0 프로토타입을 그대로 보존하면서 재플레이 가치와 선택형 자유 대화를 추가한다.
+P0의 자유 입력 UI와 오프라인 안전 경로를 그대로 보존하면서 재플레이 가치와 선택형 Backend 대화를 추가한다.
 
 ### 리믹스 작업
 
@@ -465,7 +595,7 @@ P0 프로토타입을 그대로 보존하면서 재플레이 가치와 선택형
 - [ ] `M7-07` 의미 기반 행동 트리거 연결
 - [ ] `M7-08` 연결 실패·응답 실패 시 Mock 안정 모드 자동 복귀
 - [ ] `M7-09` 선택적 TTS/STT 연결
-- [ ] `M7-10` 자유 대화 모드에서도 Action Handler 권한 경계 회귀 검증
+- [ ] `M7-10` Backend 자유 대화 모드에서도 Action Handler 권한 경계 회귀 검증
 
 ### 완료 게이트
 
@@ -550,14 +680,12 @@ Briefing
 
 ## 10. 바로 시작할 작업
 
-첫 실행 단위는 M0이며 다음 순서로 진행한다.
+M0~M4의 기능·제작 게이트는 완료했으며 다음 실행 단위는 M5다.
 
-1. Git 및 Unity ignore 기준선 구성
-2. 외부 패키지의 위치·버전·라이선스·Unity 6.5 호환성 확인
-3. 게임 폴더와 Assembly Definition 경계 생성
-4. Input Actions를 최종 조작표에 맞게 정리
-5. 빈 Bootstrap 씬과 `MissionDirector` 상태 계약 설계
-6. M1 회색 상자 완주 루프 구현 시작
+1. 정상·중계기 복구·경보 환경과 주요 행동 피드백을 M4 상태 신호에 맞춰 정리한다.
+2. VFX·음향·목표 UI·옵션·두 엔딩 연출을 기존 콘텐츠 예산 안에서 완성한다.
+3. M3 직접 클릭 편집 규칙과 M2 Stable ID·Baked hash를 유지하며 기존 23/27/60 검증을 회귀 기준으로 사용한다.
+4. 실제 OS 한글 IME, 화면 포커스 복귀, 전투를 포함한 7~10분 완주·난이도·성능은 M6에서 수동 승인한다.
+5. 비상문의 현재 6m 단축 이득과 대체 경로의 체감 효용을 수동 검수하고, 추가 맵 변경은 필요할 때만 LevelMaker 재저작으로 진행한다.
 
-달력 일정과 인력 배분은 M0에서 외부 패키지 통합 난이도를 확인한 뒤 각 작업 항목에
-담당자와 예상 규모를 붙여 별도 계획으로 확정한다.
+M7의 새 10방 기준 리믹스와 선택형 Backend 확장은 아직 미완료다. 상세 인계는 [M3_M4_COMPLETION.md](M3_M4_COMPLETION.md)를 따른다.

@@ -1,0 +1,151 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95cbe87d3dbb8c04ea881274b17f52ca, type: 3}
+  m_Name: EchoVault_M2_ContentCatalog
+  m_EditorClassIdentifier: RogueDungeonLab.Runtime::RogueDungeonLab.DungeonContentCatalog
+  formatVersion: 1
+  entries:
+  - contentKey: echo.gimmick.relay
+    category: 1
+    prefab: {fileID: 8953725380810296801, guid: 06e7bfa44022419498f53143f247ac0a, type: 3}
+    weight: 1
+    minProgression: 0
+    maxProgression: 1
+    placement: 1
+    requiredRoomTags: []
+    footprintCells: {x: 1, y: 1}
+    minimumSpacingCells: 0
+    randomizeYaw: 0
+    yawDegreesRange: {x: 0, y: 0}
+    uniformScaleRange: {x: 1, y: 1}
+    dropTable: {fileID: 0}
+    gameplayId: RelayGimmick
+  - contentKey: echo.gimmick.vault_core
+    category: 1
+    prefab: {fileID: 5749239871969680590, guid: 427814033f8ea444aaee86db300cee30, type: 3}
+    weight: 1
+    minProgression: 0
+    maxProgression: 1
+    placement: 1
+    requiredRoomTags: []
+    footprintCells: {x: 1, y: 1}
+    minimumSpacingCells: 0
+    randomizeYaw: 0
+    yawDegreesRange: {x: 0, y: 0}
+    uniformScaleRange: {x: 1, y: 1}
+    dropTable: {fileID: 0}
+    gameplayId: VaultCoreObjective
+  - contentKey: echo.gimmick.extraction
+    category: 1
+    prefab: {fileID: 3694636000584788463, guid: 7ee2ca4a39443fc4e9cf16269a6e8228, type: 3}
+    weight: 1
+    minProgression: 0
+    maxProgression: 1
+    placement: 1
+    requiredRoomTags: []
+    footprintCells: {x: 1, y: 1}
+    minimumSpacingCells: 0
+    randomizeYaw: 0
+    yawDegreesRange: {x: 0, y: 0}
+    uniformScaleRange: {x: 1, y: 1}
+    dropTable: {fileID: 0}
+    gameplayId: ExtractionZone
+  - contentKey: echo.gimmick.emergency_gate
+    category: 1
+    prefab: {fileID: 1595756920698146149, guid: bc4df664b139a7c4db55c092c6315a13, type: 3}
+    weight: 1
+    minProgression: 0
+    maxProgression: 1
+    placement: 0
+    requiredRoomTags: []
+    footprintCells: {x: 1, y: 1}
+    minimumSpacingCells: 0
+    randomizeYaw: 0
+    yawDegreesRange: {x: 0, y: 0}
+    uniformScaleRange: {x: 1, y: 1}
+    dropTable: {fileID: 0}
+    gameplayId: FutureEmergencyGateIntegration
+  - contentKey: echo.gimmick.laser_grid
+    category: 1
+    prefab: {fileID: 516745030805453260, guid: 861a3624e706ea947add4516b888e8c8, type: 3}
+    weight: 1
+    minProgression: 0
+    maxProgression: 1
+    placement: 0
+    requiredRoomTags: []
+    footprintCells: {x: 1, y: 1}
+    minimumSpacingCells: 0
+    randomizeYaw: 0
+    yawDegreesRange: {x: 0, y: 0}
+    uniformScaleRange: {x: 1, y: 1}
+    dropTable: {fileID: 0}
+    gameplayId: LaserGrid
+  - contentKey: echo.enemy.turret
+    category: 2
+    prefab: {fileID: 1430607671633081420, guid: 0cfe057c1c6449a4c970e8be6b405f74, type: 3}
+    weight: 1
+    minProgression: 0
+    maxProgression: 1
+    placement: 1
+    requiredRoomTags: []
+    footprintCells: {x: 1, y: 1}
+    minimumSpacingCells: 0
+    randomizeYaw: 0
+    yawDegreesRange: {x: 0, y: 0}
+    uniformScaleRange: {x: 1, y: 1}
+    dropTable: {fileID: 11400000, guid: 786f88ef9247a2647bbe9de9658409ab, type: 2}
+    gameplayId: SecurityTurret
+  - contentKey: echo.enemy.patrol_orb
+    category: 2
+    prefab: {fileID: 6893841998764074332, guid: 8c6ac637e4b852f449b5ae1eaf85a476, type: 3}
+    weight: 1
+    minProgression: 0
+    maxProgression: 1
+    placement: 1
+    requiredRoomTags: []
+    footprintCells: {x: 1, y: 1}
+    minimumSpacingCells: 0
+    randomizeYaw: 0
+    yawDegreesRange: {x: 0, y: 0}
+    uniformScaleRange: {x: 1, y: 1}
+    dropTable: {fileID: 11400000, guid: 786f88ef9247a2647bbe9de9658409ab, type: 2}
+    gameplayId: PatrolOrb
+  - contentKey: echo.destructible.power_cell
+    category: 3
+    prefab: {fileID: 1362566982829072724, guid: 5924cc66572db424c83df3fb32082511, type: 3}
+    weight: 1
+    minProgression: 0
+    maxProgression: 1
+    placement: 1
+    requiredRoomTags: []
+    footprintCells: {x: 1, y: 1}
+    minimumSpacingCells: 0
+    randomizeYaw: 0
+    yawDegreesRange: {x: 0, y: 0}
+    uniformScaleRange: {x: 1, y: 1}
+    dropTable: {fileID: 11400000, guid: eef8271cbc335d04c81129173ac9807d, type: 2}
+    gameplayId: ExplosivePowerCell
+  - contentKey: echo.prop.data_cache
+    category: 4
+    prefab: {fileID: 4283476993505369808, guid: a4fca20a57baa0f4c9f65cb16f315ebf, type: 3}
+    weight: 1
+    minProgression: 0
+    maxProgression: 1
+    placement: 1
+    requiredRoomTags: []
+    footprintCells: {x: 1, y: 1}
+    minimumSpacingCells: 0
+    randomizeYaw: 0
+    yawDegreesRange: {x: 0, y: 0}
+    uniformScaleRange: {x: 1, y: 1}
+    dropTable: {fileID: 0}
+    gameplayId: OptionalRewardOrProp
