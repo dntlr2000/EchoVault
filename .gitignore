@@ -65,6 +65,9 @@ sysinfo.txt
 *.unitypackage.meta
 *.app
 
+# Final Windows Players are kept as release artifacts instead of Git blobs.
+/Distribution/Final/*.zip
+
 # Crashlytics generated file
 crashlytics-build.properties
 

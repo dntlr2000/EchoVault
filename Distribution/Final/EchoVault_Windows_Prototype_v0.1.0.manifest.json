@@ -1,0 +1,88 @@
+{
+  "schema": "echo-vault-final-distribution/v1",
+  "artifact": "ECHO VAULT Windows Prototype v0.1.0",
+  "status": "FINAL_PROTOTYPE_COMPLETE",
+  "createdAt": "2026-09-04T18:46:22.8815259+09:00",
+  "zip": "EchoVault_Windows_Prototype_v0.1.0.zip",
+  "zipBytes": 45106342,
+  "zipSha256": "9a46ef9177efa4d45019fdca6580889ac6bed901a853764e1e652a5be29fd620",
+  "files": 203,
+  "uncompressedBytes": 115110793.0,
+  "zipEveryEntryHashVerified": true,
+  "sourceEquivalence": {
+    "roots": [
+      "Assets",
+      "Packages",
+      "ProjectSettings"
+    ],
+    "files": 1286,
+    "mismatches": 0,
+    "evidence": "E:/CodexValidation/EchoVaultFinal_20260904/Evidence/SOURCE_EQUIVALENCE.json"
+  },
+  "build": {
+    "unity": "6000.5.3f1",
+    "target": "StandaloneWindows64",
+    "scriptingBackend": "Mono",
+    "buildOptions": "None",
+    "development": false,
+    "result": "Succeeded",
+    "errors": 0,
+    "warnings": 0,
+    "reportedBytes": 114888610,
+    "executableSha256": "5ae0c84993c6bff7d0f03166cafd148cdec61f67ec85b5d97600e04b2abb26e4",
+    "managedAssemblies": 152,
+    "forbiddenAssemblies": 0
+  },
+  "smoke": {
+    "executable": "EchoVault.exe",
+    "exitCode": 0,
+    "m8Environment": "PASS",
+    "representativeMission": "PASS",
+    "screenshots": [
+      "M2_Alarm.png",
+      "M2_Normal.png"
+    ],
+    "log": "E:/CodexValidation/EchoVaultFinal_20260904/Evidence/FinalPlayerSmoke.log"
+  },
+  "stage": {
+    "stageId": "echo-vault-representative-v1",
+    "seed": 1124437154,
+    "generatorVersion": 2,
+    "rooms": 10,
+    "floorCells": 446,
+    "finalHash": "4878e1b4980801068957ee2a95813094a1fe59e7fa2f62609fc8605eb9ca2813",
+    "contentBindings": 16,
+    "environmentDecorationCount": 72,
+    "environmentRendererCount": 354,
+    "environmentSignature": "8aedff66"
+  },
+  "automatedBaseline": {
+    "gameEditMode": "54/54",
+    "gamePlayMode": "49/49",
+    "m7InstrumentedPlayer": "32/32",
+    "m7Receipt": "PLAYER_VERIFIED",
+    "m8PlayerSmoke": "PASS"
+  },
+  "manualAcceptance": {
+    "status": "USER_APPROVED_ALL_GATES",
+    "m6": "H-01..H-07 PASS",
+    "m7": "M7-H08 PASS",
+    "m8": "M8-H01 PASS",
+    "approvedAt": "2026-09-04"
+  },
+  "scopeExclusions": [
+    "Optional TTS/STT integration",
+    "AI Character Kit sample-scene tests that require importing AI NPC Prototypes samples"
+  ],
+  "sourceControl": {
+    "branch": "main",
+    "releaseTag": "prototype-v0.1.0",
+    "playerZipTrackedAsGitBlob": false,
+    "externalUploadPerformed": false
+  },
+  "evidence": {
+    "buildLog": "E:/CodexValidation/EchoVaultFinal_20260904/Evidence/CandidateBuild.log",
+    "buildSummary": "E:/CodexValidation/EchoVaultFinal_20260904/Evidence/FINAL_BUILD.json",
+    "fileTree": "E:/CodexValidation/EchoVaultFinal_20260904/Evidence/FINAL_FILE_TREE.json"
+  }
+}

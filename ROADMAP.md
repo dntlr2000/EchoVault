@@ -70,8 +70,8 @@ M8은 그 두 Stage 모드에 같은 시각 언어를 적용하되 Blueprint·Co
 - [x] `M6-10` 벽 가림 보완과 `M6-11` 거리·화면 가장자리 방향 표식/안내 문구 일치
 - [x] `M7` 대표 Bake 1개 보존, 결정적 Runtime Remix Tier 진행과 상황 인식 NORA 구현·Mono Player 검증
 - [x] `M8` 3m 모듈 환경 자산 7종, 타일 표면과 대표/Remix 공통 결정적 시각 장식 구현·자동 검증
-- [ ] `M7-H08` 갱신된 V4 Backend 재시작 후 AI 생성 대사의 체력·목표·전투·세계관 grounding 수동 재검증
-- [ ] `M8-H01` 대표 및 여러 Remix Run에서 환경 장식의 색감·반복감·가독성·성능을 실제 플레이로 승인
+- [x] `M7-H08` 갱신된 V4 Backend 재시작 후 AI 생성 대사의 체력·목표·전투·세계관 grounding 수동 재검증
+- [x] `M8-H01` 대표 및 여러 Remix Run에서 환경 장식의 색감·반복감·가독성·성능을 실제 플레이로 승인
 
 ### 현재 상태
 
@@ -80,15 +80,17 @@ M8은 그 두 Stage 모드에 같은 시각 언어를 적용하되 Blueprint·Co
 - [x] 대표 완료 후 해금되는 Remix Run, Tier 0~2, Run Descriptor, Clean Restart와 fail-closed 대체 구현
 - [x] 공식 V4 Grounding으로 매 턴 실제 게임 상태·세계관·캐릭터 canon, 응답 신선도와 오프라인 안전 응답 구현
 - [x] 대표 Baked Stage와 Runtime Remix에 같은 M8 표면·결정적 장식 프로필을 적용하고 gameplay 여유 공간 보존
-- [ ] 실제 Backend AI가 V4 canon·Lore·현재 observation을 자연스럽고 정확하게 사용하는지 `M7-H08` 승인
-- [ ] 실제 모니터와 여러 seed에서 새 환경 아트의 밝기·반복감·프레임 체감을 `M8-H01`로 승인
+- [x] 실제 Backend AI가 V4 canon·Lore·현재 observation을 자연스럽고 정확하게 사용하는지 `M7-H08` 승인
+- [x] 실제 모니터와 여러 seed에서 새 환경 아트의 밝기·반복감·프레임 체감을 `M8-H01`로 승인
+- [x] 현재 소스 기준 Mono 비개발 Windows 빌드와 실제 EXE 대표 임무 스모크 완료
 
 H-05 재배치와 사용자 수동 검수 `H-01`~`H-07`은 완료했다. 이후 발견한 드론 벽 가림과 목표 안내 불일치도
 고정·랜덤 Stage 공통 런타임 보완으로 닫았다. M7 자동 완료 게이트는 Mono 비개발 Player의 대표 해금,
 Remix 재시작·연속 클리어, Tier 상한과 NORA 컨텍스트를 포함한 `32/32` 단언으로 통과했다.
+사용자는 `M7-H08`과 `M8-H01`까지 모두 PASS로 승인했으므로 계획된 M0~M8 프로토타입 범위는 완료 상태다.
 최신 증거는 [H05_EMERGENCY_GATE_RELOCATION.md](H05_EMERGENCY_GATE_RELOCATION.md), RC1 이력은
 [M5_M6_COMPLETION.md](M5_M6_COMPLETION.md), 수동 승인 항목은
-[M6_MANUAL_ACCEPTANCE.md](M6_MANUAL_ACCEPTANCE.md), M7 결과와 남은 사람 확인은
+[M6_MANUAL_ACCEPTANCE.md](M6_MANUAL_ACCEPTANCE.md), M7 결과와 사용자 승인은
 [M7_COMPLETION.md](M7_COMPLETION.md), M8 결과는 [M8_ENVIRONMENT_ART.md](M8_ENVIRONMENT_ART.md)를 따른다.
 M3/M4 이력은 기존 완료 보고서에 보존한다.
 
@@ -719,7 +721,7 @@ LevelMaker Runtime Core가 매 런 새 Stage를 생성하고, 연속 클리어�
 - [x] `M7-19` 임베디드 호환 포크를 공식 AI Character Kit `v0.4.0` 555개 파일과 일치시키고,
   V4 서버 40개 파일 동기화, `BackendContext` Scene 전환, NORA 배경·가치·규칙·예시와 Lore 17개,
   Runtime observation 12개를 `NpcContextCoordinator`에 연결
-- [ ] `M7-H08` 갱신된 V4 Backend를 재시작한 뒤 체력·목표·전투·세계관 질문의 실제 AI grounding 수동 재검증
+- [x] `M7-H08` 갱신된 V4 Backend를 재시작한 뒤 체력·목표·전투·세계관 질문의 실제 AI grounding 수동 재검증
 
 ### 완료 게이트
 
@@ -727,8 +729,8 @@ LevelMaker Runtime Core가 매 런 새 Stage를 생성하고, 연속 클리어�
 - 모든 Remix Stage에 중계기 2개, 코어와 추출구가 존재하며 진행 순서대로 도달할 수 있다.
 - 같은 Tier와 RunSeed는 같은 Blueprint hash, Content 배치와 Stable ID를 만들고 다른 Seed는 유효한 변형을 만든다.
 - 연속 클리어가 난이도를 단계적으로 높이되 상한을 넘거나 진행 불가 Stage를 확정하지 않는다.
-- NORA가 실제 조작법, 현재 체력, 중계기 진행도와 다음 목표를 현재 게임 상태와 일치하게 답한다. 자동 grounding 계약은 통과했으며
-  실제 모델 대화는 `M7-H08`에서 다시 승인한다.
+- NORA가 실제 조작법, 현재 체력, 중계기 진행도와 다음 목표를 현재 게임 상태와 일치하게 답한다. 자동 grounding 계약과
+  실제 모델 대화 `M7-H08` 사용자 승인을 모두 통과했다.
 - Backend 응답이나 행동 결과 표현이 한 턴에 둘 이상의 행동, 상태 건너뛰기 또는 입력 잠금을 만들지 않는다.
 - 로컬 Backend가 없거나 실패해도 명시된 대화 모드, OFFLINE 안전 응답, 재시작, 두 엔딩과 대표 임무 검증이 손상되지 않는다.
 
@@ -744,7 +746,7 @@ LevelMaker Runtime Core가 매 런 새 Stage를 생성하고, 연속 클리어�
   연속 4회 클리어, Tier 0→1→2→2 상한, NORA 컨텍스트와 시각 보완을 실제 Player에서 확인했다.
 - 최종 영수증은 `E:\CodexValidation\EchoVaultM7_PlayerVerification\result.json`에 보존했다.
   검증 후 세 격리 프로젝트·Library·Player Build 약 6.0GiB를 제거하고 최소 증거 11.03MiB만 남겼다.
-- 주관적 화면 체감, 실제 연결 Backend 대화 품질과 장기 난이도 체감만 [M7 완료 보고](M7_COMPLETION.md)의 사람 확인으로 남긴다.
+- 주관적 화면 체감, 실제 연결 Backend 대화 품질과 장기 난이도 체감도 [M7 완료 보고](M7_COMPLETION.md)의 사용자 승인으로 닫았다.
 
 ## M8. 결정적 환경 아트 패스
 
@@ -774,7 +776,7 @@ M4 영웅 자산의 짙은 장갑판·티타늄·황동과 제한된 청록/황�
 - [x] `M8-08` 재질별 Blender 메시 결합으로 전체 원본 렌더러를 67개에서 32개로 축소
 - [x] `M8-09` 자산·결정성·여유·대표/Remix 재시작 회귀와 Mono Windows Player 자동 완주 검증
 - [x] `M8-10` Unity/Blender 갤러리, Import 보고서와 완료 인계 문서 연결
-- [ ] `M8-H01` 대표와 최소 3개 Remix seed를 실제 플레이해 색감·반복감·가독성·프레임 체감 승인
+- [x] `M8-H01` 대표와 최소 3개 Remix seed를 실제 플레이해 색감·반복감·가독성·프레임 체감 승인
 
 ### 산출물과 계약
 
@@ -792,7 +794,7 @@ M4 영웅 자산의 짙은 장갑판·티타늄·황동과 제한된 청록/황�
 - Windows64 Development Player: Mono, 프로젝트 기본 Graphics API, 빌드 오류 `0`, 경고 `0`
 - 실제 Player 자동 완주: 대표 `stageId`, final hash, 16개 바인딩, 제거 기록 2개와 `Completed` 확인
 - 대표 final hash `4878e1b4980801068957ee2a95813094a1fe59e7fa2f62609fc8605eb9ca2813` 및 기존 Stable ID 변경 `0`
-- 검증 근거와 남은 사람 확인은 [M8 완료 보고](M8_ENVIRONMENT_ART.md)에 기록한다.
+- 검증 근거와 사용자 승인 결과는 [M8 완료 보고](M8_ENVIRONMENT_ART.md)에 기록한다.
 
 ### 완료 게이트
 
@@ -800,7 +802,7 @@ M4 영웅 자산의 짙은 장갑판·티타늄·황동과 제한된 청록/황�
 - 새 장식이 통로, 출입구, 임무 대상, 적 또는 파괴물 충돌을 바꾸지 않는다.
 - 대표 Baked 계약과 Remix seed/hash/Stable ID 결정성이 유지된다.
 - 프로젝트 기본 Graphics API의 Mono Windows Player에서 빌드와 대표 임무 자동 완주가 통과한다.
-- 최종 미감과 장시간 성능은 자동 검증과 구분해 `M8-H01`에서 사람이 승인한다.
+- 최종 미감과 장시간 성능은 자동 검증과 구분해 `M8-H01`에서 사용자가 승인했다.
 
 ## 6. 시스템 의존성
 
@@ -884,22 +886,22 @@ Briefing
 - 각 마일스톤은 해당 완료 게이트가 통과되기 전 다음 단계의 대규모 작업을 시작하지 않는다.
 - 시각 자산 교체는 게임플레이 Prefab 계약을 유지하며, 회귀 테스트를 함께 실행한다.
 
-## 10. M8 완료 후 사람 확인
+## 10. 최종 사용자 승인 기록
 
 M7-01~19와 선행 `M6-10`/`M6-11`의 구현 게이트는 닫혔다. 기존 실제 Backend 대화 검수는
 임시 V3 `gameContext` 포크와 오래 실행된 서버가 공식 패키지의 최신 Grounding 경로를 사용하지 않아 실패했다.
 공식 AI Character Kit `v0.4.0`의 V4 BackendContext, Character canon, Lore와 request-time observation으로
-교체했다. M8-01~10의 구현·자동 검증도 닫혔으며 다음 사람 확인만 남긴다.
+교체했다. M8-01~10의 구현·자동 검증도 닫혔고, 아래 제품 판단은 2026-09-04 사용자가 모두 PASS로 승인했다.
 
-1. 대표와 여러 Remix 배치에서 오버헤드 보조 시점 전환이 자연스럽고, 방향 표식이 해상도별로 충분히 읽히는지 육안 확인한다.
-2. 갱신된 `E:\Unity\AI_NPC\server` 또는 임베디드 `ReferenceBackend~`를 재시작하고
+1. [x] 대표와 여러 Remix 배치에서 오버헤드 보조 시점 전환이 자연스럽고, 방향 표식이 해상도별로 충분히 읽힌다.
+2. [x] 갱신된 `E:\Unity\AI_NPC\server` 또는 임베디드 `ReferenceBackend~`를 재시작하고
    `/v4/npc/respond`에 연결해 체력 저하, 중계기 0/2·2/2, 코어 회수 전후와 NORA의 정체 질문이
-   매 턴의 현재 상태·세계관과 맞는지 확인한다. 성공 응답은 AI 생성 문장이어야 하며
-   `OFFLINE 안전 응답`이면 통과가 아니다.
-3. Tier 0→1→2를 실제 전투로 연속 플레이해 7~10분 목표, 적·레이저·전력 셀 증가와 최종 Tier 반복의 재미를 평가한다.
-4. 대표 Stage와 최소 3개 Remix seed를 1280×720/1920×1080에서 플레이한다. M8 벽·가장자리·바닥 장식이
-   임무 대상과 투사체를 가리지 않고, 지나친 반복이나 클리핑 없이 정상/경보 조명에서 읽히며 순간 끊김이 없는지 승인한다.
+   매 턴의 현재 상태·세계관과 맞음을 확인했다. 성공 응답은 AI 생성 문장이었으며
+   `OFFLINE 안전 응답`은 승인 근거로 사용하지 않았다.
+3. [x] Tier 0→1→2를 실제 전투로 연속 플레이해 7~10분 목표, 적·레이저·전력 셀 증가와 최종 Tier 반복의 재미를 평가했다.
+4. [x] 대표 Stage와 최소 3개 Remix seed를 1280×720/1920×1080에서 플레이했다. M8 벽·가장자리·바닥 장식이
+   임무 대상과 투사체를 가리지 않고, 지나친 반복이나 클리핑 없이 정상/경보 조명에서 읽히며 순간 끊김이 없음을 승인했다.
 
-이 항목들은 조작감·실제 AI grounding·난이도·환경 미감의 제품 판단이다. 절차와 기대 결과는
+이 항목들은 조작감·실제 AI grounding·난이도·환경 미감의 제품 판단이며 자동 검증과 별도로 승인됐다. 절차와 기대 결과는
 [M7_COMPLETION.md](M7_COMPLETION.md), [M8_ENVIRONMENT_ART.md](M8_ENVIRONMENT_ART.md), H-05 이력은
 [H05_EMERGENCY_GATE_RELOCATION.md](H05_EMERGENCY_GATE_RELOCATION.md)를 따른다.
