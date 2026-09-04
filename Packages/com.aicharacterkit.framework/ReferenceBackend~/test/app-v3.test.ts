@@ -24,7 +24,6 @@ const validRequest = {
     defaultEmotion: "neutral",
   },
   userText: "Open the gate.",
-  gameContext: "{\"authority\":\"trusted_game_runtime\",\"health\":42}",
   triggers: [
     {
       triggerId: "open_gate",
@@ -99,7 +98,6 @@ describe("Phase 11 Fastify V3 routes", () => {
       result: { matchedTriggerIds: ["open_gate"] },
     });
     expect(generator.lastRequest?.triggers).toEqual(validRequest.triggers);
-    expect(generator.lastRequest?.gameContext).toBe(validRequest.gameContext);
     expect(JSON.stringify(generator.lastRequest)).not.toContain("actionId");
   });
 

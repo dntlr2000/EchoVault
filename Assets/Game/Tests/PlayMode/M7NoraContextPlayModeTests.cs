@@ -1,7 +1,6 @@
 using System.Collections;
 using System.Linq;
 using System.Reflection;
-using System.Text;
 using System.Threading.Tasks;
 using AiCharacterKit.Core;
 using AiCharacterKit.Unity;
@@ -34,25 +33,32 @@ namespace CodexRemix1.Game.Tests.PlayMode
             EchoVaultRunProgression.ClearForTests();
         }
 
-        // 한 턴의 신뢰 컨텍스트가 실제 플레이어·임무·Stage 상태와 정적 게임 규칙을 함께 담는지 검증합니다.
+        // 공식 V4 snapshot이 실제 플레이어·임무·Stage 상태와 정적 Lore를 함께 담는지 검증합니다.
         [UnityTest]
-        public IEnumerator TrustedContext_ReflectsAuthoritativeGameStateAndOfflineRules()
+        public IEnumerator GroundingSnapshot_ReflectsAuthoritativeGameStateAndLore()
         {
             GameFlowController flow = Object.FindAnyObjectByType<GameFlowController>();
             DungeonStageBootstrap bootstrap = Object.FindAnyObjectByType<DungeonStageBootstrap>();
             PlayerDroneController player = Object.FindAnyObjectByType<PlayerDroneController>();
             NoraPresentationDriver presentation = Object.FindAnyObjectByType<NoraPresentationDriver>();
+            NpcConversationBehaviour conversation = Object.FindAnyObjectByType<NpcConversationBehaviour>();
+            NpcContextCoordinator coordinator = Object.FindAnyObjectByType<NpcContextCoordinator>();
+            NoraRuntimeContextProvider provider = Object.FindAnyObjectByType<NoraRuntimeContextProvider>();
             flow.StartMissionImmediately();
             yield return null;
 
-            NoraGameContextSnapshot snapshot = NoraGameContextSnapshot.Capture(
-                MissionDirector.Instance,
-                player,
-                bootstrap);
-            string trustedContext = presentation.GameKnowledgeProfile.BuildTrustedContext(
-                snapshot,
-                "내 다음 목표는 뭐야?");
+            CharacterProfile character = GetPrivateField<CharacterProfile>(
+                conversation,
+                "characterProfile");
+            Assert.That(coordinator.TryCreateSnapshot(
+                character,
+                out NpcGroundingSnapshot grounding,
+                out var omittedIds,
+                out string contextError), Is.True, contextError);
+            NoraGameContextSnapshot snapshot = provider.LastCapturedSnapshot;
 
+            Assert.That(presentation.ConversationMode, Is.EqualTo(NpcConversationMode.BackendContext));
+            Assert.That(snapshot, Is.Not.Null);
             Assert.That(snapshot.health, Is.EqualTo(player.GetComponent<DamageReceiver>().CurrentHealth).Within(0.11f));
             Assert.That(snapshot.missionPhase, Is.EqualTo(MissionPhase.ActivatingRelays.ToString()));
             Assert.That(snapshot.relaysRequired, Is.EqualTo(2));
@@ -61,14 +67,21 @@ namespace CodexRemix1.Game.Tests.PlayMode
             Assert.That(snapshot.runSeed, Is.EqualTo(EchoVaultStageContract.Seed));
             Assert.That(snapshot.voiceInputEnabled, Is.False);
             Assert.That(snapshot.voiceOutputEnabled, Is.False);
-            Assert.That(Encoding.UTF8.GetByteCount(trustedContext), Is.LessThanOrEqualTo(16 * 1024));
-            Assert.That(NoraGameContextSnapshot.TryReadSnapshotId(trustedContext, out string parsedId), Is.True);
-            Assert.That(parsedId, Is.EqualTo(snapshot.snapshotId));
-            Assert.That(trustedContext, Does.Contain("왼쪽 마우스 버튼 펄스 공격"));
-            Assert.That(trustedContext, Does.Contain("장비 장착"));
-            Assert.That(trustedContext, Does.Contain("\"generationMode\":\"backend_ai\""));
-            Assert.That(trustedContext, Does.Contain("\"topic\":\"current_objective\""));
-            Assert.That(trustedContext, Does.Contain("현재 다음 목표=전력 중계기 복구 (0/2)"));
+            Assert.That(grounding.Revision, Does.StartWith("ctx-"));
+            Assert.That(grounding.Facts.Count, Is.EqualTo(29));
+            Assert.That(omittedIds, Is.Empty);
+            Assert.That(grounding.Background, Does.Contain("생존 오퍼레이터 AI"));
+            Assert.That(grounding.BehavioralRules, Has.Some.Contains("observation"));
+            Assert.That(grounding.Facts.Any(fact =>
+                fact.FactId == "player_health" && fact.Statement.Contains("100/100")), Is.True);
+            Assert.That(grounding.Facts.Any(fact =>
+                fact.FactId == "relay_progress" && fact.Statement.Contains("0/2")), Is.True);
+            Assert.That(grounding.Facts.Any(fact =>
+                fact.FactId == "next_objective" && fact.Statement.Contains("전력 중계기 복구")), Is.True);
+            Assert.That(grounding.Facts.Any(fact =>
+                fact.FactId == "attack_control" && fact.Statement.Contains("왼쪽 마우스 버튼")), Is.True);
+            Assert.That(grounding.Facts.Any(fact =>
+                fact.FactId == "absent_systems" && fact.Statement.Contains("장비 장착")), Is.True);
 
             Assert.That(presentation.GameKnowledgeProfile.TryCreateLocalAnswer(
                 "적은 어떻게 공격해?",
@@ -85,17 +98,19 @@ namespace CodexRemix1.Game.Tests.PlayMode
             GameFlowController flow = Object.FindAnyObjectByType<GameFlowController>();
             DungeonStageBootstrap bootstrap = Object.FindAnyObjectByType<DungeonStageBootstrap>();
             PlayerDroneController player = Object.FindAnyObjectByType<PlayerDroneController>();
-            NoraPresentationDriver presentation = Object.FindAnyObjectByType<NoraPresentationDriver>();
             NpcActionCoordinator coordinator = Object.FindAnyObjectByType<NpcActionCoordinator>();
+            NpcContextCoordinator contextCoordinator = Object.FindAnyObjectByType<NpcContextCoordinator>();
+            NpcConversationBehaviour conversation = Object.FindAnyObjectByType<NpcConversationBehaviour>();
             NoraRevealNearestRelayHandler handler = Object.FindAnyObjectByType<NoraRevealNearestRelayHandler>();
             flow.StartMissionImmediately();
             yield return null;
 
-            NoraGameContextSnapshot before = NoraGameContextSnapshot.Capture(
-                MissionDirector.Instance,
-                player,
-                bootstrap);
-            string trustedContext = presentation.GameKnowledgeProfile.BuildTrustedContext(before);
+            CharacterProfile character = GetPrivateField<CharacterProfile>(conversation, "characterProfile");
+            Assert.That(contextCoordinator.TryCreateSnapshot(
+                character,
+                out NpcGroundingSnapshot grounding,
+                out _,
+                out string contextError), Is.True, contextError);
             NpcTriggerDefinition definition = coordinator.CreateTriggerDefinitions()
                 .First(candidate => candidate.ActionId == NoraActionIds.RevealNearestRelay);
             var request = new AiNpcRequest(
@@ -106,7 +121,7 @@ namespace CodexRemix1.Game.Tests.PlayMode
                 string.Empty,
                 NpcEmotion.Neutral,
                 "다음 중계기 표시",
-                trustedContext);
+                grounding);
             var response = new AiNpcResponse(
                 "가장 가까운 중계기를 표시합니다.",
                 NpcEmotion.Neutral,
@@ -121,8 +136,8 @@ namespace CodexRemix1.Game.Tests.PlayMode
             Assert.That(handler.CanExecute(context, out string rejectionReason), Is.False);
             Assert.That(rejectionReason, Does.Contain("게임 상태가 변경"));
             Assert.That(handler.ExecutionCount, Is.Zero);
-            Assert.That(NoraGameContextSnapshot.MatchesCurrentState(
-                trustedContext,
+            Assert.That(NoraRuntimeContextProvider.MatchesCurrentState(
+                grounding,
                 MissionDirector.Instance,
                 player,
                 bootstrap), Is.False);
@@ -153,16 +168,34 @@ namespace CodexRemix1.Game.Tests.PlayMode
             Assert.That(presentation.ActionResultText, Does.Contain("완료"));
         }
 
-        // 연결 불가 BackendActions 요청이 현재 상태 답변과 원문 초안을 복구하고 입력 잠금을 남기지 않는지 검증합니다.
+        // 연결 불가 BackendContext V4 요청이 현재 상태 답변과 원문 초안을 복구하고 행동을 실행하지 않는지 검증합니다.
         [UnityTest]
         public IEnumerator BackendFailure_RestoresDraftAndFallsBackWithoutExecutingAction()
         {
             NoraPresentationDriver presentation = Object.FindAnyObjectByType<NoraPresentationDriver>();
-            NpcConversationBehaviour conversation = Object.FindAnyObjectByType<NpcConversationBehaviour>();
+            NpcConversationBehaviour originalConversation = Object.FindAnyObjectByType<NpcConversationBehaviour>();
+            NpcContextCoordinator contextCoordinator = Object.FindAnyObjectByType<NpcContextCoordinator>();
+            NpcActionCoordinator actionCoordinator = Object.FindAnyObjectByType<NpcActionCoordinator>();
             NoraRevealNearestRelayHandler reveal = Object.FindAnyObjectByType<NoraRevealNearestRelayHandler>();
-            SetPrivateField(conversation, "actionBackendEndpoint", "http://127.0.0.1:1/v3/npc/respond");
+            CharacterProfile character = GetPrivateField<CharacterProfile>(
+                originalConversation,
+                "characterProfile");
+
+            GameObject isolatedRoot = new GameObject("NORA_V4_Unreachable_Test");
+            isolatedRoot.SetActive(false);
+            NpcConversationBehaviour conversation = isolatedRoot.AddComponent<NpcConversationBehaviour>();
+            SetPrivateField(conversation, "characterProfile", character);
+            SetPrivateField(conversation, "presentationDriverSource", presentation);
+            SetPrivateField(conversation, "conversationMode", NpcConversationMode.BackendContext);
+            SetPrivateField(conversation, "contextBackendEndpoint", "http://127.0.0.1:1/v4/npc/respond");
+            SetPrivateField(conversation, "contextResetEndpoint", "http://127.0.0.1:1/v4/npc/sessions/reset");
+            SetPrivateField(conversation, "contextCoordinator", contextCoordinator);
+            SetPrivateField(conversation, "actionCoordinator", actionCoordinator);
             SetPrivateField(conversation, "backendTimeoutSeconds", 1);
-            Assert.That(conversation.TrySetConversationMode(NpcConversationMode.BackendActions), Is.True);
+            SetPrivateField(presentation, "conversation", conversation);
+            SetPrivateField(presentation, "conversationMode", NpcConversationMode.BackendContext);
+            isolatedRoot.SetActive(true);
+            yield return null;
 
             Task<bool> request = presentation.SubmitChatAsync("내 체력 상황 알려줘");
             yield return WaitForTask(request, 8f);
@@ -176,6 +209,7 @@ namespace CodexRemix1.Game.Tests.PlayMode
                 Is.EqualTo(NoraBackendConnectionState.Unreachable)
                     .Or.EqualTo(NoraBackendConnectionState.TimedOut));
             Assert.That(reveal.ExecutionCount, Is.Zero);
+            Object.Destroy(isolatedRoot);
         }
 
         // 테스트 전용으로 직렬화 private 값을 바꿔 실제 연결 실패 경로를 제한 시간 안에 구성합니다.
@@ -186,6 +220,16 @@ namespace CodexRemix1.Game.Tests.PlayMode
                 BindingFlags.Instance | BindingFlags.NonPublic);
             Assert.That(field, Is.Not.Null, fieldName);
             field.SetValue(target, value);
+        }
+
+        // 테스트가 공식 컴포넌트의 직렬화된 의존성을 읽어 동일한 V4 구성을 재사용하게 합니다.
+        private static T GetPrivateField<T>(object target, string fieldName)
+        {
+            FieldInfo field = target.GetType().GetField(
+                fieldName,
+                BindingFlags.Instance | BindingFlags.NonPublic);
+            Assert.That(field, Is.Not.Null, fieldName);
+            return (T)field.GetValue(target);
         }
 
         // 비동기 Backend 작업이 제한 시간 안에 정상 종료되고 예외가 누락되지 않았는지 확인합니다.

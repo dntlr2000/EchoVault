@@ -32,10 +32,6 @@ namespace AiCharacterKit.Core
         public bool SupportsReset =>
             conversationClient is IResettableAiConversationClient;
 
-        public string LastFailureCode { get; private set; } = string.Empty;
-
-        public string LastFailureMessage { get; private set; } = string.Empty;
-
         /// <summary>
         /// Creates a controller with explicit conversation and presentation dependencies.
         /// </summary>
@@ -88,7 +84,6 @@ namespace AiCharacterKit.Core
 
             try
             {
-                ClearFailure();
                 presentationDriver.SetBusy(true);
                 var response = await conversationClient.SendAsync(
                     request,
@@ -111,19 +106,11 @@ namespace AiCharacterKit.Core
             }
             catch (OperationCanceledException)
             {
-                SetFailure("cancelled", "The conversation request was cancelled.");
                 presentationDriver.PresentCancellation();
-                return false;
-            }
-            catch (AiConversationException exception)
-            {
-                SetFailure(exception.Code, exception.Message);
-                presentationDriver.PresentError($"대화 요청에 실패했습니다: {exception.Message}");
                 return false;
             }
             catch (Exception exception)
             {
-                SetFailure("conversation_failed", exception.Message);
                 presentationDriver.PresentError($"대화 요청에 실패했습니다: {exception.Message}");
                 return false;
             }
@@ -177,7 +164,6 @@ namespace AiCharacterKit.Core
 
             try
             {
-                ClearFailure();
                 presentationDriver.SetBusy(true);
                 await resettableClient.ResetAsync(resetCancellation.Token);
                 resetCancellation.Token.ThrowIfCancellationRequested();
@@ -185,20 +171,11 @@ namespace AiCharacterKit.Core
             }
             catch (OperationCanceledException)
             {
-                SetFailure("cancelled", "The conversation reset was cancelled.");
                 presentationDriver.PresentCancellation();
-                return false;
-            }
-            catch (AiConversationException exception)
-            {
-                SetFailure(exception.Code, exception.Message);
-                presentationDriver.PresentError(
-                    $"대화 기억 초기화에 실패했습니다: {exception.Message}");
                 return false;
             }
             catch (Exception exception)
             {
-                SetFailure("conversation_failed", exception.Message);
                 presentationDriver.PresentError(
                     $"대화 기억 초기화에 실패했습니다: {exception.Message}");
                 return false;
@@ -234,24 +211,6 @@ namespace AiCharacterKit.Core
             {
                 // The request completed between capturing and cancelling its token source.
             }
-        }
-
-        /// <summary>
-        /// Clears diagnostic data before one new send or reset operation starts.
-        /// </summary>
-        private void ClearFailure()
-        {
-            LastFailureCode = string.Empty;
-            LastFailureMessage = string.Empty;
-        }
-
-        /// <summary>
-        /// Stores one public-safe failure for consumer connection-state presentation.
-        /// </summary>
-        private void SetFailure(string code, string message)
-        {
-            LastFailureCode = code ?? string.Empty;
-            LastFailureMessage = message ?? string.Empty;
         }
 
         /// <summary>

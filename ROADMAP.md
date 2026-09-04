@@ -55,7 +55,7 @@ M7은 위 P0 완료 정의를 변경하지 않는 확장 단계다. 대표 임�
 - [x] M2 Baked 대표 임무, Content Binder, 결정성·Clean Restart 검증 구성
 - [x] M2 EditMode·PlayMode·Windows Player 전체 흐름 자동 검증 구성
 - [x] 새 seed `1124437154`, 10방/446셀 Baked Stage 재통합 및 소비자 시드·해시·경보등 계약 갱신
-- [x] AI Character Kit 공개 `0.3.0` 기반 임베디드 호환 포크 `0.4.0`과 NORA 오프라인 Mock 프로파일 통합
+- [x] 공식 AI Character Kit `0.4.0` 임베디드 패키지와 V4 BackendContext/Lore/Runtime Provider 통합
 - [x] M3 제한 행동 3종, 통신 패널, 선택 data cache와 안전 경로 구현
 - [x] M3 Mono Windows Test Player 전체 PlayMode 검증 구성
 - [x] M3 비상문 실물 차단·독립 셔터·NORA 없는 실제 우회 이동 및 채팅 포커스 소유권 보완
@@ -68,15 +68,15 @@ M7은 위 P0 완료 정의를 변경하지 않는 확장 단계다. 대표 임�
 - [x] 수동 BackendActions 연결에서 NORA 의미 기반 행동 선택과 소비자 Handler 실행 확인
 - [x] `M6-10` 벽 가림 보완과 `M6-11` 거리·화면 가장자리 방향 표식/안내 문구 일치
 - [x] `M7` 대표 Bake 1개 보존, 결정적 Runtime Remix Tier 진행과 상황 인식 NORA 구현·Mono Player 검증
-- [ ] `M7-H08` 호환 Backend 재시작 후 AI 생성 대사의 체력·목표·전투 grounding 수동 재검증
+- [ ] `M7-H08` 갱신된 V4 Backend 재시작 후 AI 생성 대사의 체력·목표·전투·세계관 grounding 수동 재검증
 
 ### 현재 상태
 
 - [x] 고정/절차 생성 벽 모두에 안전 시야 클램프와 실제 가림 시 오버헤드 보조 시점 적용
 - [x] 중계기 표시를 거리+8방향 화면 가장자리 표식으로 구현하고 NORA 안내를 실제 기능과 일치시킴
 - [x] 대표 완료 후 해금되는 Remix Run, Tier 0~2, Run Descriptor, Clean Restart와 fail-closed 대체 구현
-- [x] 매 턴 실제 게임 컨텍스트, 신뢰된 Backend 계약, 응답 신선도와 오프라인 안전 응답 구현
-- [ ] 실제 Backend AI가 질문별 필수 사실을 자연스럽고 정확하게 사용하는지 `M7-H08` 승인
+- [x] 공식 V4 Grounding으로 매 턴 실제 게임 상태·세계관·캐릭터 canon, 응답 신선도와 오프라인 안전 응답 구현
+- [ ] 실제 Backend AI가 V4 canon·Lore·현재 observation을 자연스럽고 정확하게 사용하는지 `M7-H08` 승인
 
 H-05 재배치와 사용자 수동 검수 `H-01`~`H-07`은 완료했다. 이후 발견한 드론 벽 가림과 목표 안내 불일치도
 고정·랜덤 Stage 공통 런타임 보완으로 닫았다. M7 자동 완료 게이트는 Mono 비개발 Player의 대표 해금,
@@ -166,7 +166,8 @@ M1에서 처음부터 끝까지 플레이할 수 있어야 한다. 이후 단계
 - [x] `M0-03` `Assets/Game` 중심의 런타임·에디터·테스트 폴더 구성
 - [x] `M0-04` Runtime, Editor, Tests Assembly Definition 경계 정의
 - [x] `M0-05` 네임스페이스, Prefab, ScriptableObject, Content Key 명명 규칙 기록
-- [x] `M0-06` AI Character Kit `0.3.0`의 실제 입수 경로와 Unity 6.5 호환성 확인 후 버전 고정
+- [x] `M0-06` AI Character Kit `0.3.0`의 실제 입수 경로와 Unity 6.5 호환성 확인 후 버전 고정;
+  M7-19에서 공식 `v0.4.0` V4로 호환 갱신
 - [x] `M0-07` LevelMaker Runtime Core/Bake Authoring의 실제 입수 경로와 호환성 확인 후 버전 고정
 - [x] `M0-08` 세션 Player Verification skill 우선·명령줄 fallback·Mono Player 공개 검증 계약 고정
 - [x] `M0-09` Input Actions를 게임 조작표에 맞게 정리하고 런타임 입력 경로에 연결
@@ -683,27 +684,34 @@ LevelMaker Runtime Core가 매 런 새 Stage를 생성하고, 연속 클리어�
 ### 선택형 AI 확인 기준선
 
 - [x] `M7-09` 사용자가 수동 연결한 BackendActions 모드에서 자유 문장의 의도 분류와 제한 행동 실행 확인
-- Backend 요청은 정적 Character Profile·사용자 문장과 분리된 신뢰 `gameContext`에 체력, Mission Phase,
-  중계기 진행도, 다음 목표와 Run Descriptor를 담는다.
+- 이 기준선의 V3 BackendActions 연결은 `M7-19`에서 공식 V4 BackendContext로 교체했다.
+- Backend 요청은 사용자 문장·세션 기억과 분리된 Grounding snapshot에 Character canon, Lore, 체력,
+  Mission Phase, 중계기 진행도, 다음 목표와 Run Descriptor를 담는다.
 - Backend 대사는 유지하고 소비자 행동 성공/거부는 별도 결과 배지에 표시한다. 실제 행동 권한은 기존 `CanExecute`와
   요청 시점 `snapshotId` 재검증에 계속 둔다.
 
 ### 상황 인식 NORA 작업
 
-- [x] `M7-10` Backend 탐지, 연결 모드, 요청 중 상태, 시간 제한과 취소를 표시하고 명시적인 Mock/BackendActions 전환 경계 유지
-- [x] `M7-11` 공격·대시·스캔·상호작용과 적 대응법, 존재하지 않는 장비·엄폐·인벤토리 금지를 담은 `NoraGameKnowledgeProfile` 작성
+- [x] `M7-10` Backend 탐지, BackendContext V4 모드, 요청 중 상태, 시간 제한과 취소를 표시하고 명시적인 Mock/Backend 경계 유지
+- [x] `M7-11` 공격·대시·스캔·상호작용과 적 대응법, 존재하지 않는 장비·엄폐·인벤토리 금지를 담은
+  `NpcLoreProfile` 작성; `NoraGameKnowledgeProfile`은 Backend 실패 시의 오프라인 안전 답변만 담당
 - [x] `M7-12` 매 사용자 턴 직전에 체력/최대 체력, 생존·과열·능력 준비 상태, Mission Phase, 중계기 수,
-  다음 목표·거리, 비상문·코어 상태, Run 종류·Tier·Seed를 수집하는 `NoraGameContextSnapshot` 구현
-- [x] `M7-13` AI Character Kit 요청과 reference Backend에 신뢰된 `gameContext` 계약을 추가하고 사용자 발화·세션 기억과 분리
+  다음 목표·거리, 비상문·코어 상태, Run 종류·Tier·Seed를 수집하는 `NoraGameContextSnapshot`과
+  공식 `NpcContextProviderBehaviour` 기반 `NoraRuntimeContextProvider` 구현
+- [x] `M7-13` 공식 AI Character Kit V4 요청과 reference Backend의 Grounding 계약을 사용해
+  Character canon, Lore와 request-time observation을 사용자 발화·세션 기억에서 분리
 - [x] `M7-14` Backend가 생성한 대사를 행동 결과가 덮어쓰지 않게 하고 결정적 결과 배지/보조 문구를 분리;
   실제 결과의 AI 후속 대사는 재실행 Trigger가 없는 두 번째 outcome 턴으로 선택 구현
-- [x] `M7-15` 연결·응답 실패 시 명시적으로 선택한 BackendActions 모드는 유지하되 현재 상태 기반 OFFLINE 안전 응답과 원문 초안을 복구하고,
+- [x] `M7-15` 연결·응답 실패 시 BackendContext 모드는 유지하되 현재 상태 기반 OFFLINE 안전 응답과 원문 초안을 복구하고,
   오래된 응답·행동이 변경된 게임 상태를 덮지 않도록 재검증
 - [x] `M7-16` 자유 문장 한 턴 최대 한 행동, 거리·단계·횟수 `CanExecute`, 거부 시 무부작용과 Backend 실패 후 입력 복구 회귀 검증
 - [x] `M7-17` TTS/STT를 선택 기능으로 분리하고 음성 입출력을 비활성화한 상태에서도 모든 대화·행동·임무가 동작하도록 유지
-- [x] `M7-18` 질문별 `responseGrounding`에 현재 체력·목표·실제 조작·적 대응의 필수 사실을 선별하고,
-  Backend AI가 이를 근거로 새 NORA 대사를 생성하도록 프롬프트·추론 강도를 보강; 성공한 BackendActions 응답에 Mock 문구를 사용하지 않음
-- [ ] `M7-H08` 임베디드 `ReferenceBackend~`를 재시작한 뒤 체력·목표·전투 질문의 실제 AI grounding 수동 재검증
+- [x] `M7-18` 현재 체력·목표·실제 조작·적 대응 fact와 Character 행동 규칙을 매 요청에 담고,
+  성공한 Backend 응답에 Mock 문구를 사용하지 않음
+- [x] `M7-19` 임베디드 호환 포크를 공식 AI Character Kit `v0.4.0` 555개 파일과 일치시키고,
+  V4 서버 40개 파일 동기화, `BackendContext` Scene 전환, NORA 배경·가치·규칙·예시와 Lore 17개,
+  Runtime observation 12개를 `NpcContextCoordinator`에 연결
+- [ ] `M7-H08` 갱신된 V4 Backend를 재시작한 뒤 체력·목표·전투·세계관 질문의 실제 AI grounding 수동 재검증
 
 ### 완료 게이트
 
@@ -718,8 +726,10 @@ LevelMaker Runtime Core가 매 런 새 Stage를 생성하고, 연속 클리어�
 
 ### 구현·검증 결과
 
-- 소비자 게임 EditMode `50/50`, PlayMode `45/45`; M7 NORA 상황 컨텍스트 PlayMode `4/4`.
-- 임베디드 AI Character Kit `0.4.0` 변경 계약 EditMode `23/23`; reference Backend Vitest `87/87`.
+- 소비자 게임 EditMode `50/50`, PlayMode `45/45`; M7 NORA V4 상황 컨텍스트 PlayMode `4/4`.
+- 공식 AI Character Kit V4 핵심 계약 EditMode `16/16`; reference Backend TypeScript build 및 Vitest `95/95`.
+- 공식 UPM source 555개 파일과 임베디드 패키지의 누락·내용 불일치 `0`; 서버 40개 파일 동기화 후
+  임베디드 배치용 fixture 상대경로 어댑터 2개만 유지.
 - LevelMaker Core 후처리 EditMode `7/7`, UPM 패키지 경계 `4/4`; 생성 Core와 소비자 Core 130파일 SHA-256 동일.
 - 지정 `unity-player-verification`의 `INSTRUMENTED_STANDALONE` / Mono / 비개발 빌드:
   **`32/32`, PNG `3/3`, 오류 `0`, 경고 `0`, `PLAYER_VERIFIED`**. 대표 해금, Remix 재시작 결정성,
@@ -735,10 +745,10 @@ LevelMaker Runtime Core가 매 런 새 Stage를 생성하고, 연속 클리어�
 | `MissionDirector` 상태 계약 | 적, 기믹, UI, NORA | 상태 소유권이 먼저 고정되어야 결합도가 낮아짐 |
 | 회색 상자 완주 루프 | LevelMaker 통합 | 생성 문제와 게임 규칙 문제를 분리하기 위함 |
 | 대표 Baked 임무 | 최종 조명·연출 | 공간이 고정돼야 조명과 카메라 연출을 검수할 수 있음 |
-| Mock NORA | 선택형 로컬 AI | 오프라인 진행 경로가 먼저 보장되어야 함 |
+| OFFLINE 안전 NORA | 선택형 BackendContext AI | 오프라인 진행 경로가 먼저 보장되어야 함 |
 | Runtime Core Blueprint 후처리 계약 | Remix Mission Planner | 생성 결과가 Build/hash/RunState에 포함돼야 함 |
 | Run Descriptor와 `RunSeed` | 난이도 단계·오류 재현 | 같은 런을 다시 만들고 실패 Seed를 추적해야 함 |
-| NORA 게임 지식·상태 Snapshot | Backend 상황 응답 | 모델이 존재하지 않는 규칙을 추론하지 않게 함 |
+| NORA Character canon·Lore·Runtime observation | Backend 상황 응답 | 모델이 존재하지 않는 규칙을 추론하지 않게 함 |
 | 게임플레이 Prefab 계약 | Blender 자산 교체 | 스케일, 피벗, Collider 요구를 자산 제작 전에 확정해야 함 |
 | Verification Facade 계약 | Player 자동화 | OS 입력 자동화에 의존하지 않고 결정적으로 검증하기 위함 |
 | P0 Windows Player 후보 | 리믹스·TTS/STT | 확장 기능이 핵심 프로토타입 안정화를 지연시키지 않게 함 |
@@ -797,7 +807,7 @@ Briefing
 | Player 검증을 품질 승인으로 오해 | 조작감·가독성 문제 누락 | 자동 테스트만 통과하고 플레이가 불편 | 자동 검증과 수동 검수를 별도 게이트로 유지 |
 | 지형만 생성되고 임무 Content가 없음 | Remix 진행 불가 | 중계기·코어·추출구 누락 | Build 전 결정적 Mission Planner와 구조 검증 실패 시 Seed 재시도 |
 | 재현할 수 없는 랜덤 런 | 버그 분석과 회귀 검증 불가 | 실행마다 Seed·hash가 사라짐 | `RandomPerLoad` 대신 `RunSeed`와 Run Descriptor 저장 |
-| NORA 컨텍스트가 없거나 오래됨 | 허위 조작 안내·잘못된 다음 목표 | 체력 미확인, 완료 목표 반복 | 매 턴 Snapshot, 응답 시점 재검증, `CanExecute` 최종 권한 유지 |
+| NORA Grounding이 없거나 오래됨 | 허위 조작 안내·잘못된 다음 목표 | 체력 미확인, 완료 목표 반복 | V4 매 턴 Snapshot, 응답 시점 재검증, `CanExecute` 최종 권한 유지 |
 
 ## 9. 변경 관리 규칙
 
@@ -812,13 +822,16 @@ Briefing
 
 ## 10. M7 완료 후 사람 확인
 
-M7-01~18과 선행 `M6-10`/`M6-11`의 구현·자동 완료 게이트는 닫혔다. 기존 실제 Backend 대화 검수는
-`gameContext`가 없는 다른 저장소의 서버를 실행할 수 있던 잘못된 안내와 약한 grounding 때문에 실패했다.
-호환 Backend와 질문별 AI grounding을 보완했으며 다음 사람 확인을 남긴다.
+M7-01~19와 선행 `M6-10`/`M6-11`의 구현 게이트는 닫혔다. 기존 실제 Backend 대화 검수는
+임시 V3 `gameContext` 포크와 오래 실행된 서버가 공식 패키지의 최신 Grounding 경로를 사용하지 않아 실패했다.
+공식 AI Character Kit `v0.4.0`의 V4 BackendContext, Character canon, Lore와 request-time observation으로
+교체했으며 다음 사람 확인을 남긴다.
 
 1. 대표와 여러 Remix 배치에서 오버헤드 보조 시점 전환이 자연스럽고, 방향 표식이 해상도별로 충분히 읽히는지 육안 확인한다.
-2. 이 프로젝트의 임베디드 `ReferenceBackend~`를 재시작해 체력 저하, 중계기 0/2·2/2, 코어 회수 전후 질문이
-   매 턴의 현재 상태와 맞는지 확인한다. 성공 응답은 AI 생성 문장이어야 하며 `OFFLINE 안전 응답`이면 통과가 아니다.
+2. 갱신된 `E:\Unity\AI_NPC\server` 또는 임베디드 `ReferenceBackend~`를 재시작하고
+   `/v4/npc/respond`에 연결해 체력 저하, 중계기 0/2·2/2, 코어 회수 전후와 NORA의 정체 질문이
+   매 턴의 현재 상태·세계관과 맞는지 확인한다. 성공 응답은 AI 생성 문장이어야 하며
+   `OFFLINE 안전 응답`이면 통과가 아니다.
 3. Tier 0→1→2를 실제 전투로 연속 플레이해 7~10분 목표, 적·레이저·전력 셀 증가와 최종 Tier 반복의 재미를 평가한다.
 
 이 항목들은 조작감·실제 AI grounding·난이도 체감의 제품 판단이다. 절차와 기대 결과는

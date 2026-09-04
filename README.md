@@ -25,9 +25,12 @@ EditMode 50/50, PlayMode 45/45이며, 지정 skill의 Mono 비개발 Windows Pla
 Tier의 Remix Stage를 생성하며, 같은 Run Descriptor 재시작은 seed·hash·Stable ID를 재현한다.
 
 구현 이후 남은 것은 카메라·방향 표식의 최종 육안 체감, 실제 Backend 연결 grounding 재검증, 여러 Remix 런의
-난이도·재미 평가다. BackendActions는 반드시 이 프로젝트에 임베드된
-`Packages/com.aicharacterkit.framework/ReferenceBackend~`를 실행한다. `E:\Unity\AI_NPC\server`의 현재 복사본은
-신뢰 `gameContext`를 처리하지 않으므로 NORA 상황 인식 검증에 사용할 수 없다.
+난이도·재미 평가다. NORA는 공식 AI Character Kit `0.4.0`의 `BackendContext` 모드와 V4
+`NpcContextCoordinator`/`NpcLoreProfile`/runtime provider를 사용한다. Backend는 갱신된
+`E:\Unity\AI_NPC\server` 또는 동일 소스로 동기화된
+`Packages/com.aicharacterkit.framework/ReferenceBackend~`를 재시작하고 `/v4/npc/respond`를 사용해야 한다.
+성공한 V4 응답은 Backend AI가 새로 생성하며, 고정 Mock/로컬 문구는 명시적 Mock 모드나
+Backend 실패가 표시된 OFFLINE 안전 응답에서만 사용한다.
 
 `Assets/Game/Scenes/M2_EchoVault.unity`를 재생하면 M4 시각과 M5 연출·UI·음향이 런타임 연결된다.
 정적 자산 검수는 `Assets/Game/Scenes/M4_HeroAssetGallery.unity`를 사용한다.

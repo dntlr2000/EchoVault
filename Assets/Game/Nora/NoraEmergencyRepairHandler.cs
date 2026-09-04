@@ -15,6 +15,7 @@ namespace CodexRemix1.Game
 
         public override string ActionId { get { return NoraActionIds.EmergencyRepair; } }
         public float LastRecoveredHealth { get; private set; }
+        public int RemainingUses { get { return Mathf.Max(0, 1 - ExecutionCount); } }
 
         // 진행 중인 임무, 생존·손상 상태와 임무당 1회 제한을 최종 검증합니다.
         public override bool CanExecute(

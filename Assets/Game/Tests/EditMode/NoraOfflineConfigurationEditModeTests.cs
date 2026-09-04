@@ -19,6 +19,8 @@ namespace CodexRemix1.Game.Tests.EditMode
             "Assets/Game/Content/Nora/NoraMissionContextProfile.asset";
         private const string GameKnowledgeProfilePath =
             "Assets/Game/Content/Nora/NoraGameKnowledgeProfile.asset";
+        private const string LoreProfilePath =
+            "Assets/Game/Content/Nora/NoraLoreProfile.asset";
 
         // Player에 포함되는 패널 자산이 기본 테마와 ICU 텍스트 데이터 의존성을 보존하는지 검증합니다.
         [Test]
@@ -37,9 +39,9 @@ namespace CodexRemix1.Game.Tests.EditMode
                 Assert.That(serialized.FindProperty("m_ICUDataAsset").objectReferenceValue, Is.Not.Null);
         }
 
-        // NORA Character Profile이 오프라인 요청에 필요한 고정 신원과 대사를 모두 갖췄는지 검증합니다.
+        // NORA Character Profile이 V4 canon, 행동 규칙과 대화 예시를 모두 갖췄는지 검증합니다.
         [Test]
-        public void CharacterProfile_IsValidNoraOfflineProfile()
+        public void CharacterProfile_IsValidGroundedNoraProfile()
         {
             CharacterProfile profile = AssetDatabase.LoadAssetAtPath<CharacterProfile>(CharacterProfilePath);
             Assert.That(profile, Is.Not.Null);
@@ -48,6 +50,13 @@ namespace CodexRemix1.Game.Tests.EditMode
             Assert.That(profile.DisplayName, Is.EqualTo("NORA"));
             Assert.That(profile.ExampleDialogue, Does.Contain("두 전력 중계기"));
             Assert.That(profile.DefaultEmotion, Is.EqualTo(NpcEmotion.Neutral));
+            Assert.That(profile.Background, Does.Contain("ECHO VAULT"));
+            Assert.That(profile.Background, Does.Contain("에코 코어"));
+            Assert.That(profile.GoalsAndValues, Does.Contain("최종 선택"));
+            Assert.That(profile.BehavioralRules.Count, Is.GreaterThanOrEqualTo(8));
+            Assert.That(profile.BehavioralRules, Has.Some.Contains("observation"));
+            Assert.That(profile.AdditionalDialogueExamples.Count, Is.GreaterThanOrEqualTo(5));
+            Assert.That(profile.AdditionalDialogueExamples, Has.Some.Contains("42/100"));
         }
 
         // Action Profile이 정확한 세 ID, Mock 문구와 결정적 우선순위를 보존하는지 검증합니다.
@@ -101,18 +110,30 @@ namespace CodexRemix1.Game.Tests.EditMode
             }
         }
 
-        // 정적 지식과 질문별 Backend AI grounding이 실제 상태·조작법을 정확히 제한하는지 검증합니다.
+        // 공식 V4 Lore와 Runtime observation이 실제 상태·조작법을 제한된 snapshot으로 구성하는지 검증합니다.
         [Test]
-        public void GameKnowledge_BuildsQuestionGroundingAndAccurateFallbackAnswers()
+        public void GroundingProfiles_BuildOfficialV4SnapshotAndAccurateFallbackAnswers()
         {
             NoraGameKnowledgeProfile profile =
                 AssetDatabase.LoadAssetAtPath<NoraGameKnowledgeProfile>(GameKnowledgeProfilePath);
             Assert.That(profile, Is.Not.Null);
+            NpcLoreProfile lore = AssetDatabase.LoadAssetAtPath<NpcLoreProfile>(LoreProfilePath);
+            Assert.That(lore, Is.Not.Null);
+            Assert.That(lore.TryCreateFacts(out var loreFacts, out string loreError), Is.True, loreError);
+            Assert.That(loreFacts.Count, Is.EqualTo(17));
+            Assert.That(loreFacts.Any(fact =>
+                fact.FactId == "absent_systems" && fact.Statement.Contains("장비 장착")), Is.True);
+            Assert.That(loreFacts.Any(fact =>
+                fact.FactId == "mission_sequence" && fact.Statement.Contains("코어 회수")), Is.True);
+
+            CharacterProfile character =
+                AssetDatabase.LoadAssetAtPath<CharacterProfile>(CharacterProfilePath);
             var snapshot = new NoraGameContextSnapshot
             {
                 snapshotId = "snapshot-test",
                 health = 42f,
                 maxHealth = 100f,
+                alive = true,
                 weaponHeatPercent = 25,
                 weaponReady = true,
                 dashReady = true,
@@ -125,37 +146,25 @@ namespace CodexRemix1.Game.Tests.EditMode
                 runSeed = EchoVaultStageContract.Seed
             };
 
-            string context = profile.BuildTrustedContext(snapshot, "내 체력 상황 알려줘");
-            Assert.That(context, Does.Contain("trusted_game_runtime"));
-            Assert.That(context, Does.Contain("\"health\":42"));
-            Assert.That(context, Does.Contain("왼쪽 마우스 버튼"));
-            Assert.That(NoraGameContextSnapshot.TryReadSnapshotId(context, out string snapshotId), Is.True);
-            Assert.That(snapshotId, Is.EqualTo("snapshot-test"));
-            NoraTrustedGameContextEnvelope healthEnvelope =
-                JsonUtility.FromJson<NoraTrustedGameContextEnvelope>(context);
-            Assert.That(healthEnvelope.schema, Is.EqualTo(2));
-            Assert.That(healthEnvelope.responseGrounding.generationMode, Is.EqualTo("backend_ai"));
-            Assert.That(healthEnvelope.responseGrounding.topic, Is.EqualTo("current_player_status"));
-            Assert.That(healthEnvelope.responseGrounding.requiredFacts, Does.Contain("현재 체력=42"));
-            Assert.That(healthEnvelope.responseGrounding.requiredFacts, Does.Contain("최대 체력=100"));
-
-            string objectiveContext = profile.BuildTrustedContext(snapshot, "내 다음 목표는 뭐야?");
-            NoraTrustedGameContextEnvelope objectiveEnvelope =
-                JsonUtility.FromJson<NoraTrustedGameContextEnvelope>(objectiveContext);
-            Assert.That(objectiveEnvelope.responseGrounding.topic, Is.EqualTo("current_objective"));
-            Assert.That(objectiveEnvelope.responseGrounding.requiredFacts,
-                Does.Contain("중계기 진행=2/2"));
-            Assert.That(objectiveEnvelope.responseGrounding.requiredFacts,
-                Does.Contain("현재 다음 목표=금고의 에코 코어 회수"));
-
-            string combatContext = profile.BuildTrustedContext(snapshot, "적은 어떻게 공격해?");
-            NoraTrustedGameContextEnvelope combatEnvelope =
-                JsonUtility.FromJson<NoraTrustedGameContextEnvelope>(combatContext);
-            Assert.That(combatEnvelope.responseGrounding.topic, Is.EqualTo("combat_and_enemies"));
-            Assert.That(combatEnvelope.responseGrounding.requiredFacts,
-                Does.Contain("플레이어 공격 입력=왼쪽 마우스 버튼"));
-            Assert.That(combatEnvelope.responseGrounding.forbiddenClaims,
-                Has.Some.Contains("장비 장착"));
+            var combinedFacts = loreFacts
+                .Concat(NoraRuntimeContextProvider.CreateFacts(snapshot))
+                .ToArray();
+            NpcGroundingSnapshot grounding = NpcContextAssembler.CreateSnapshot(
+                character.Background,
+                character.GoalsAndValues,
+                character.BehavioralRules,
+                character.AdditionalDialogueExamples,
+                combinedFacts,
+                out var omittedIds);
+            Assert.That(grounding.Revision, Does.StartWith("ctx-"));
+            Assert.That(grounding.Facts.Count, Is.EqualTo(29));
+            Assert.That(omittedIds, Is.Empty);
+            Assert.That(grounding.Facts.Any(fact =>
+                fact.FactId == "player_health" && fact.Statement.Contains("42/100")), Is.True);
+            Assert.That(grounding.Facts.Any(fact =>
+                fact.FactId == "next_objective" && fact.Statement.Contains("에코 코어")), Is.True);
+            Assert.That(grounding.Facts.Any(fact =>
+                fact.FactId == "attack_control" && fact.Statement.Contains("왼쪽 마우스 버튼")), Is.True);
 
             Assert.That(profile.TryCreateLocalAnswer("적은 어떻게 공격해?", snapshot, out string combat), Is.True);
             Assert.That(combat, Does.Contain("왼쪽 마우스 버튼"));

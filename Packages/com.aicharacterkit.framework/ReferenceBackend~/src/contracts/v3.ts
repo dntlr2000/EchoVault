@@ -12,7 +12,6 @@ export const SUCCESS_STATUS = "success" as const;
 export const ERROR_STATUS = "error" as const;
 export const MAX_SESSION_ID_LENGTH = 128;
 export const MAX_USER_TEXT_UTF8_BYTES = 8 * 1024;
-export const MAX_GAME_CONTEXT_UTF8_BYTES = 16 * 1024;
 export const MAX_TRIGGER_COUNT = 16;
 export const MAX_TRIGGER_ID_LENGTH = 64;
 export const MAX_TRIGGER_CONDITION_UTF8_BYTES = 512;
@@ -57,10 +56,6 @@ export const aiNpcRequestSchema = z
       (value) => Buffer.byteLength(value, "utf8") <= MAX_USER_TEXT_UTF8_BYTES,
       `Value must not exceed ${MAX_USER_TEXT_UTF8_BYTES} UTF-8 bytes.`,
     ),
-    gameContext: z.string().refine(
-      (value) => Buffer.byteLength(value, "utf8") <= MAX_GAME_CONTEXT_UTF8_BYTES,
-      `Value must not exceed ${MAX_GAME_CONTEXT_UTF8_BYTES} UTF-8 bytes.`,
-    ).optional().default(""),
     triggers: triggerSnapshotSchema,
   })
   .passthrough();

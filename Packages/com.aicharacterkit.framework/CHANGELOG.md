@@ -4,10 +4,14 @@ All notable changes to this package are documented here.
 
 ## [0.4.0] - 2026-09-04
 
-- Added an optional, bounded V3 `gameContext` field for trusted per-turn runtime facts.
-- Kept `gameContext` separate from user dialogue and process-local conversation memory.
-- Exposed conversation mode, endpoint, timeout, cancellation, and stable failure diagnostics to Unity consumers.
-- Preserved V1/V2, existing V3 clients without context, Mock, TTS, STT, and one-action routing behavior.
+- Added immutable bounded per-turn grounding models and deterministic context revisions in Core.
+- Extended `CharacterProfile` with background, goals/values, behavioral rules, and additional dialogue examples.
+- Added reusable `NpcLoreProfile` assets and consumer `INpcContextProvider` runtime state adapters.
+- Added V4 DTO, validation, mapping, JSON codec, session client, and loopback Backend routes.
+- Extended Character Builder with canon/lore authoring, provider wiring, and authored grounding preview.
+- Added an Editor-generated Grounded Guard sample and V4 contract, quick-start, and regression coverage.
+- Kept grounding out of Backend logs and session history while preserving V1–V3, Mock, actions, TTS, and STT.
+- Recorded offline local inference as a separate optional future milestone; no model runtime or weights are bundled.
 
 ## [0.3.0] - 2026-09-02
 

@@ -24,8 +24,8 @@ namespace CodexRemix1.Game
             }
             if (context != null
                 && context.Request != null
-                && !NoraGameContextSnapshot.MatchesCurrentState(
-                    context.Request.GameContext,
+                && !NoraRuntimeContextProvider.MatchesCurrentState(
+                    context.Request.Grounding,
                     missionDirector,
                     player,
                     bootstrap))

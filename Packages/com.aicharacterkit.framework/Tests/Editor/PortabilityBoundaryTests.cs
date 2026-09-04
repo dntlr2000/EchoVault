@@ -23,7 +23,8 @@ namespace AiCharacterKit.Core.Tests
             "MemoryNpc/Scenes/MemoryNpcPrototype.unity",
             "SpeechNpc/Scenes/SpeechNpcPrototype.unity",
             "VoiceInputNpc/Scenes/VoiceInputNpcPrototype.unity",
-            "ActionNpc/Scenes/ActionNpcPrototype.unity"
+            "ActionNpc/Scenes/ActionNpcPrototype.unity",
+            "GroundedNpc/Scenes/GroundedNpcPrototype.unity"
         };
 
         /// <summary>

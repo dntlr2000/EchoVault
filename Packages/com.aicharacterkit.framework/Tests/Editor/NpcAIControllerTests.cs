@@ -86,7 +86,6 @@ namespace AiCharacterKit.Core.Tests
             Assert.That(presentation.Error, Is.Null);
             Assert.That(presentation.BusyStates, Is.EqualTo(new[] { true, false }));
             Assert.That(controller.IsRequestInProgress, Is.False);
-            Assert.That(controller.LastFailureCode, Is.EqualTo("cancelled"));
 
             controller.Dispose();
         }
@@ -110,7 +109,6 @@ namespace AiCharacterKit.Core.Tests
             Assert.That(presentation.Error, Does.Contain("대화 요청에 실패"));
             Assert.That(presentation.BusyStates, Is.EqualTo(new[] { true, false }));
             Assert.That(controller.IsRequestInProgress, Is.False);
-            Assert.That(controller.LastFailureCode, Is.EqualTo("conversation_failed"));
 
             controller.Dispose();
         }

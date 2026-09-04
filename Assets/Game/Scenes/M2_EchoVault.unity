@@ -148,7 +148,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b397dc2ea4b8f074387053100d61f541, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: CodexRemix1.Game.Runtime::CodexRemix1.Game.DungeonStageBootstrap
   generator: {fileID: 329182481}
   stageDefinition: {fileID: 11400000, guid: 4c576f5a1dab907448f7cd6a39c328f3, type: 2}
@@ -165,7 +165,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4f3921c7e055a0b4896b3c0e72fb5c8e, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: CodexRemix1.Game.Runtime::CodexRemix1.Game.DungeonContentBinder
   generator: {fileID: 329182481}
 --- !u!114 &329182481
@@ -178,7 +178,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dcd1fa7c767b844429def173e839f47b, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: RogueDungeonLab.Runtime::RogueDungeonLab.RogueDungeonGenerator
   settings: {fileID: 0}
   stageDefinition: {fileID: 11400000, guid: 4c576f5a1dab907448f7cd6a39c328f3, type: 2}
@@ -360,7 +360,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2f422fbf45ab3f64280e702e6476ebf8, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: CodexRemix1.Game.Runtime::CodexRemix1.Game.PlayerDroneController
 --- !u!1 &1149504066
 GameObject:
@@ -801,6 +801,8 @@ GameObject:
   - component: {fileID: 1773222012}
   - component: {fileID: 1773222011}
   - component: {fileID: 1773222010}
+  - component: {fileID: 1773222016}
+  - component: {fileID: 1773222017}
   - component: {fileID: 1773222009}
   m_Layer: 0
   m_Name: M3_NORA_OfflineSafe
@@ -823,12 +825,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: AiCharacterKit.Unity::AiCharacterKit.Unity.NpcConversationBehaviour
   characterProfile: {fileID: 11400000, guid: 5feea69e52e93884e857b0b8c28ff189, type: 2}
   presentationDriverSource: {fileID: 1773222014}
-  conversationMode: 0
+  conversationMode: 4
   backendEndpoint: http://127.0.0.1:8787/v1/npc/respond
   sessionBackendEndpoint: http://127.0.0.1:8787/v2/npc/respond
   sessionResetEndpoint: http://127.0.0.1:8787/v2/npc/sessions/reset
   actionBackendEndpoint: http://127.0.0.1:8787/v3/npc/respond
   actionResetEndpoint: http://127.0.0.1:8787/v3/npc/sessions/reset
+  contextBackendEndpoint: http://127.0.0.1:8787/v4/npc/respond
+  contextResetEndpoint: http://127.0.0.1:8787/v4/npc/sessions/reset
+  contextCoordinator: {fileID: 1773222017}
   actionCoordinator: {fileID: 1773222010}
   backendTimeoutSeconds: 35
 --- !u!114 &1773222010
@@ -916,8 +921,40 @@ MonoBehaviour:
   player: {fileID: 657293991}
   conversation: {fileID: 1773222009}
   actionCoordinator: {fileID: 1773222010}
-  conversationMode: 0
+  runtimeContextProvider: {fileID: 1773222016}
+  conversationMode: 4
   panelOpen: 1
+--- !u!114 &1773222016
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1773222008}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b90a90a4bb84b15925b34ccb84eb436, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: CodexRemix1.Game.Runtime::CodexRemix1.Game.NoraRuntimeContextProvider
+  missionDirector: {fileID: 1444289952}
+  player: {fileID: 657293991}
+  stageBootstrap: {fileID: 329182479}
+--- !u!114 &1773222017
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1773222008}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f9d6514f6e1e6a4a8f98a18980a7598, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: AiCharacterKit.Unity::AiCharacterKit.Unity.NpcContextCoordinator
+  loreProfiles:
+  - {fileID: 11400000, guid: b6f0c7a9c6cb46f087d5ca0b9b9930aa, type: 2}
+  contextProviderSources:
+  - {fileID: 1773222016}
 --- !u!4 &1773222015
 Transform:
   m_ObjectHideFlags: 0

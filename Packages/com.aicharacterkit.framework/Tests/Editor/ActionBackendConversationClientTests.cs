@@ -30,7 +30,6 @@ namespace AiCharacterKit.Core.Tests
 
             Assert.That(gateway.LastRequest.sessionId, Is.EqualTo("session-action-test"));
             Assert.That(gateway.LastRequest.triggers[0].triggerId, Is.EqualTo("open_gate"));
-            Assert.That(gateway.LastRequest.gameContext, Is.EqualTo("{\"health\":42}"));
             Assert.That(response.MatchedTriggerIds, Is.EqualTo(new[] { "open_gate" }));
         }
 
@@ -173,8 +172,7 @@ namespace AiCharacterKit.Core.Tests
                 "Brief",
                 "Hello.",
                 NpcEmotion.Neutral,
-                "open",
-                "{\"health\":42}");
+                "open");
         }
 
         private sealed class RecordingGateway : IAiNpcActionBackendGateway

@@ -1,10 +1,10 @@
 # AI Character Kit Local Backend
 
-This local server exposes stateless V1, session-aware V2, action-aware V3, optional Speech V1, and optional Transcription V1 contracts on loopback. It keeps the OpenAI API key and provider settings outside Unity and Git, and stores conversation history only in process memory.
+This local server exposes stateless V1, session-aware V2, action-aware V3, context-grounded V4, optional Speech V1, and optional Transcription V1 contracts on loopback. It keeps the OpenAI API key and provider settings outside Unity and Git, and stores conversation history only in process memory.
 
 ## Distribution boundary
 
-This embedded `0.4.0` compatibility fork includes the V3 action contract and its matching reference source under `ReferenceBackend~`. Mock mode does not require it.
+Release `0.4.0` distributes the Unity framework as the Git-subfolder UPM package at `Packages/com.aicharacterkit.framework` and includes the Phase 11 V3 action contract plus the Phase 15 V4 grounding contract. The `server/` directory is matching reference source and is not published as a UPM or npm package. Consumers that need Backend modes must check out the matching repository revision and run this service separately. Mock mode does not require it.
 
 ## Requirements
 
@@ -14,9 +14,7 @@ This embedded `0.4.0` compatibility fork includes the V3 action contract and its
 
 ## Install and verify
 
-From this project's embedded
-`E:\Unity\Codex_Remix1\Packages\com.aicharacterkit.framework\ReferenceBackend~`
-directory in PowerShell:
+From `E:\Unity\AI_NPC\server` in PowerShell:
 
 ```powershell
 $env:TEMP = 'E:\CodexTemp'
@@ -40,8 +38,6 @@ npm run dev
 ```
 
 The server listens on `http://127.0.0.1:8787`. `PORT`, `OPENAI_MODEL`, and `OPENAI_TIMEOUT_MS` are optional; the address remains loopback-only. The API key, session ID, profile text, user message, generated dialogue, synthesis text, voice instructions, microphone audio, and transcript are never written to application logs.
-`npm run dev` is not a watch command. Stop and restart the process after Backend source changes.
-Do not use a different repository revision for `BackendActions`: an older V3 server can accept the request while silently omitting this consumer's trusted `gameContext` grounding.
 
 Optional speech settings are loaded at startup:
 
@@ -81,7 +77,9 @@ Invalid values stop startup. Limits remove the oldest complete turn or least-rec
 - `POST /v2/npc/sessions/reset`
 - `POST /v3/npc/respond`
 - `POST /v3/npc/sessions/reset`
+- `POST /v4/npc/respond`
+- `POST /v4/npc/sessions/reset`
 - `POST /v1/speech/synthesize`
 - `POST /v1/speech/transcribe`
 
-Conversation V1 remains stateless. V2 stores only successful user/assistant turns, uses `store: false` for OpenAI requests, and loses all history when the process stops. V3 follows the package `Documentation~/CONTRACT_V3.md`; it reuses V2 session behavior, receives optional bounded trusted `gameContext` only for the current turn, and asks the same structured response to return only IDs from a bounded request trigger snapshot. A consumer can add `responseGrounding` inside its opaque `gameContext` to identify the current question's mandatory facts. The Backend still generates a new AI dialogue; the grounding is evidence, not a canned or Mock response. `gameContext` is not appended to user text or session memory. It never receives Unity action IDs, methods, parameters, or object references. Speech returns complete PCM16LE 24 kHz mono buffers. Transcription returns reviewed text input. This local vertical slice has no client authentication, remote deployment, persistent memory, streaming, Realtime, VAD, or custom voice features.
+Conversation V1 follows `docs/CONTRACT_V1.md` and remains stateless. V2 follows `docs/CONTRACT_V2.md`; it stores only successful user/assistant turns, uses `store: false` for OpenAI requests, and loses all history when the process stops. V3 follows `docs/CONTRACT_V3.md`; it reuses V2 session behavior and asks the same structured response to return only IDs from a bounded request trigger snapshot. It never receives Unity action IDs, methods, parameters, or object references. V4 follows `docs/CONTRACT_V4.md`; it adds normalized character canon and bounded request-time lore, belief, and observation facts to the generation instruction. Grounding and its revision are not logged or stored in session history. Speech follows `docs/SPEECH_CONTRACT_V1.md` and returns complete PCM16LE 24 kHz mono buffers. Transcription follows `docs/TRANSCRIPTION_CONTRACT_V1.md` and returns reviewed text input. This local vertical slice has no client authentication, remote deployment, persistent memory, streaming, Realtime, VAD, custom voice, or bundled offline inference features.

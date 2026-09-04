@@ -99,29 +99,6 @@ describe("SessionConversationService", () => {
     ]);
   });
 
-  it("forwards current game context without committing it to session history", async () => {
-    const generator = new RecordingGenerator(async () => createResult("확인"));
-    const service = new SessionConversationService(
-      new InMemoryConversationSessionStore(defaultOptions),
-      generator,
-    );
-    const first = {
-      ...createRequest("session-context", "sample-luna", "체력은?"),
-      gameContext: "{\"health\":42}",
-    };
-    const second = {
-      ...createRequest("session-context", "sample-luna", "다시 알려줘"),
-      gameContext: "{\"health\":75}",
-    };
-
-    await service.respond(first, new AbortController().signal);
-    await service.respond(second, new AbortController().signal);
-
-    expect(generator.requests[0]?.gameContext).toBe("{\"health\":42}");
-    expect(generator.requests[1]?.gameContext).toBe("{\"health\":75}");
-    expect(JSON.stringify(generator.requests[1]?.history)).not.toContain("health");
-  });
-
   it("does not store a failed generation or its user message", async () => {
     let shouldFail = true;
     const generator = new RecordingGenerator(async () => {

@@ -58,7 +58,6 @@ namespace AiCharacterKit.Transport.V3
                     defaultEmotion = defaultEmotion
                 },
                 userText = request.UserText,
-                gameContext = request.GameContext,
                 triggers = triggers
             };
 
@@ -90,8 +89,7 @@ namespace AiCharacterKit.Transport.V3
                 envelope.character.speechStyle,
                 envelope.character.exampleDialogue,
                 defaultEmotion,
-                envelope.userText,
-                envelope.gameContext);
+                envelope.userText);
         }
 
         /// <summary>

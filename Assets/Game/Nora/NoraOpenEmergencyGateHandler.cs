@@ -14,6 +14,7 @@ namespace CodexRemix1.Game
 
         public override string ActionId { get { return NoraActionIds.OpenEmergencyGate; } }
         public string LastOpenedGateStableId { get; private set; }
+        public int RemainingUses { get { return Mathf.Max(0, 1 - ExecutionCount); } }
 
         // 경보 탈출, 정확한 Stable ID, 잠금 상태, 거리와 임무당 1회 제한을 검증합니다.
         public override bool CanExecute(

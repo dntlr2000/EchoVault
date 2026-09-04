@@ -38,14 +38,6 @@ namespace AiCharacterKit.Transport.V3
                 return false;
             }
 
-            if (request.gameContext == null
-                || Encoding.UTF8.GetByteCount(request.gameContext)
-                    > AiNpcContractV3.MaxGameContextUtf8Bytes)
-            {
-                error = $"gameContext must not exceed {AiNpcContractV3.MaxGameContextUtf8Bytes} UTF-8 bytes.";
-                return false;
-            }
-
             return TryValidateTriggers(request.triggers, out error);
         }
 

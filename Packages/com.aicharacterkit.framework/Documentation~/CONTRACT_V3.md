@@ -25,7 +25,6 @@ Both endpoints accept and return UTF-8 JSON. The reference server remains loopba
     "defaultEmotion": "neutral"
   },
   "userText": "문을 열어 줘",
-  "gameContext": "{\"schema\":1,\"authority\":\"trusted_game_runtime\",\"state\":{...}}",
   "triggers": [
     {
       "triggerId": "request_open_gate",
@@ -35,7 +34,7 @@ Both endpoints accept and return UTF-8 JSON. The reference server remains loopba
 }
 ```
 
-`sessionId` is a non-blank opaque string up to 128 characters. `userText` is non-blank and at most 8 KiB in UTF-8. Optional `gameContext` is at most 16 KiB in UTF-8. It is caller-owned trusted data for the current turn, is placed in a separate instruction boundary, and is never committed to conversation memory. A request contains 1–16 unique triggers. Each trigger ID is a lower `snake_case` token up to 64 characters; each non-blank condition is at most 512 UTF-8 bytes.
+`sessionId` is a non-blank opaque string up to 128 characters. `userText` is non-blank and at most 8 KiB in UTF-8. A request contains 1–16 unique triggers. Each trigger ID is a lower `snake_case` token up to 64 characters; each non-blank condition is at most 512 UTF-8 bytes.
 
 ## Success and error responses
 

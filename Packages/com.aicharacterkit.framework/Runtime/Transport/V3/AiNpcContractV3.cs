@@ -8,7 +8,6 @@ namespace AiCharacterKit.Transport.V3
         public const int SchemaVersion = 3;
         public const int MaxSessionIdLength = 128;
         public const int MaxUserTextUtf8Bytes = 8 * 1024;
-        public const int MaxGameContextUtf8Bytes = 16 * 1024;
         public const int MaxTriggerCount = 16;
         public const int MaxTriggerIdLength = 64;
         public const int MaxConditionUtf8Bytes = 512;

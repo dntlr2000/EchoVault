@@ -6,7 +6,6 @@ import {
   createErrorResponse,
   createResetSuccessResponse,
   createSuccessResponse,
-  MAX_GAME_CONTEXT_UTF8_BYTES,
   MAX_TRIGGER_COUNT,
 } from "../src/contracts/v3.js";
 
@@ -23,7 +22,6 @@ const validRequest = {
     defaultEmotion: "neutral",
   },
   userText: "Open the gate.",
-  gameContext: "{\"authority\":\"trusted_game_runtime\"}",
   triggers: [
     {
       triggerId: "open_gate",
@@ -40,20 +38,6 @@ describe("AI NPC contract V3", () => {
     });
 
     expect(parsed.success).toBe(true);
-    expect(parsed.success && parsed.data.gameContext).toBe(validRequest.gameContext);
-  });
-
-  it("keeps gameContext optional and rejects an oversized trusted snapshot", () => {
-    const legacy = { ...validRequest, gameContext: undefined };
-    const oversized = "가".repeat(MAX_GAME_CONTEXT_UTF8_BYTES);
-
-    const parsedLegacy = aiNpcRequestSchema.safeParse(legacy);
-    expect(parsedLegacy.success).toBe(true);
-    expect(parsedLegacy.success && parsedLegacy.data.gameContext).toBe("");
-    expect(aiNpcRequestSchema.safeParse({
-      ...validRequest,
-      gameContext: oversized,
-    }).success).toBe(false);
   });
 
   it("rejects missing, duplicate, malformed, and excessive trigger snapshots", () => {

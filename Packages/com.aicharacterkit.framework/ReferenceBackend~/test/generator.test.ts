@@ -20,19 +20,6 @@ const request: NpcGenerationRequest = {
   userText: "안녕!",
 };
 
-const groundedGameContext = JSON.stringify({
-  schema: 2,
-  authority: "trusted_game_runtime",
-  state: { health: 42, maxHealth: 100, nextObjective: "에코 코어 회수" },
-  responseGrounding: {
-    generationMode: "backend_ai",
-    topic: "current_player_status",
-    directive: "현재 상태를 직접 답한다.",
-    requiredFacts: ["현재 체력=42", "최대 체력=100"],
-    forbiddenClaims: ["현재 상태를 확인할 수 없다고 말하지 않는다."],
-  },
-});
-
 /** Creates a generator whose SDK client returns one controlled response or error. */
 function createGeneratorWithParseResult(
   parseResult: unknown,
@@ -100,8 +87,8 @@ describe("OpenAiNpcResponseGenerator", () => {
     expect(capturedRequests[0]).toMatchObject({
       model: "gpt-5.6-luna",
       store: false,
-      reasoning: { effort: "low" },
-      max_output_tokens: 384,
+      reasoning: { effort: "none" },
+      max_output_tokens: 256,
       input: [{ role: "user", content: "안녕!" }],
     });
     expect(buildNpcInstructions(request)).toContain('"displayName":"Luna"');
@@ -186,7 +173,6 @@ describe("OpenAiNpcResponseGenerator", () => {
     const generated = await generator.generate(
       {
         ...request,
-        gameContext: groundedGameContext,
         triggers: [
           {
             triggerId: "open_gate",
@@ -199,24 +185,65 @@ describe("OpenAiNpcResponseGenerator", () => {
 
     expect(generated.result.matchedTriggerIds).toEqual(["open_gate"]);
     expect(capturedRequests[0]).toMatchObject({ store: false });
-    const instructions = buildNpcInstructions({
+    expect(buildNpcInstructions({
       ...request,
-      gameContext: groundedGameContext,
       triggers: [{
         triggerId: "open_gate",
         conditionDescription: "The player asks to open the gate.",
       }],
-    });
-    expect(instructions).toContain("Never invent an ID");
-    expect(instructions).toContain("trusted current-turn runtime data");
-    expect(instructions).toContain("\"health\":42");
-    expect(instructions).toContain("현재 체력=42");
-    expect(instructions).toContain("current_player_status");
-    expect(instructions).toContain("never substitute a canned mock reply");
-    expect(instructions).toContain("responseGrounding.requiredFacts");
-    expect(instructions).toContain("Never say current state is unavailable");
-    const capturedBody = capturedRequests[0] as { input?: unknown };
-    expect(JSON.stringify(capturedBody.input)).not.toContain("gameContext");
+    })).toContain("Never invent an ID");
+  });
+
+  it("uses V4 grounding instructions and supports an empty trigger snapshot", async () => {
+    const capturedRequests: unknown[] = [];
+    const generator = createGeneratorWithParseResult(
+      {
+        id: "resp-grounding-test",
+        status: "completed",
+        output: [{
+          type: "message",
+          content: [{
+            type: "output_text",
+            parsed: {
+              dialogue: "경비병: 서쪽 문은 닫혀 있습니다.",
+              emotion: "neutral",
+              gesture: "nod",
+              matchedTriggerIds: [],
+            },
+          }],
+        }],
+        usage: null,
+      },
+      capturedRequests,
+    );
+    const groundedRequest: NpcGenerationRequest = {
+      ...request,
+      triggers: [],
+      grounding: {
+        revision: "ctx-test",
+        background: "The western gate protects Dawnfall.",
+        goalsAndValues: "Protect citizens.",
+        behavioralRules: ["Do not invent permissions."],
+        dialogueExamples: ["Guard: State your business."],
+        facts: [{
+          factId: "gate_status",
+          kind: "observation",
+          statement: "The western gate is closed.",
+          priority: 90,
+        }],
+      },
+    };
+
+    const generated = await generator.generate(
+      groundedRequest,
+      new AbortController().signal,
+    );
+
+    expect(generated.result.matchedTriggerIds).toEqual([]);
+    expect(capturedRequests[0]).toMatchObject({ store: false });
+    const instructions = buildNpcInstructions(groundedRequest);
+    expect(instructions).toContain("request-time game state");
+    expect(instructions).toContain('"factId":"gate_status"');
   });
 
   it("maps a structured refusal without returning its text", async () => {

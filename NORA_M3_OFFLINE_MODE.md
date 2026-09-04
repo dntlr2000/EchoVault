@@ -10,12 +10,16 @@ NORA는 네트워크나 AI 백엔드가 없어도 임무 단계를 설명하고 
 - Character Profile: `Assets/Game/Content/Nora/NoraCharacterProfile.asset`
 - Action Profile: `Assets/Game/Content/Nora/NoraActionProfile.asset`
 - 단계 컨텍스트: `Assets/Game/Content/Nora/NoraMissionContextProfile.asset`
+- V4 세계관 Lore: `Assets/Game/Content/Nora/NoraLoreProfile.asset`
 - Scene 루트: `M3_NORA_OfflineSafe` in `Assets/Game/Scenes/M2_EchoVault.unity`
-- 대화 모드: AI Character Kit `NpcConversationBehaviour`의 `Mock`
+- 기본 대화 모드: AI Character Kit `NpcConversationBehaviour`의 `BackendContext` V4
+- 요청 시점 상태: `NoraRuntimeContextProvider` → `NpcContextCoordinator`
 - 표시/UI: `NoraPresentationDriver`; `T`로 패널을 열고 닫으며 최신 대화 한 건, 자유 입력과 빠른 명령을 제공한다.
 
-Mock은 Action Profile의 예시 문구를 정규화 후 정확히 일치시킨다. 한 대화 턴에는
+명시적으로 선택한 Mock은 Action Profile의 예시 문구를 정규화 후 정확히 일치시킨다. 한 대화 턴에는
 `NpcActionCoordinator`가 우선순위와 선언 순서에 따라 최대 한 행동만 전달한다.
+기본 BackendContext가 연결되지 않거나 실패하면 실패 상태를 표시하고 현재 스냅샷 기반 OFFLINE 안전 응답으로
+복귀하므로 네트워크가 없어도 임무 진행은 잠기지 않는다.
 
 ## 대화 UI와 Backend 교체 계약
 
@@ -28,13 +32,14 @@ Mock은 Action Profile의 예시 문구를 정규화 후 정확히 일치시킨�
   입력창을 불투명 배경으로 덮지 않는다. `UIDocument` 재활성화로 visual tree가 바뀌면 초안을 보존해 다시 연결한다.
 - 응답 대기 중에도 입력창은 편집 가능하며 전송과 빠른 명령만 잠근다. 오류·취소가 나도 초안은 유지한다.
 - 과거 대화 목록과 스크롤은 보관하지 않고 가장 최근 사용자 입력 또는 NORA/시스템 응답 한 건만 표시한다.
-- 자유 문장은 `NpcConversationBehaviour.SubmitAsync`를 사용한다. `BackendActions`에 전달하는 Trigger 설명은
-  사용자 의도만 분류하게 하며, 현재 단계·거리·횟수를 추론하거나 승인하지 않는다.
+- 자유 문장은 `NpcConversationBehaviour.SubmitAsync`를 사용한다. BackendContext V4에는 Character canon,
+  Lore와 요청 시점 observation, Action Trigger가 함께 전달된다. Trigger 설명은 사용자 의도만 분류하게 하며,
+  현재 단계·거리·횟수를 추론하거나 승인하지 않는다.
 - 세 빠른 명령 버튼은 신뢰된 UI 매크로이므로 Backend의 자연어 분류를 거치지 않고 저작된 Trigger ID를
   `NpcActionCoordinator`에 직접 전달한다. Mock/Backend 가용 여부와 무관하게 소비자 `CanExecute`가 단계,
   거리, 대상 상태와 사용 횟수를 똑같이 최종 승인하므로 UI 자체에는 행동 권한이 없다.
-- 현재 `Mock`은 인사·감사·질문에 제한된 결정적 응답만 제공한다. 자연어 의미 기반 행동 선택과 실제
-  생성형 응답은 M7의 `BackendActions` 연결 범위이며, 입력창과 대화 기록은 그대로 재사용한다.
+- `Mock`과 Backend 실패 시 OFFLINE 안전 응답은 제한된 결정적 문구만 제공한다. 자연어 의미 기반 행동 선택과
+  생성형 응답은 M7의 `BackendContext` V4 범위이며, 성공한 Backend 응답에 로컬/Mock 문구를 섞지 않는다.
 - 패널 표시와 편집 포커스는 별개다. 입력창을 직접 클릭해야 편집을 시작하며 WASD·방향키·Space·Enter·Tab,
   응답 완료, 패널 열기와 `UIDocument` 재생성만으로 자동 진입하지 않는다.
 - 입력창에 포커스가 있는 동안 이동·사격·단축키 입력을 드론에 전달하지 않는다. `Escape`, 창 밖 클릭,

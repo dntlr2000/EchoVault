@@ -37,7 +37,6 @@ namespace AiCharacterKit.Transport.V3
         public string sessionId = string.Empty;
         public CharacterSnapshotDto character;
         public string userText = string.Empty;
-        public string gameContext = string.Empty;
         public AiNpcTriggerDto[] triggers;
     }
 

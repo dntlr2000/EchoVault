@@ -139,9 +139,9 @@ When several triggers match, the highest priority wins. Declaration order breaks
 
 ## 4. Enable semantic V3 matching
 
-The Backend is optional and is not included in the public UPM release. This consumer's embedded 0.4.0 compatibility copy carries the matching source in `ReferenceBackend~`; public-package users should use `server/` from the same repository revision. It requires Node.js 24 or newer and an OpenAI Platform project with access to the configured model.
+The Backend is optional and is not included in the UPM package. Use the `server/` source from the same repository revision as the Unity package. It requires Node.js 24 or newer and an OpenAI Platform project with access to the configured model.
 
-From this embedded package's `ReferenceBackend~` directory, or the matching repository's `server/` directory, in PowerShell:
+From the matching repository's `server/` directory in PowerShell:
 
 ```powershell
 npm ci

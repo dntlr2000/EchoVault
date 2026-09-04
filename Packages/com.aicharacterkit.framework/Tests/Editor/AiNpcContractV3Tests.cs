@@ -104,7 +104,6 @@ namespace AiCharacterKit.Core.Tests
             Assert.That(secondJson, Is.EqualTo(firstJson));
             Assert.That(firstJson, Does.Not.Contain("open_gate_action"));
             Assert.That(firstJson, Does.Not.Contain("exampleUserText"));
-            Assert.That(firstJson, Does.Contain("\"gameContext\":\"\""));
 
             var success = V3.AiNpcContractMapper.CreateSuccessResponse(
                 new AiNpcResponse(
@@ -121,45 +120,6 @@ namespace AiCharacterKit.Core.Tests
                 Is.True,
                 responseError);
             Assert.That(responseJson, Does.Contain("\"matchedTriggerIds\":[\"open_gate\"]"));
-        }
-
-        /// <summary>
-        /// Preserves a bounded trusted context separately from user text and rejects excessive payloads.
-        /// </summary>
-        [Test]
-        public void GameContext_RoundTripsSeparatelyAndEnforcesUtf8Limit()
-        {
-            var definitions = new[]
-            {
-                new NpcTriggerDefinition(
-                    "open_gate",
-                    "The player asks to open the gate.",
-                    "open",
-                    "open_gate_action",
-                    5)
-            };
-            var domain = new AiNpcRequest(
-                "sample-guide",
-                "Guide",
-                "Helpful",
-                "Brief",
-                "Hello.",
-                NpcEmotion.Neutral,
-                "내 체력은?",
-                "{\"authority\":\"trusted_game_runtime\",\"health\":42}");
-            V3.AiNpcRequestEnvelopeDto envelope = V3.AiNpcContractMapper.CreateRequest(
-                domain,
-                "req-context",
-                "session-context",
-                definitions);
-
-            Assert.That(envelope.userText, Is.EqualTo("내 체력은?"));
-            Assert.That(envelope.gameContext, Does.Contain("\"health\":42"));
-            Assert.That(V3.AiNpcContractMapper.ReadRequest(envelope).GameContext,
-                Is.EqualTo(domain.GameContext));
-
-            envelope.gameContext = new string('가', V3.AiNpcContractV3.MaxGameContextUtf8Bytes);
-            Assert.That(V3.AiNpcContractValidator.TryValidateRequest(envelope, out _), Is.False);
         }
 
         /// <summary>

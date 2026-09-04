@@ -17,6 +17,7 @@ namespace CodexRemix1.Game
 
         public override string ActionId { get { return NoraActionIds.RevealNearestRelay; } }
         public string LastRevealedRelayId { get; private set; }
+        public int RemainingUses { get { return Mathf.Max(0, maxUsesPerMission - ExecutionCount); } }
 
         // 미완료 중계기, 임무 단계, 거리와 사용 횟수를 게임 상태에서 최종 검증합니다.
         public override bool CanExecute(

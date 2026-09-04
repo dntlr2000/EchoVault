@@ -1,9 +1,11 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
+using System.Reflection;
 using System.Threading.Tasks;
 using AiCharacterKit.Core;
 using AiCharacterKit.Unity;
+using AiCharacterKit.Unity.Actions;
 using NUnit.Framework;
 using RogueDungeonLab;
 using UnityEngine;
@@ -223,16 +225,36 @@ namespace CodexRemix1.Game.Tests.PlayMode
             Assert.That(conversation.IsRequestInProgress, Is.False);
         }
 
-        // 자유 문장이 최신 NORA 응답을 표시하되 행동이나 미션 진행을 실행하지 않는지 검증합니다.
+        // 명시적 Mock 자유 문장이 NORA 응답을 표시하되 행동이나 미션 진행을 실행하지 않는지 검증합니다.
         [UnityTest]
-        public IEnumerator FreeTextChat_UsesConversationPathWithoutExecutingAnAction()
+        public IEnumerator ExplicitMockFreeText_UsesConversationPathWithoutExecutingAnAction()
         {
             NoraPresentationDriver presentation = Object.FindAnyObjectByType<NoraPresentationDriver>();
+            NpcConversationBehaviour originalConversation =
+                Object.FindAnyObjectByType<NpcConversationBehaviour>();
+            NpcActionCoordinator actionCoordinator =
+                Object.FindAnyObjectByType<NpcActionCoordinator>();
             MissionDirector mission = Object.FindAnyObjectByType<MissionDirector>();
             NoraRevealNearestRelayHandler reveal = Object.FindAnyObjectByType<NoraRevealNearestRelayHandler>();
             NoraOpenEmergencyGateHandler gate = Object.FindAnyObjectByType<NoraOpenEmergencyGateHandler>();
             NoraEmergencyRepairHandler repair = Object.FindAnyObjectByType<NoraEmergencyRepairHandler>();
             MissionPhase originalPhase = mission.Phase;
+
+            CharacterProfile character = GetPrivateField<CharacterProfile>(
+                originalConversation,
+                "characterProfile");
+            GameObject isolatedRoot = new GameObject("NORA_Explicit_Mock_Test");
+            isolatedRoot.SetActive(false);
+            NpcConversationBehaviour mockConversation =
+                isolatedRoot.AddComponent<NpcConversationBehaviour>();
+            SetPrivateField(mockConversation, "characterProfile", character);
+            SetPrivateField(mockConversation, "presentationDriverSource", presentation);
+            SetPrivateField(mockConversation, "conversationMode", NpcConversationMode.Mock);
+            SetPrivateField(mockConversation, "actionCoordinator", actionCoordinator);
+            SetPrivateField(presentation, "conversation", mockConversation);
+            SetPrivateField(presentation, "conversationMode", NpcConversationMode.Mock);
+            isolatedRoot.SetActive(true);
+            yield return null;
 
             Task<bool> chatTask = presentation.SubmitChatAsync("안녕 NORA");
             yield return WaitForTask(chatTask);
@@ -246,6 +268,27 @@ namespace CodexRemix1.Game.Tests.PlayMode
             Assert.That(repair.ExecutionCount, Is.Zero);
             Assert.That(presentation.DialogueText, Does.StartWith("NORA:"));
             Assert.That(presentation.DialogueText, Does.Not.StartWith("DRONE:"));
+            Object.Destroy(isolatedRoot);
+        }
+
+        // 테스트가 공식 컴포넌트의 직렬화 private 값을 제한된 격리 구성에 주입하게 합니다.
+        private static void SetPrivateField(object target, string fieldName, object value)
+        {
+            FieldInfo field = target.GetType().GetField(
+                fieldName,
+                BindingFlags.Instance | BindingFlags.NonPublic);
+            Assert.That(field, Is.Not.Null, fieldName);
+            field.SetValue(target, value);
+        }
+
+        // 테스트가 기존 Scene의 직렬화 private 참조를 읽어 격리 구성에서 재사용하게 합니다.
+        private static T GetPrivateField<T>(object target, string fieldName)
+        {
+            FieldInfo field = target.GetType().GetField(
+                fieldName,
+                BindingFlags.Instance | BindingFlags.NonPublic);
+            Assert.That(field, Is.Not.Null, fieldName);
+            return (T)field.GetValue(target);
         }
 
         // 실제 UI Toolkit TextField가 한글 문자열을 보존하고 포커스 해제 시 조작 차단을 복구하는지 검증합니다.

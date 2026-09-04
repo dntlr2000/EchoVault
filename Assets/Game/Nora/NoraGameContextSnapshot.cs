@@ -55,42 +55,6 @@ namespace CodexRemix1.Game
             return snapshot;
         }
 
-        // 신뢰 컨텍스트 JSON의 snapshotId가 현재 주요 게임 상태와 같은지 확인합니다.
-        public static bool MatchesCurrentState(
-            string trustedContextJson,
-            MissionDirector mission,
-            PlayerDroneController player,
-            DungeonStageBootstrap bootstrap)
-        {
-            if (!TryReadSnapshotId(trustedContextJson, out string expectedId))
-                return true;
-
-            NoraGameContextSnapshot current = Capture(mission, player, bootstrap);
-            return string.Equals(expectedId, current.snapshotId, StringComparison.Ordinal);
-        }
-
-        // 프로파일이 만든 신뢰 컨텍스트 외피에서 상태 식별자만 안전하게 읽습니다.
-        public static bool TryReadSnapshotId(string trustedContextJson, out string snapshotId)
-        {
-            snapshotId = string.Empty;
-            if (string.IsNullOrWhiteSpace(trustedContextJson))
-                return false;
-
-            try
-            {
-                NoraTrustedGameContextEnvelope envelope =
-                    JsonUtility.FromJson<NoraTrustedGameContextEnvelope>(trustedContextJson);
-                snapshotId = envelope != null && envelope.state != null
-                    ? envelope.state.snapshotId
-                    : string.Empty;
-                return !string.IsNullOrWhiteSpace(snapshotId);
-            }
-            catch (ArgumentException)
-            {
-                return false;
-            }
-        }
-
         // 드론 체력, 무기 열과 대시·스캔 준비 상태를 읽습니다.
         private static void CapturePlayerState(
             NoraGameContextSnapshot snapshot,
@@ -291,36 +255,5 @@ namespace CodexRemix1.Game
         {
             return Mathf.Round(value * 10f) / 10f;
         }
-    }
-
-    [Serializable]
-    public sealed class NoraTrustedGameContextEnvelope
-    {
-        public int schema = 2;
-        public string authority = "trusted_game_runtime";
-        public NoraGameRulesSnapshot rules;
-        public NoraGameContextSnapshot state;
-        public NoraResponseGrounding responseGrounding;
-    }
-
-    [Serializable]
-    public sealed class NoraGameRulesSnapshot
-    {
-        public string controls = string.Empty;
-        public string combat = string.Empty;
-        public string enemies = string.Empty;
-        public string mission = string.Empty;
-        public string exclusions = string.Empty;
-        public string responsePolicy = string.Empty;
-    }
-
-    [Serializable]
-    public sealed class NoraResponseGrounding
-    {
-        public string generationMode = "backend_ai";
-        public string topic = "general";
-        public string directive = string.Empty;
-        public string[] requiredFacts = Array.Empty<string>();
-        public string[] forbiddenClaims = Array.Empty<string>();
     }
 }

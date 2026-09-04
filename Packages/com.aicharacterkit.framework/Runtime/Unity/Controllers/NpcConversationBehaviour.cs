@@ -42,6 +42,17 @@ namespace AiCharacterKit.Unity
             "http://127.0.0.1:8787/v3/npc/sessions/reset";
 
         [SerializeField]
+        private string contextBackendEndpoint =
+            "http://127.0.0.1:8787/v4/npc/respond";
+
+        [SerializeField]
+        private string contextResetEndpoint =
+            "http://127.0.0.1:8787/v4/npc/sessions/reset";
+
+        [SerializeField]
+        private NpcContextCoordinator contextCoordinator;
+
+        [SerializeField]
         private NpcActionCoordinator actionCoordinator;
 
         [SerializeField]
@@ -52,41 +63,19 @@ namespace AiCharacterKit.Unity
         private NpcAIController controller;
         private CancellationTokenSource lifetimeCancellation;
 
+        public string LastContextRevision { get; private set; } = string.Empty;
+
+        public System.Collections.Generic.IReadOnlyList<string> LastOmittedContextFactIds
+        {
+            get;
+            private set;
+        } = System.Array.Empty<string>();
+
         public bool IsRequestInProgress =>
             controller != null && controller.IsRequestInProgress;
 
         public bool SupportsConversationReset =>
             controller != null && controller.SupportsReset;
-
-        public NpcConversationMode ConversationMode => conversationMode;
-
-        public int BackendTimeoutSeconds => backendTimeoutSeconds;
-
-        public bool IsBackendMode => conversationMode != NpcConversationMode.Mock;
-
-        public bool IsInitialized => controller != null && characterProfile != null;
-
-        public string LastFailureCode => controller?.LastFailureCode ?? string.Empty;
-
-        public string LastFailureMessage => controller?.LastFailureMessage ?? string.Empty;
-
-        public string ActiveEndpoint
-        {
-            get
-            {
-                switch (conversationMode)
-                {
-                    case NpcConversationMode.Backend:
-                        return backendEndpoint;
-                    case NpcConversationMode.BackendSession:
-                        return sessionBackendEndpoint;
-                    case NpcConversationMode.BackendActions:
-                        return actionBackendEndpoint;
-                    default:
-                        return string.Empty;
-                }
-            }
-        }
 
         /// <summary>
         /// Validates serialized dependencies and creates the selected conversation composition.
@@ -149,18 +138,34 @@ namespace AiCharacterKit.Unity
         /// </summary>
         public async Task<bool> SubmitAsync(string userText)
         {
-            return await SubmitAsync(userText, string.Empty);
-        }
-
-        /// <summary>
-        /// Submits one message with optional trusted per-turn game context kept outside user text.
-        /// </summary>
-        public async Task<bool> SubmitAsync(string userText, string gameContext)
-        {
             if (controller == null || characterProfile == null || lifetimeCancellation == null)
             {
                 presentationDriver?.PresentError("NPC 대화 구성이 준비되지 않았습니다.");
                 return false;
+            }
+
+            var grounding = NpcGroundingSnapshot.Empty;
+            if (conversationMode == NpcConversationMode.BackendContext)
+            {
+                var omittedFactIds =
+                    (System.Collections.Generic.IReadOnlyList<string>)System.Array.Empty<string>();
+                var contextError = string.Empty;
+                if (contextCoordinator == null
+                    || !contextCoordinator.TryCreateSnapshot(
+                        characterProfile,
+                        out grounding,
+                        out omittedFactIds,
+                        out contextError))
+                {
+                    presentationDriver?.PresentError(
+                        string.IsNullOrWhiteSpace(contextError)
+                            ? "NPC 컨텍스트 구성이 준비되지 않았습니다."
+                            : contextError);
+                    return false;
+                }
+
+                LastContextRevision = grounding.Revision;
+                LastOmittedContextFactIds = omittedFactIds;
             }
 
             var request = new AiNpcRequest(
@@ -171,42 +176,11 @@ namespace AiCharacterKit.Unity
                 characterProfile.ExampleDialogue,
                 characterProfile.DefaultEmotion,
                 userText,
-                gameContext);
+                grounding);
 
             return await controller.SubmitAsync(
                 request,
                 lifetimeCancellation.Token);
-        }
-
-        /// <summary>
-        /// Cancels the active request while leaving the configured mode ready for another turn.
-        /// </summary>
-        public void CancelActiveRequest()
-        {
-            controller?.CancelActiveRequest();
-        }
-
-        /// <summary>
-        /// Rebuilds the conversation client across an explicit idle mode boundary and rolls back on failure.
-        /// </summary>
-        public bool TrySetConversationMode(NpcConversationMode nextMode)
-        {
-            if (IsRequestInProgress)
-                return false;
-            if (nextMode == conversationMode)
-                return controller != null;
-
-            NpcConversationMode previousMode = conversationMode;
-            controller?.Dispose();
-            controller = null;
-            conversationMode = nextMode;
-            if (TryInitialize())
-                return true;
-
-            conversationMode = previousMode;
-            if (!TryInitialize())
-                enabled = false;
-            return false;
         }
 
         /// <summary>
@@ -267,6 +241,27 @@ namespace AiCharacterKit.Unity
                     $"Invalid NPC action configuration: {actionError}",
                     this);
                 return false;
+            }
+
+            if (conversationMode == NpcConversationMode.BackendContext)
+            {
+                if (contextCoordinator == null)
+                {
+                    Debug.LogError(
+                        "BackendContext mode requires an NpcContextCoordinator.",
+                        this);
+                    return false;
+                }
+
+                if (!contextCoordinator.TryValidate(
+                        characterProfile,
+                        out var contextError))
+                {
+                    Debug.LogError(
+                        $"Invalid NPC context configuration: {contextError}",
+                        this);
+                    return false;
+                }
             }
 
             if (!TryCreateConversationClient(out var conversationClient))
@@ -366,6 +361,29 @@ namespace AiCharacterKit.Unity
                 {
                     Debug.LogError(
                         $"Invalid NPC action backend configuration: {exception.Message}",
+                        this);
+                    return false;
+                }
+            }
+
+            if (conversationMode == NpcConversationMode.BackendContext)
+            {
+                try
+                {
+                    var gateway = new UnityWebRequestAiNpcContextBackendGateway(
+                        contextBackendEndpoint,
+                        contextResetEndpoint,
+                        backendTimeoutSeconds);
+                    conversationClient = new ContextBackendConversationClient(
+                        gateway,
+                        characterProfile.CharacterId,
+                        triggerDefinitions);
+                    return true;
+                }
+                catch (System.ArgumentException exception)
+                {
+                    Debug.LogError(
+                        $"Invalid NPC context backend configuration: {exception.Message}",
                         this);
                     return false;
                 }
