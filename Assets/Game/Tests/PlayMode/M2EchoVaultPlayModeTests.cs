@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using NUnit.Framework;
 using RogueDungeonLab;
 using UnityEngine;
@@ -94,6 +95,34 @@ namespace CodexRemix1.Game.Tests.PlayMode
                 Assert.That(Vector3.Distance(light.transform.position, expectedPosition), Is.LessThan(0.001f), anchor.Key);
                 Assert.That(light.shadows, Is.EqualTo(LightShadows.None), anchor.Key + " must not allocate six shadow maps.");
             }
+            yield return null;
+        }
+
+        // 대표 Baked Stage에도 M8 표면과 결정적 Collider 없는 환경 장식이 런타임 연결되는지 검증합니다.
+        [UnityTest]
+        public IEnumerator BakedStage_UsesM8EnvironmentArtWithoutChangingGameplayContract()
+        {
+            DungeonStageBootstrap bootstrap = Object.FindAnyObjectByType<DungeonStageBootstrap>();
+            EchoVaultEnvironmentArtProfile profile = bootstrap.EnvironmentArtProfile;
+            EchoVaultDecorationReport report = bootstrap.DecorationReport;
+            Transform root = bootstrap.CurrentStage.Root.transform.Find(EchoVaultStageDecorator.DecorationRootName);
+            Assert.That(profile, Is.Not.Null);
+            Assert.That(report, Is.Not.Null);
+            Assert.That(report.DecorationCount, Is.GreaterThan(20));
+            Assert.That(report.DecorationCount, Is.LessThanOrEqualTo(profile.MaximumDecorationCount));
+            Assert.That(report.WallCount, Is.GreaterThan(0));
+            Assert.That(report.RoomEdgeCount, Is.GreaterThan(0));
+            Assert.That(report.FloorInsetCount, Is.GreaterThan(0));
+            Assert.That(root, Is.Not.Null);
+            EchoVaultDecorationMarker[] markers = root.GetComponentsInChildren<EchoVaultDecorationMarker>(true);
+            Assert.That(markers.Length, Is.EqualTo(report.DecorationCount));
+            Assert.That(markers.Select(marker => marker.DecorationId).Distinct().Count(), Is.EqualTo(markers.Length));
+            Assert.That(root.GetComponentsInChildren<Collider>(true), Is.Empty);
+            Assert.That(root.GetComponentsInChildren<Light>(true), Is.Empty);
+            Assert.That(root.GetComponentsInChildren<Renderer>(true).Length, Is.EqualTo(report.RendererCount));
+            Assert.That(FindNamedRenderer(bootstrap.CurrentStage.Root, "Floor").sharedMaterial, Is.EqualTo(profile.FloorMaterial));
+            Assert.That(FindNamedRenderer(bootstrap.CurrentStage.Root, "Walls").sharedMaterial, Is.EqualTo(profile.WallMaterial));
+            Assert.That(bootstrap.CurrentStage.FinalBlueprintHash, Is.EqualTo(EchoVaultStageContract.FinalBlueprintHash));
             yield return null;
         }
 
@@ -241,6 +270,13 @@ namespace CodexRemix1.Game.Tests.PlayMode
             }
             Assert.That(bootstrap, Is.Not.Null);
             Assert.That(bootstrap.IsReady, Is.True, bootstrap.FailureMessage);
+        }
+
+        // Stage 계층에서 정확한 이름의 첫 Renderer를 찾아 M8 표면 재질을 비교합니다.
+        private static Renderer FindNamedRenderer(GameObject root, string objectName)
+        {
+            return root.GetComponentsInChildren<Renderer>(true)
+                .First(renderer => renderer != null && renderer.name == objectName);
         }
     }
 }

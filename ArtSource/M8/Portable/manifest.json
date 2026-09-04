@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "collection": "ECHO VAULT M8 Environment Kit",
+  "blender": "5.0.1",
+  "source": "../EnvironmentKit.blend",
+  "axis": "Y-up / +Z-forward in Unity",
+  "assets": [
+    {
+      "name": "WallServicePanel",
+      "file": "WallServicePanel.fbx",
+      "sha256": "060e80b95f1f7e63abf89ac48ccbe2ba6f76ef794ab55ef70f911f3bfb289492",
+      "triangles": 3784,
+      "meshCount": 6,
+      "unit": "meter",
+      "materials": [
+        "M4_Armor",
+        "M4_Brass",
+        "M4_Ceramic",
+        "M4_Emit_Cyan",
+        "M4_Rubber",
+        "M4_Titanium"
+      ]
+    },
+    {
+      "name": "WallLight",
+      "file": "WallLight.fbx",
+      "sha256": "f2ef3cc0e747cfc69316f3c7b620012cd1169b01e95522ad305e1c4e7e871b92",
+      "triangles": 940,
+      "meshCount": 4,
+      "unit": "meter",
+      "materials": [
+        "M4_Armor",
+        "M4_Ceramic",
+        "M4_Emit_White",
+        "M4_Titanium"
+      ]
+    },
+    {
+      "name": "PipeRack",
+      "file": "PipeRack.fbx",
+      "sha256": "1d2f591add111bd7dd15c211beb13b54b4e000ddd5a5f0514fedcb23f218a5a8",
+      "triangles": 2824,
+      "meshCount": 6,
+      "unit": "meter",
+      "materials": [
+        "M4_Armor",
+        "M4_Brass",
+        "M4_Ceramic",
+        "M4_Emit_Cyan",
+        "M4_Rubber",
+        "M4_Titanium"
+      ]
+    },
+    {
+      "name": "ServiceConsole",
+      "file": "ServiceConsole.fbx",
+      "sha256": "31baba5bea8d295e112b307ff4ae9e31f0a329663c5502510eb3496a97f320af",
+      "triangles": 1128,
+      "meshCount": 4,
+      "unit": "meter",
+      "materials": [
+        "M4_Armor",
+        "M4_Caution",
+        "M4_Emit_Cyan",
+        "M4_Titanium"
+      ]
+    },
+    {
+      "name": "SupplyRack",
+      "file": "SupplyRack.fbx",
+      "sha256": "29044314c744e9cdb50e708b5a656fefda3fd2e610cdc384a2c04e0d733f670f",
+      "triangles": 2352,
+      "meshCount": 6,
+      "unit": "meter",
+      "materials": [
+        "M4_Armor",
+        "M4_Brass",
+        "M4_Caution",
+        "M4_Ceramic",
+        "M4_Emit_Amber",
+        "M4_Titanium"
+      ]
+    },
+    {
+      "name": "FloorCircuit",
+      "file": "FloorCircuit.fbx",
+      "sha256": "364b24a0b4339359247ed1fd62e10d5b482630ccb0a677553435c5b9b444ba60",
+      "triangles": 1672,
+      "meshCount": 3,
+      "unit": "meter",
+      "materials": [
+        "M4_Emit_Cyan",
+        "M4_Rubber",
+        "M4_Titanium"
+      ]
+    },
+    {
+      "name": "FloorHazard",
+      "file": "FloorHazard.fbx",
+      "sha256": "5716e9b7af5e70da02ae16a5e75d342907d01c517645a23b4ebf1245f646c966",
+      "triangles": 2460,
+      "meshCount": 3,
+      "unit": "meter",
+      "materials": [
+        "M4_Armor",
+        "M4_Caution",
+        "M4_Titanium"
+      ]
+    }
+  ]
+}

@@ -16,6 +16,8 @@ namespace CodexRemix1.Game
         [SerializeField] private DungeonContentBinder contentBinder;
         [SerializeField] private PlayerDroneController player;
         [SerializeField] private Vector3 playerSpawnOffset = new Vector3(0f, 0.2f, 0f);
+        [SerializeField] private EchoVaultEnvironmentArtProfile environmentArtProfile;
+        [SerializeField] private EchoVaultStageDecorator stageDecorator;
 
         private DungeonStageInstance currentStage;
         private DungeonStageDefinition representativeStageDefinition;
@@ -39,6 +41,11 @@ namespace CodexRemix1.Game
         public EchoVaultRunDescriptor ActiveRunDescriptor { get { return activeRunDescriptor; } }
         public int ActiveDifficultyTier { get { return activeRemixPreset != null ? activeRemixPreset.Tier : 0; } }
         public bool IsRemixRun { get { return activeRunKind == EchoVaultRunKind.Remix; } }
+        public EchoVaultEnvironmentArtProfile EnvironmentArtProfile { get { return environmentArtProfile; } }
+        public EchoVaultDecorationReport DecorationReport
+        {
+            get { return stageDecorator != null ? stageDecorator.LastReport : null; }
+        }
 
         public event Action<DungeonStageInstance> StageReady;
         public event Action<string> StageFailed;
@@ -382,14 +389,30 @@ namespace CodexRemix1.Game
             return "run-" + descriptor.runIndex + "-tier-" + descriptor.tier + "-attempt-" + descriptor.attempt;
         }
 
-        // 런타임 생성 Floor·Walls에 대표 ECHO VAULT 재질과 필수 MeshCollider 계약을 적용합니다.
+        // 런타임 Geometry 계약을 확인한 뒤 대표·Remix Stage 모두에 M8 표면과 결정적 장식을 적용합니다.
         private void ApplyRuntimeStagePresentation()
         {
-            if (!IsRemixRun || currentStage == null || representativeStageDefinition == null ||
-                representativeStageDefinition.bakedPrefab == null)
+            if (currentStage == null)
                 return;
-            CopyGeometryMaterial("Floor");
-            CopyGeometryMaterial("Walls");
+            if (IsRemixRun)
+            {
+                if (representativeStageDefinition == null || representativeStageDefinition.bakedPrefab == null)
+                    throw new InvalidOperationException("Representative Stage is missing for Remix geometry fallback.");
+                CopyGeometryMaterial("Floor");
+                CopyGeometryMaterial("Walls");
+            }
+            if (environmentArtProfile == null)
+                environmentArtProfile = EchoVaultEnvironmentArtProfile.LoadRequired();
+            if (stageDecorator == null)
+                stageDecorator = GetComponent<EchoVaultStageDecorator>();
+            if (stageDecorator == null)
+                stageDecorator = gameObject.AddComponent<EchoVaultStageDecorator>();
+            EchoVaultDecorationReport decoration = stageDecorator.Decorate(currentStage, environmentArtProfile);
+            Debug.Log(
+                "[M8-ENV] PASS count=" + decoration.DecorationCount +
+                " renderers=" + decoration.RendererCount +
+                " signature=" + decoration.Signature,
+                this);
         }
 
         // 지정 Geometry Renderer의 대표 재질을 복사하고 런타임 충돌 메시가 활성인지 확인합니다.
@@ -496,6 +519,8 @@ namespace CodexRemix1.Game
                 contentBinder = FindAnyObjectByType<DungeonContentBinder>();
             if (player == null)
                 player = FindAnyObjectByType<PlayerDroneController>();
+            if (stageDecorator == null)
+                stageDecorator = GetComponent<EchoVaultStageDecorator>();
         }
 
         // 유효한 Generator 완료 이벤트를 한 번만 구독합니다.

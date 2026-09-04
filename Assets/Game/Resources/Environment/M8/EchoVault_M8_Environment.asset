@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0187f13aa4edff841a8377d0d409f041, type: 3}
+  m_Name: EchoVault_M8_Environment
+  m_EditorClassIdentifier: CodexRemix1.Game.Runtime::CodexRemix1.Game.EchoVaultEnvironmentArtProfile
+  profileVersion: 1
+  floorMaterial: {fileID: 2100000, guid: df448034e8957c241bca7bfd46f8ebfe, type: 2}
+  wallMaterial: {fileID: 2100000, guid: 89e5019f0274c904da024f22299258bb, type: 2}
+  wallPlacementChance: 0.28
+  roomEdgePlacementChance: 0.13
+  floorInsetPlacementChance: 0.08
+  reservedRadiusCells: 1
+  maximumDecorationCount: 180
+  variants:
+  - variantId: wall-service-panel
+    placement: 0
+    prefab: {fileID: 2579502019918712562, guid: c1357b62c29604041a34cdad5489ed1e, type: 3}
+    weight: 1.1
+    uniformScaleRange: {x: 0.96, y: 1.02}
+  - variantId: wall-light
+    placement: 0
+    prefab: {fileID: 2856155670304954522, guid: 65f74fc65fa58a140887941b63b7bf17, type: 3}
+    weight: 0.85
+    uniformScaleRange: {x: 0.96, y: 1.03}
+  - variantId: pipe-rack
+    placement: 0
+    prefab: {fileID: 816675344012800502, guid: 8a0a3a3cbf8a77a48a28ebce690a94db, type: 3}
+    weight: 1
+    uniformScaleRange: {x: 0.95, y: 1.02}
+  - variantId: service-console
+    placement: 1
+    prefab: {fileID: 4904014924636583003, guid: 48c43c73a52f0c244a56d25717b28f1f, type: 3}
+    weight: 1
+    uniformScaleRange: {x: 0.92, y: 1.02}
+  - variantId: supply-rack
+    placement: 1
+    prefab: {fileID: 7437113531507024910, guid: 348345bbb2d497a4d9ccdf62521594b6, type: 3}
+    weight: 0.85
+    uniformScaleRange: {x: 0.92, y: 1}
+  - variantId: floor-circuit
+    placement: 2
+    prefab: {fileID: 9072455814777605001, guid: f08bd1f37a1986d49b5c98b887e9d9e6, type: 3}
+    weight: 1
+    uniformScaleRange: {x: 0.9, y: 1.06}
+  - variantId: floor-hazard
+    placement: 2
+    prefab: {fileID: 7666713401345059915, guid: 8bab35c78b19b4d47b0a089f9b8edbae, type: 3}
+    weight: 0.8
+    uniformScaleRange: {x: 0.9, y: 1.04}

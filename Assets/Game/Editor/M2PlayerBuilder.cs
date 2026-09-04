@@ -29,30 +29,41 @@ namespace CodexRemix1.Game.Editor
         public static void Build()
         {
             Directory.CreateDirectory(OutputDirectory);
-            PlayerSettings.SetScriptingBackend(
-                NamedBuildTarget.Standalone,
-                ScriptingImplementation.Mono2x);
-            if (PlayerSettings.GetScriptingBackend(NamedBuildTarget.Standalone) != ScriptingImplementation.Mono2x)
-                throw new System.InvalidOperationException("M2 verification Player requires the Mono scripting backend.");
-            BuildPlayerOptions options = new BuildPlayerOptions
+            BuildTarget buildTarget = BuildTarget.StandaloneWindows64;
+            ScriptingImplementation previousBackend =
+                PlayerSettings.GetScriptingBackend(NamedBuildTarget.Standalone);
+            try
             {
-                scenes = new[] { ScenePath },
-                locationPathName = OutputPath,
-                target = BuildTarget.StandaloneWindows64,
-                options = BuildOptions.Development
-            };
-            BuildReport report = BuildPipeline.BuildPlayer(options);
-            if (report.summary.result != BuildResult.Succeeded || report.summary.totalErrors != 0)
-            {
-                throw new System.InvalidOperationException(
-                    "M2 Player build failed: " + report.summary.result +
-                    " errors=" + report.summary.totalErrors);
+                PlayerSettings.SetScriptingBackend(
+                    NamedBuildTarget.Standalone,
+                    ScriptingImplementation.Mono2x);
+                if (PlayerSettings.GetScriptingBackend(NamedBuildTarget.Standalone) != ScriptingImplementation.Mono2x)
+                    throw new System.InvalidOperationException("M2 verification Player requires the Mono scripting backend.");
+                BuildPlayerOptions options = new BuildPlayerOptions
+                {
+                    scenes = new[] { ScenePath },
+                    locationPathName = OutputPath,
+                    target = buildTarget,
+                    options = BuildOptions.Development
+                };
+                BuildReport report = BuildPipeline.BuildPlayer(options);
+                if (report.summary.result != BuildResult.Succeeded || report.summary.totalErrors != 0)
+                {
+                    throw new System.InvalidOperationException(
+                        "M2 Player build failed: " + report.summary.result +
+                        " errors=" + report.summary.totalErrors);
+                }
+                Debug.Log(
+                    "[M2-BUILD] PASS path=" + OutputPath +
+                    " bytes=" + report.summary.totalSize +
+                    " backend=Mono" +
+                    " graphics=ProjectDefault" +
+                    " warnings=" + report.summary.totalWarnings);
             }
-            Debug.Log(
-                "[M2-BUILD] PASS path=" + OutputPath +
-                " bytes=" + report.summary.totalSize +
-                " backend=Mono" +
-                " warnings=" + report.summary.totalWarnings);
+            finally
+            {
+                PlayerSettings.SetScriptingBackend(NamedBuildTarget.Standalone, previousBackend);
+            }
         }
     }
 }

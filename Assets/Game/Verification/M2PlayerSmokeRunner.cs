@@ -13,6 +13,17 @@ namespace CodexRemix1.Game
         private const string SmokeArgument = "-m2Smoke";
         private const string ScreenshotDirectoryArgument = "-m2ScreenshotDirectory";
 
+        // M2 검증 플래그가 있으면 저장된 M7 진행도와 무관하게 대표 Baked Run을 선택합니다.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        private static void PrepareRepresentativeSmokeRun()
+        {
+            string[] arguments = Environment.GetCommandLineArgs();
+            if (!ContainsArgument(arguments, SmokeArgument))
+                return;
+            EchoVaultRunProgression.ClearForTests();
+            EchoVaultRunCoordinator.RequestRepresentativeRun();
+        }
+
         // 명령줄에 M2 검증 인자가 있을 때만 자동 Baked Stage 시나리오를 시작합니다.
         private IEnumerator Start()
         {

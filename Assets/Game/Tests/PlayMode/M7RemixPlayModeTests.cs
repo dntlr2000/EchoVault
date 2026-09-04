@@ -30,7 +30,7 @@ namespace CodexRemix1.Game.Tests.PlayMode
             EchoVaultRunProgression.ClearForTests();
         }
 
-        // 실제 Scene Bootstrap이 Procedural RuntimeBuild, 동적 Binder, 대표 재질과 충돌체를 함께 구성하는지 검사합니다.
+        // 실제 Scene Bootstrap이 Procedural RuntimeBuild, 동적 Binder, M8 표면·장식과 충돌체를 함께 구성하는지 검사합니다.
         [UnityTest]
         public IEnumerator FirstRemixRun_BindsMissionAndRuntimeGeometry()
         {
@@ -48,14 +48,16 @@ namespace CodexRemix1.Game.Tests.PlayMode
 
             Renderer runtimeFloor = FindNamedComponent<Renderer>(bootstrap.CurrentStage.Root, "Floor");
             Renderer runtimeWalls = FindNamedComponent<Renderer>(bootstrap.CurrentStage.Root, "Walls");
-            Renderer bakedFloor = FindNamedComponent<Renderer>(bootstrap.CurrentStage.Definition == null
-                ? null
-                : LoadRepresentativePrefab(), "Floor");
+            EchoVaultEnvironmentArtProfile environment = bootstrap.EnvironmentArtProfile;
             Assert.That(runtimeFloor, Is.Not.Null);
             Assert.That(runtimeWalls, Is.Not.Null);
             Assert.That(runtimeFloor.GetComponent<MeshCollider>().sharedMesh, Is.Not.Null);
             Assert.That(runtimeWalls.GetComponent<MeshCollider>().sharedMesh, Is.Not.Null);
-            Assert.That(runtimeFloor.sharedMaterial, Is.EqualTo(bakedFloor.sharedMaterial));
+            Assert.That(environment, Is.Not.Null);
+            Assert.That(runtimeFloor.sharedMaterial, Is.EqualTo(environment.FloorMaterial));
+            Assert.That(runtimeWalls.sharedMaterial, Is.EqualTo(environment.WallMaterial));
+            Assert.That(bootstrap.DecorationReport, Is.Not.Null);
+            Assert.That(bootstrap.DecorationReport.DecorationCount, Is.GreaterThan(0));
 
             DungeonSpawnIdentity extraction = bootstrap.ContentBinder
                 .FindByContentKey(EchoVaultStageContract.ExtractionKey)[0];
@@ -72,6 +74,8 @@ namespace CodexRemix1.Game.Tests.PlayMode
             DungeonStageBootstrap first = Object.FindAnyObjectByType<DungeonStageBootstrap>();
             EchoVaultRunDescriptor descriptor = first.ActiveRunDescriptor.DeepClone();
             string[] stableIds = CollectStableIds(first);
+            string decorationSignature = first.DecorationReport.Signature;
+            string[] decorationIds = CollectDecorationIds(first);
 
             EchoVaultRunCoordinator.RequestCurrentRunRestart();
             yield return SceneManager.LoadSceneAsync("M2_EchoVault");
@@ -82,6 +86,8 @@ namespace CodexRemix1.Game.Tests.PlayMode
             Assert.That(restarted.ActiveRunDescriptor.tier, Is.EqualTo(descriptor.tier));
             Assert.That(restarted.CurrentStage.FinalBlueprintHash, Is.EqualTo(descriptor.finalBlueprintHash));
             CollectionAssert.AreEqual(stableIds, CollectStableIds(restarted));
+            Assert.That(restarted.DecorationReport.Signature, Is.EqualTo(decorationSignature));
+            CollectionAssert.AreEqual(decorationIds, CollectDecorationIds(restarted));
         }
 
         // 연속 클리어가 runIndex와 Tier를 올리고 마지막 Tier에서 상한을 유지하는지 검사합니다.
@@ -142,19 +148,6 @@ namespace CodexRemix1.Game.Tests.PlayMode
                 (failed != null ? failed.FailureMessage : "missing Bootstrap"));
         }
 
-        // 현재 Baked 대표 Definition의 Prefab을 Bootstrap 직렬화 참조에서 읽습니다.
-        private static GameObject LoadRepresentativePrefab()
-        {
-            RogueDungeonGenerator generator = Object.FindAnyObjectByType<RogueDungeonGenerator>();
-            DungeonStageDefinition runtime = generator != null ? generator.stageDefinition : null;
-            if (runtime != null && runtime.bakedPrefab != null)
-                return runtime.bakedPrefab;
-            DungeonStageDefinition[] definitions = Resources.FindObjectsOfTypeAll<DungeonStageDefinition>();
-            DungeonStageDefinition representative = definitions.FirstOrDefault(definition =>
-                definition != null && definition.stageId == EchoVaultStageContract.StageId);
-            return representative != null ? representative.bakedPrefab : null;
-        }
-
         // 계층에서 정확한 이름의 첫 Component를 찾습니다.
         private static T FindNamedComponent<T>(GameObject root, string objectName) where T : Component
         {
@@ -171,6 +164,17 @@ namespace CodexRemix1.Game.Tests.PlayMode
                 .Where(spawn => spawn != null)
                 .Select(spawn => spawn.spawnId)
                 .OrderBy(stableId => stableId, System.StringComparer.Ordinal)
+                .ToArray();
+        }
+
+        // 현재 Stage의 시각 전용 M8 장식 ID를 ordinal 순서로 수집합니다.
+        private static string[] CollectDecorationIds(DungeonStageBootstrap bootstrap)
+        {
+            Transform root = bootstrap.CurrentStage.Root.transform.Find(EchoVaultStageDecorator.DecorationRootName);
+            Assert.That(root, Is.Not.Null);
+            return root.GetComponentsInChildren<EchoVaultDecorationMarker>(true)
+                .Select(marker => marker.DecorationId)
+                .OrderBy(id => id, System.StringComparer.Ordinal)
                 .ToArray();
         }
     }

@@ -1,0 +1,184 @@
+{
+    "unityVersion": "6000.5.3f1",
+    "profile": "Assets/Game/Resources/Environment/M8/EchoVault_M8_Environment.asset",
+    "assets": [
+        {
+            "asset": "WallServicePanel",
+            "boundsSize": {
+                "x": 2.3399999141693117,
+                "y": 2.3399996757507326,
+                "z": 0.2892676293849945
+            },
+            "triangles": 3784,
+            "meshCount": 6,
+            "rendererCount": 6,
+            "colliderCount": 0,
+            "materials": [
+                "M4_Armor",
+                "M4_Brass",
+                "M4_Ceramic",
+                "M4_Emit_Cyan",
+                "M4_Rubber",
+                "M4_Titanium"
+            ],
+            "materialAssets": [
+                "M4_Armor=Assets/Game/Art/M4/Materials/M4_Armor.mat",
+                "M4_Brass=Assets/Game/Art/M4/Materials/M4_Brass.mat",
+                "M4_Ceramic=Assets/Game/Art/M4/Materials/M4_Ceramic.mat",
+                "M4_Emit_Cyan=Assets/Game/Art/M4/Materials/M4_Emit_Cyan.mat",
+                "M4_Rubber=Assets/Game/Art/M4/Materials/M4_Rubber.mat",
+                "M4_Titanium=Assets/Game/Art/M4/Materials/M4_Titanium.mat"
+            ]
+        },
+        {
+            "asset": "WallLight",
+            "boundsSize": {
+                "x": 1.940000057220459,
+                "y": 0.649999737739563,
+                "z": 0.25950002670288088
+            },
+            "triangles": 940,
+            "meshCount": 4,
+            "rendererCount": 4,
+            "colliderCount": 0,
+            "materials": [
+                "M4_Armor",
+                "M4_Ceramic",
+                "M4_Emit_White",
+                "M4_Titanium"
+            ],
+            "materialAssets": [
+                "M4_Armor=Assets/Game/Art/M4/Materials/M4_Armor.mat",
+                "M4_Ceramic=Assets/Game/Art/M4/Materials/M4_Ceramic.mat",
+                "M4_Emit_White=Assets/Game/Art/M4/Materials/M4_Emit_White.mat",
+                "M4_Titanium=Assets/Game/Art/M4/Materials/M4_Titanium.mat"
+            ]
+        },
+        {
+            "asset": "PipeRack",
+            "boundsSize": {
+                "x": 2.4200000762939455,
+                "y": 1.7200002670288087,
+                "z": 0.28000012040138247
+            },
+            "triangles": 2824,
+            "meshCount": 6,
+            "rendererCount": 6,
+            "colliderCount": 0,
+            "materials": [
+                "M4_Armor",
+                "M4_Brass",
+                "M4_Ceramic",
+                "M4_Emit_Cyan",
+                "M4_Rubber",
+                "M4_Titanium"
+            ],
+            "materialAssets": [
+                "M4_Armor=Assets/Game/Art/M4/Materials/M4_Armor.mat",
+                "M4_Brass=Assets/Game/Art/M4/Materials/M4_Brass.mat",
+                "M4_Ceramic=Assets/Game/Art/M4/Materials/M4_Ceramic.mat",
+                "M4_Emit_Cyan=Assets/Game/Art/M4/Materials/M4_Emit_Cyan.mat",
+                "M4_Rubber=Assets/Game/Art/M4/Materials/M4_Rubber.mat",
+                "M4_Titanium=Assets/Game/Art/M4/Materials/M4_Titanium.mat"
+            ]
+        },
+        {
+            "asset": "ServiceConsole",
+            "boundsSize": {
+                "x": 1.4199999570846558,
+                "y": 1.153916835784912,
+                "z": 0.8273820877075195
+            },
+            "triangles": 1128,
+            "meshCount": 4,
+            "rendererCount": 4,
+            "colliderCount": 0,
+            "materials": [
+                "M4_Armor",
+                "M4_Caution",
+                "M4_Emit_Cyan",
+                "M4_Titanium"
+            ],
+            "materialAssets": [
+                "M4_Armor=Assets/Game/Art/M4/Materials/M4_Armor.mat",
+                "M4_Caution=Assets/Game/Art/M4/Materials/M4_Caution.mat",
+                "M4_Emit_Cyan=Assets/Game/Art/M4/Materials/M4_Emit_Cyan.mat",
+                "M4_Titanium=Assets/Game/Art/M4/Materials/M4_Titanium.mat"
+            ]
+        },
+        {
+            "asset": "SupplyRack",
+            "boundsSize": {
+                "x": 1.4600000381469727,
+                "y": 1.5199999809265137,
+                "z": 0.4800000786781311
+            },
+            "triangles": 2352,
+            "meshCount": 6,
+            "rendererCount": 6,
+            "colliderCount": 0,
+            "materials": [
+                "M4_Armor",
+                "M4_Brass",
+                "M4_Caution",
+                "M4_Ceramic",
+                "M4_Emit_Amber",
+                "M4_Titanium"
+            ],
+            "materialAssets": [
+                "M4_Armor=Assets/Game/Art/M4/Materials/M4_Armor.mat",
+                "M4_Brass=Assets/Game/Art/M4/Materials/M4_Brass.mat",
+                "M4_Caution=Assets/Game/Art/M4/Materials/M4_Caution.mat",
+                "M4_Ceramic=Assets/Game/Art/M4/Materials/M4_Ceramic.mat",
+                "M4_Emit_Amber=Assets/Game/Art/M4/Materials/M4_Emit_Amber.mat",
+                "M4_Titanium=Assets/Game/Art/M4/Materials/M4_Titanium.mat"
+            ]
+        },
+        {
+            "asset": "FloorCircuit",
+            "boundsSize": {
+                "x": 2.369999885559082,
+                "y": 0.0728110522031784,
+                "z": 2.369999885559082
+            },
+            "triangles": 1672,
+            "meshCount": 3,
+            "rendererCount": 3,
+            "colliderCount": 0,
+            "materials": [
+                "M4_Emit_Cyan",
+                "M4_Rubber",
+                "M4_Titanium"
+            ],
+            "materialAssets": [
+                "M4_Emit_Cyan=Assets/Game/Art/M4/Materials/M4_Emit_Cyan.mat",
+                "M4_Rubber=Assets/Game/Art/M4/Materials/M4_Rubber.mat",
+                "M4_Titanium=Assets/Game/Art/M4/Materials/M4_Titanium.mat"
+            ]
+        },
+        {
+            "asset": "FloorHazard",
+            "boundsSize": {
+                "x": 1.8801497220993043,
+                "y": 0.06500018388032913,
+                "z": 1.6499998569488526
+            },
+            "triangles": 2460,
+            "meshCount": 3,
+            "rendererCount": 3,
+            "colliderCount": 0,
+            "materials": [
+                "M4_Armor",
+                "M4_Caution",
+                "M4_Titanium"
+            ],
+            "materialAssets": [
+                "M4_Armor=Assets/Game/Art/M4/Materials/M4_Armor.mat",
+                "M4_Caution=Assets/Game/Art/M4/Materials/M4_Caution.mat",
+                "M4_Titanium=Assets/Game/Art/M4/Materials/M4_Titanium.mat"
+            ]
+        }
+    ],
+    "totalTriangles": 15160,
+    "totalRenderers": 32
+}
