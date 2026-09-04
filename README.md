@@ -42,4 +42,5 @@ Backend 실패가 표시된 OFFLINE 안전 응답에서만 사용한다.
 `Assets/Game/Scenes/M2_EchoVault.unity`를 재생하면 M4 시각과 M5 연출·UI·음향이 런타임 연결된다.
 정적 자산 검수는 `Assets/Game/Scenes/M4_HeroAssetGallery.unity`와
 `Assets/Game/Scenes/M8_EnvironmentGallery.unity`를 사용한다.
-독립 실행본은 최종 ZIP을 E:에 풀고 `Start-EchoVault.cmd`로 시작한다. 로그·임시 파일은 E:에 기록한다.
+독립 실행본은 최종 ZIP을 쓰기 가능한 새 폴더에 풀고 `Start-EchoVault.cmd`로 시작한다.
+실행 로그와 영수증은 `%LOCALAPPDATA%\EchoVault\Logs`에 기록한다.

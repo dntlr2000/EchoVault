@@ -5,9 +5,9 @@
 
 ## 실행
 
-1. ZIP 전체를 **E 드라이브의 새 폴더**에 푼다.
+1. ZIP 전체를 쓰기 가능한 새 폴더에 푼다.
 2. `Start-EchoVault.cmd`를 실행한다. EXE, Data 폴더, DLL과 `MonoBleedingEdge`의 상대 위치를 바꾸지 않는다.
-3. 실행 로그와 해시는 `E:/CodexValidation/EchoVaultFinal_Manual/<실행 시각>`에 기록된다.
+3. 실행 로그와 해시는 `%LOCALAPPDATA%/EchoVault/Logs/<실행 시각>`에 기록된다.
 
 기본 조작은 WASD 이동, 마우스 조준/클릭 사격, Space 대시, Q 스캔, E 상호작용, T NORA,
 Esc 편집 종료/메뉴다. 채팅 입력창은 직접 클릭해 편집한다.

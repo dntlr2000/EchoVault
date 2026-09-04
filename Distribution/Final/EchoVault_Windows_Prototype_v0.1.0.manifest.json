@@ -2,12 +2,12 @@
   "schema": "echo-vault-final-distribution/v1",
   "artifact": "ECHO VAULT Windows Prototype v0.1.0",
   "status": "FINAL_PROTOTYPE_COMPLETE",
-  "createdAt": "2026-09-04T18:46:22.8815259+09:00",
+  "createdAt": "2026-09-04T23:03:16.7684981+09:00",
   "zip": "EchoVault_Windows_Prototype_v0.1.0.zip",
-  "zipBytes": 45106342,
-  "zipSha256": "9a46ef9177efa4d45019fdca6580889ac6bed901a853764e1e652a5be29fd620",
+  "zipBytes": 45106357,
+  "zipSha256": "2a1497af347df8e3e5ff1e86517ce8c74ac8669de7e8781ed9964cfc8f0025ba",
   "files": 203,
-  "uncompressedBytes": 115110793.0,
+  "uncompressedBytes": 115110789.0,
   "zipEveryEntryHashVerified": true,
   "sourceEquivalence": {
     "roots": [
@@ -43,6 +43,11 @@
       "M2_Normal.png"
     ],
     "log": "E:/CodexValidation/EchoVaultFinal_20260904/Evidence/FinalPlayerSmoke.log"
+  },
+  "launcher": {
+    "portableExtractionPath": true,
+    "requiredDrive": null,
+    "logs": "%LOCALAPPDATA%/EchoVault/Logs/<timestamp>"
   },
   "stage": {
     "stageId": "echo-vault-representative-v1",
@@ -84,5 +89,6 @@
     "buildLog": "E:/CodexValidation/EchoVaultFinal_20260904/Evidence/CandidateBuild.log",
     "buildSummary": "E:/CodexValidation/EchoVaultFinal_20260904/Evidence/FINAL_BUILD.json",
     "fileTree": "E:/CodexValidation/EchoVaultFinal_20260904/Evidence/FINAL_FILE_TREE.json"
-  }
+  },
+  "packagingRevision": "portable-github-release"
 }

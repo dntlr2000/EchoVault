@@ -27,9 +27,10 @@
 - ZIP: [EchoVault_Windows_Prototype_v0.1.0.zip](Distribution/Final/EchoVault_Windows_Prototype_v0.1.0.zip)
 - manifest: [EchoVault_Windows_Prototype_v0.1.0.manifest.json](Distribution/Final/EchoVault_Windows_Prototype_v0.1.0.manifest.json)
 - 실행 안내: [README_KO.md](Distribution/Final/README_KO.md)
-- ZIP SHA-256: `9a46ef9177efa4d45019fdca6580889ac6bed901a853764e1e652a5be29fd620`
-- ZIP 크기: 45,106,342 bytes, 내부 203개 파일 / 압축 전 115,110,793 bytes
+- ZIP SHA-256: `2a1497af347df8e3e5ff1e86517ce8c74ac8669de7e8781ed9964cfc8f0025ba`
+- ZIP 크기: 45,106,357 bytes, 내부 203개 파일 / 압축 전 115,110,789 bytes
 - 압축 검증: 모든 내부 항목의 경로·크기·SHA-256 전수 일치
+- 실행기: 임의의 쓰기 가능한 추출 경로 지원, 로그는 `%LOCALAPPDATA%\EchoVault\Logs`에 분리
 
 빌드는 Unity `6000.5.3f1`, Windows x64, Mono, 비개발 `BuildOptions.None`이다. Editor, NUnit,
 TestRunner와 Player 검증 하네스 Assembly는 포함되지 않았다. 현재 프로젝트의 `Assets`, `Packages`,

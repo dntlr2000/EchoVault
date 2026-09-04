@@ -3,9 +3,6 @@ param()
 
 $ErrorActionPreference = 'Stop'
 $packageRoot = [IO.Path]::GetFullPath($PSScriptRoot)
-if ([IO.Path]::GetPathRoot($packageRoot) -ine 'E:\') {
-    throw 'Extract the complete ECHO VAULT package on E: before starting it.'
-}
 
 # 최종 패키지의 실행 파일과 필수 상대 구조가 유지됐는지 확인합니다.
 $executable = Join-Path $packageRoot 'EchoVault.exe'
@@ -15,11 +12,13 @@ if (-not (Test-Path -LiteralPath $executable -PathType Leaf) -or
     throw 'The executable or a required runtime folder is missing. Extract the complete ZIP again.'
 }
 
-# 수동 플레이가 만드는 임시 파일, Player 로그와 실행 영수증을 E 드라이브에 모읍니다.
-$env:TEMP = 'E:\CodexTemp'
-$env:TMP = 'E:\CodexTemp'
-$runRoot = Join-Path 'E:\CodexValidation\EchoVaultFinal_Manual' (Get-Date -Format 'yyyyMMdd_HHmmss_ffff')
-New-Item -ItemType Directory -Path $env:TEMP,$runRoot -Force | Out-Null
+# 수동 플레이의 Player 로그와 실행 영수증을 사용자 표준 로컬 데이터 폴더에 모읍니다.
+$localAppData = [Environment]::GetFolderPath([Environment+SpecialFolder]::LocalApplicationData)
+if ([string]::IsNullOrWhiteSpace($localAppData)) {
+    throw 'The local application data folder could not be resolved.'
+}
+$runRoot = Join-Path (Join-Path $localAppData 'EchoVault\Logs') (Get-Date -Format 'yyyyMMdd_HHmmss_ffff')
+New-Item -ItemType Directory -Path $runRoot -Force | Out-Null
 $arguments = @(
     '-screen-fullscreen','0','-screen-width','1280','-screen-height','720',
     '-logFile',('"' + (Join-Path $runRoot 'Player.log') + '"'),
