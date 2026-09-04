@@ -36,6 +36,7 @@ namespace CodexRemix1.Game
             if (missionDirector == null)
                 missionDirector = MissionDirector.Instance != null ? MissionDirector.Instance : FindAnyObjectByType<MissionDirector>();
             ResolveSceneLighting();
+            DisableAlarmShadows();
         }
 
         // 미션 상태 이벤트를 구독합니다.
@@ -162,6 +163,19 @@ namespace CodexRemix1.Game
         {
             missionDirector = director;
             alarmLights = lights;
+            DisableAlarmShadows();
+        }
+
+        // 장식용 Point Light의 6면 shadow map 생성을 끄고 방향광 그림자는 그대로 유지합니다.
+        private void DisableAlarmShadows()
+        {
+            if (alarmLights == null)
+                return;
+            for (int index = 0; index < alarmLights.Length; index++)
+            {
+                if (alarmLights[index] != null)
+                    alarmLights[index].shadows = LightShadows.None;
+            }
         }
 
         // 장면의 방향광과 메인 카메라를 찾아 정상·경보 색 전환 대상으로 연결합니다.

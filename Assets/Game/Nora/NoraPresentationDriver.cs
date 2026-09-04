@@ -375,13 +375,12 @@ namespace CodexRemix1.Game
             }
 
             string fieldText = chatInputField != null ? chatInputField.value : draftText;
-            string submittedText = fieldText != null ? fieldText.Trim() : string.Empty;
+            string submittedText = PrepareSubmittedText(fieldText);
             if (submittedText.Length == 0 || busy)
                 return;
 
             draftText = string.Empty;
-            if (chatInputField != null)
-                chatInputField.SetValueWithoutNotify(string.Empty);
+            SetChatInputValueWithoutNotify(string.Empty);
             ReleaseTextEntryFocus();
             try
             {
@@ -599,8 +598,7 @@ namespace CodexRemix1.Game
         private void RestoreSubmittedDraft(string submittedText)
         {
             draftText = submittedText ?? string.Empty;
-            if (chatInputField != null)
-                chatInputField.SetValueWithoutNotify(draftText);
+            SetChatInputValueWithoutNotify(draftText);
         }
 
         // Backend 실패 시 행동을 재실행하지 않는 현재 상태 기반 오프라인 답변을 표시합니다.
@@ -1099,7 +1097,6 @@ namespace CodexRemix1.Game
             {
                 name = "nora-chat-text-field",
                 multiline = false,
-                maxLength = MaxInputLength,
                 isDelayed = false,
                 tabIndex = -1,
                 value = draftText
@@ -1113,8 +1110,10 @@ namespace CodexRemix1.Game
             chatInputField.RegisterValueChangedCallback(HandleChatInputValueChanged);
             chatInputField.RegisterCallback<FocusInEvent>(HandleChatInputFocusIn);
             chatInputField.RegisterCallback<FocusOutEvent>(HandleChatInputFocusOut);
+            chatInputField.RegisterCallback<KeyDownEvent>(HandleChatInputKeyDown, TrickleDown.TrickleDown);
             chatInputField.RegisterCallback<KeyUpEvent>(HandleChatInputKeyUp);
             chatInputField.RegisterCallback<PointerDownEvent>(HandleChatInputPointerDown, TrickleDown.TrickleDown);
+            SetChatInputValueWithoutNotify(draftText);
             row.Add(chatInputField);
 
             chatSendButton = new UnityEngine.UIElements.Button(SubmitChatFromInput)
@@ -1229,6 +1228,13 @@ namespace CodexRemix1.Game
             draftText = change.newValue ?? string.Empty;
         }
 
+        // UI Toolkit IME가 키를 처리하기 전에 프로그램 갱신 뒤 남은 잘못된 선택 범위만 안전하게 복구합니다.
+        private void HandleChatInputKeyDown(KeyDownEvent keyEvent)
+        {
+            if (string.IsNullOrEmpty(Input.compositionString))
+                NormalizeChatInputSelection();
+        }
+
         // Gameplay와 공유하는 WASD/방향키 탐색으로 채팅 입력창이 자동 선택되는 것을 막습니다.
         private void HandleChatNavigationMove(NavigationMoveEvent navigationEvent)
         {
@@ -1251,6 +1257,7 @@ namespace CodexRemix1.Game
         // 실제 텍스트 편집기가 포커스를 얻으면 드론 입력을 잠시 억제합니다.
         private void HandleChatInputFocusIn(FocusInEvent focusEvent)
         {
+            NormalizeChatInputSelection();
             textEntryFocused = true;
             if (player != null)
                 player.SetExternalInputSuppressed(true);
@@ -1308,10 +1315,44 @@ namespace CodexRemix1.Game
                 VisualElement focused = chatInputField.panel.focusController.focusedElement as VisualElement;
                 if (focused == chatInputField || (focused != null && chatInputField.Contains(focused)))
                     focused.Blur();
-                chatInputField.Blur();
+                else
+                    chatInputField.Blur();
             }
             if (player != null)
                 player.SetExternalInputSuppressed(false);
+        }
+
+        // 코드에서 TextField 값을 바꿀 때 caret과 selection도 같은 문자열 끝으로 맞춰 IME 상태 불일치를 막습니다.
+        private void SetChatInputValueWithoutNotify(string value)
+        {
+            if (chatInputField == null)
+                return;
+
+            string safeValue = value ?? string.Empty;
+            chatInputField.SetValueWithoutNotify(safeValue);
+            chatInputField.SelectRange(safeValue.Length, safeValue.Length);
+        }
+
+        // TextField의 선택 인덱스가 현재 확정 문자열 범위를 벗어난 경우에만 정상 범위로 줄입니다.
+        private void NormalizeChatInputSelection()
+        {
+            if (chatInputField == null)
+                return;
+
+            int length = (chatInputField.value ?? string.Empty).Length;
+            int cursor = Mathf.Clamp(chatInputField.cursorIndex, 0, length);
+            int selection = Mathf.Clamp(chatInputField.selectIndex, 0, length);
+            if (cursor != chatInputField.cursorIndex || selection != chatInputField.selectIndex)
+                chatInputField.SelectRange(cursor, selection);
+        }
+
+        // IME 조합은 제한 없이 마치게 두고 Backend로 보낼 확정 문자열만 계약 길이로 정규화합니다.
+        private static string PrepareSubmittedText(string value)
+        {
+            string trimmed = value != null ? value.Trim() : string.Empty;
+            return trimmed.Length <= MaxInputLength
+                ? trimmed
+                : trimmed.Substring(0, MaxInputLength);
         }
 
         // 마우스 및 비활성 상태가 분명한 고대비 버튼을 그리고 클릭 여부를 반환합니다.

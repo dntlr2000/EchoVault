@@ -316,6 +316,33 @@ namespace CodexRemix1.Game.Tests.PlayMode
             Assert.That(player.IsExternalInputSuppressed, Is.False);
         }
 
+        // 코드가 초안을 교체한 뒤 caret을 유효 범위로 복구해 다음 한글 입력에서 예외가 나지 않는지 검증합니다.
+        [UnityTest]
+        public IEnumerator ProgrammaticDraftRestore_RepairsSelectionBeforeFurtherKoreanInput()
+        {
+            NoraPresentationDriver presentation = Object.FindAnyObjectByType<NoraPresentationDriver>();
+            TextField field = RequireChatField(presentation);
+            field.SetValueWithoutNotify("더 길었던 이전 초안");
+            field.SelectRange(field.value.Length, field.value.Length);
+            field.SetValueWithoutNotify(string.Empty);
+            MethodInfo restore = typeof(NoraPresentationDriver).GetMethod(
+                "RestoreSubmittedDraft",
+                BindingFlags.Instance | BindingFlags.NonPublic);
+            Assert.That(restore, Is.Not.Null);
+
+            restore.Invoke(presentation, new object[] { "한글" });
+            Assert.That(field.cursorIndex, Is.InRange(0, field.value.Length));
+            Assert.That(field.selectIndex, Is.InRange(0, field.value.Length));
+            Assert.That(field.maxLength, Is.LessThan(0), "IME composition must finish before submit-length validation.");
+
+            field.Focus();
+            yield return null;
+            SendTextToFocusedEditor(field, " 입력");
+            yield return null;
+
+            Assert.That(presentation.DraftText, Is.EqualTo("한글 입력"));
+        }
+
         // 테마·편집 영역의 실제 크기와 hit-test를 검사한 뒤 가상 마우스 클릭으로 한글 편집 포커스를 얻습니다.
         [UnityTest]
         public IEnumerator ChatInput_ReceivesPointerFocusAndTextEvents()

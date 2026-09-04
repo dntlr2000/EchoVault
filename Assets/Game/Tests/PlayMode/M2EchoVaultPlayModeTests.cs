@@ -83,7 +83,7 @@ namespace CodexRemix1.Game.Tests.PlayMode
                 { "Alarm_Vault", EchoVaultStageContract.VaultCoreStableId },
                 { "Alarm_RelayB", EchoVaultStageContract.RelayBStableId }
             };
-            Light[] lights = Object.FindObjectsByType<Light>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            Light[] lights = Object.FindObjectsByType<Light>(FindObjectsInactive.Include);
             foreach (KeyValuePair<string, string> anchor in anchors)
             {
                 Light light = System.Array.Find(lights, item => item.name == anchor.Key);
@@ -92,8 +92,81 @@ namespace CodexRemix1.Game.Tests.PlayMode
                 Assert.That(spawn, Is.Not.Null, anchor.Value);
                 Vector3 expectedPosition = bootstrap.CurrentStage.Root.transform.TransformPoint(spawn.localPosition) + Vector3.up * 5f;
                 Assert.That(Vector3.Distance(light.transform.position, expectedPosition), Is.LessThan(0.001f), anchor.Key);
+                Assert.That(light.shadows, Is.EqualTo(LightShadows.None), anchor.Key + " must not allocate six shadow maps.");
             }
             yield return null;
+        }
+
+        // 감시구의 순찰 이동이 실제 CharacterController 충돌로 막혀 고정 벽을 관통하지 않는지 검증합니다.
+        [UnityTest]
+        public IEnumerator PatrolOrb_PatrolMovementCannotCrossSolidWall()
+        {
+            Object.FindAnyObjectByType<GameFlowController>().StartMissionImmediately();
+            foreach (PatrolOrb existing in Object.FindObjectsByType<PatrolOrb>())
+                existing.enabled = false;
+
+            PlayerDroneController player = Object.FindAnyObjectByType<PlayerDroneController>();
+            player.TeleportTo(new Vector3(1012f, 0f, 0f));
+            GameObject wall = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            wall.name = "PatrolOrb_TestWall";
+            wall.transform.SetPositionAndRotation(new Vector3(1000f, 1.5f, 0f), Quaternion.identity);
+            wall.transform.localScale = new Vector3(0.5f, 3f, 8f);
+
+            GameObject orbObject = new GameObject("PatrolOrb_CollisionProbe");
+            orbObject.transform.position = new Vector3(996f, 0f, 0f);
+            PatrolOrb orb = orbObject.AddComponent<PatrolOrb>();
+            orb.ConfigurePatrol(Vector3.right, 12f);
+            Physics.SyncTransforms();
+            yield return null;
+
+            float deadline = Time.realtimeSinceStartup + 3f;
+            while (Time.realtimeSinceStartup < deadline)
+                yield return null;
+
+            CharacterController controller = orb.GetComponent<CharacterController>();
+            BoxCollider wallCollider = wall.GetComponent<BoxCollider>();
+            Assert.That(controller, Is.Not.Null);
+            Assert.That(orb.transform.position.x, Is.GreaterThan(998f), "The orb did not attempt its configured patrol.");
+            Assert.That(orb.transform.position.x, Is.LessThan(wallCollider.bounds.min.x), "The orb crossed the solid wall.");
+            Assert.That(controller.bounds.Intersects(wallCollider.bounds), Is.False);
+            Object.Destroy(orbObject);
+            Object.Destroy(wall);
+        }
+
+        // 벽 뒤 플레이어는 감시구의 거리 탐지만으로 발각·추적·공격되지 않는지 검증합니다.
+        [UnityTest]
+        public IEnumerator PatrolOrb_PlayerBehindWallIsNotDetectedOrAttacked()
+        {
+            Object.FindAnyObjectByType<GameFlowController>().StartMissionImmediately();
+            foreach (PatrolOrb existing in Object.FindObjectsByType<PatrolOrb>())
+                existing.enabled = false;
+
+            PlayerDroneController player = Object.FindAnyObjectByType<PlayerDroneController>();
+            DamageReceiver playerHealth = player.GetComponent<DamageReceiver>();
+            playerHealth.ResetHealth();
+            player.TeleportTo(new Vector3(1004f, 0f, 0f));
+            GameObject wall = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            wall.name = "PatrolOrb_LineOfSightWall";
+            wall.transform.SetPositionAndRotation(new Vector3(1000f, 1.5f, 0f), Quaternion.identity);
+            wall.transform.localScale = new Vector3(0.5f, 3f, 8f);
+
+            GameObject orbObject = new GameObject("PatrolOrb_LineOfSightProbe");
+            orbObject.transform.position = new Vector3(996f, 0f, 0f);
+            PatrolOrb orb = orbObject.AddComponent<PatrolOrb>();
+            orb.ConfigurePatrol(Vector3.forward, 1f);
+            Physics.SyncTransforms();
+            yield return null;
+
+            float startingHealth = playerHealth.CurrentHealth;
+            float deadline = Time.realtimeSinceStartup + 3f;
+            while (Time.realtimeSinceStartup < deadline)
+                yield return null;
+
+            Assert.That(Mathf.Abs(orb.transform.position.x - 996f), Is.LessThan(0.1f),
+                "The orb abandoned patrol to chase a player it could not see.");
+            Assert.That(playerHealth.CurrentHealth, Is.EqualTo(startingHealth));
+            Object.Destroy(orbObject);
+            Object.Destroy(wall);
         }
 
         // Enemy와 Destructible 사망이 각각 Stable ID를 Core RunState에 한 번 기록하는지 검증합니다.

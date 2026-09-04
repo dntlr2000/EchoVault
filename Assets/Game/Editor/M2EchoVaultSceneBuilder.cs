@@ -158,7 +158,7 @@ namespace CodexRemix1.Game.Editor
             light.color = Color.red;
             light.range = 16f;
             light.intensity = 4f;
-            light.shadows = LightShadows.Soft;
+            light.shadows = LightShadows.None;
             lightObject.SetActive(false);
             return light;
         }

@@ -3,6 +3,7 @@ using UnityEngine;
 namespace CodexRemix1.Game
 {
     [DisallowMultipleComponent]
+    [RequireComponent(typeof(CharacterController))]
     public sealed class PatrolOrb : MonoBehaviour, IStunnable
     {
         [SerializeField, Min(0.1f)] private float patrolSpeed = 2f;
@@ -13,7 +14,12 @@ namespace CodexRemix1.Game
         [SerializeField, Min(1f)] private float attackDamage = 16f;
         [SerializeField, Min(0.5f)] private float patrolDistance = 4f;
         [SerializeField] private Vector3 patrolDirection = Vector3.right;
+        [SerializeField, Min(0.1f)] private float collisionRadius = 0.42f;
+        [SerializeField, Min(0.2f)] private float collisionHeight = 1.4f;
+        [SerializeField, Min(0f)] private float collisionCenterHeight = 0.8f;
 
+        private readonly RaycastHit[] lineOfSightHits = new RaycastHit[16];
+        private CharacterController movementController;
         private Vector3 homePosition;
         private Vector3 patrolTarget;
         private Transform player;
@@ -22,6 +28,23 @@ namespace CodexRemix1.Game
         private bool towardPositive = true;
 
         public bool IsStunned { get { return stunnedRemaining > 0f; } }
+
+        // 벽과 닫힌 문에 막히는 CharacterController를 감시구 본체 크기에 맞게 초기화합니다.
+        private void Awake()
+        {
+            movementController = GetComponent<CharacterController>();
+            if (movementController == null)
+                movementController = gameObject.AddComponent<CharacterController>();
+            movementController.center = Vector3.up * collisionCenterHeight;
+            movementController.radius = collisionRadius;
+            movementController.height = Mathf.Max(collisionHeight, collisionRadius * 2f);
+            movementController.slopeLimit = 45f;
+            movementController.stepOffset = Mathf.Min(0.2f, movementController.height * 0.25f);
+            movementController.skinWidth = Mathf.Clamp(collisionRadius * 0.12f, 0.02f, 0.08f);
+            movementController.minMoveDistance = 0f;
+            movementController.detectCollisions = true;
+            movementController.enableOverlapRecovery = true;
+        }
 
         // 시작 위치를 순찰 중심으로 저장하고 첫 목표점을 계산합니다.
         private void Start()
@@ -46,7 +69,8 @@ namespace CodexRemix1.Game
 
             if (player == null)
                 ResolvePlayer();
-            if (player != null && Vector3.Distance(transform.position, player.position) <= detectionRange)
+            if (player != null && PlanarDistance(transform.position, player.position) <= detectionRange &&
+                HasLineOfSightToPlayer())
             {
                 ChasePlayer();
                 return;
@@ -73,7 +97,7 @@ namespace CodexRemix1.Game
         {
             Vector3 destination = player.position;
             destination.y = transform.position.y;
-            float distance = Vector3.Distance(transform.position, destination);
+            float distance = PlanarDistance(transform.position, destination);
             if (distance > attackRange)
                 MoveTowards(destination, chaseSpeed);
             else if (attackCooldownRemaining <= 0f)
@@ -83,7 +107,7 @@ namespace CodexRemix1.Game
         // 두 목표점 사이를 왕복하며 다음 순찰점을 선택합니다.
         private void Patrol()
         {
-            if (Vector3.Distance(transform.position, patrolTarget) <= 0.2f)
+            if (PlanarDistance(transform.position, patrolTarget) <= 0.2f)
             {
                 towardPositive = !towardPositive;
                 UpdatePatrolTarget();
@@ -92,17 +116,72 @@ namespace CodexRemix1.Game
             MoveTowards(patrolTarget, patrolSpeed);
         }
 
-        // 지정 위치를 향해 이동하며 진행 방향으로 본체를 기울입니다.
+        // CharacterController로 지정 위치를 향해 이동해 벽에서 미끄러지되 관통하지 않게 합니다.
         private void MoveTowards(Vector3 destination, float speed)
         {
             Vector3 before = transform.position;
-            transform.position = Vector3.MoveTowards(before, destination, speed * Time.deltaTime);
+            Vector3 desired = Vector3.MoveTowards(before, destination, speed * Time.deltaTime);
+            Vector3 displacement = desired - before;
+            displacement.y = 0f;
+            if (movementController == null)
+                return;
+            movementController.Move(displacement);
             Vector3 direction = transform.position - before;
+            direction.y = 0f;
             if (direction.sqrMagnitude > 0.0001f)
             {
-                Quaternion desired = Quaternion.LookRotation(direction.normalized, Vector3.up);
-                transform.rotation = Quaternion.Slerp(transform.rotation, desired, 1f - Mathf.Exp(-8f * Time.deltaTime));
+                Quaternion desiredRotation = Quaternion.LookRotation(direction.normalized, Vector3.up);
+                transform.rotation = Quaternion.Slerp(
+                    transform.rotation,
+                    desiredRotation,
+                    1f - Mathf.Exp(-8f * Time.deltaTime));
             }
+        }
+
+        // 플레이어까지 가장 가까운 비 Trigger 충돌체가 벽이나 문인지 검사해 벽 너머 탐지·공격을 막습니다.
+        private bool HasLineOfSightToPlayer()
+        {
+            Vector3 origin = movementController != null
+                ? transform.TransformPoint(movementController.center)
+                : transform.position + Vector3.up * collisionCenterHeight;
+            CharacterController playerController = player.GetComponent<CharacterController>();
+            Vector3 target = playerController != null
+                ? player.TransformPoint(playerController.center)
+                : player.position + Vector3.up * 0.6f;
+            Vector3 direction = target - origin;
+            float distance = direction.magnitude;
+            if (distance <= 0.001f)
+                return true;
+
+            int hitCount = Physics.RaycastNonAlloc(
+                origin,
+                direction / distance,
+                lineOfSightHits,
+                distance,
+                ~0,
+                QueryTriggerInteraction.Ignore);
+            float nearestDistance = float.PositiveInfinity;
+            Transform nearest = null;
+            for (int index = 0; index < hitCount; index++)
+            {
+                Collider candidate = lineOfSightHits[index].collider;
+                if (candidate == null || candidate.transform == transform || candidate.transform.IsChildOf(transform))
+                    continue;
+                if (lineOfSightHits[index].distance >= nearestDistance)
+                    continue;
+                nearestDistance = lineOfSightHits[index].distance;
+                nearest = candidate.transform;
+            }
+
+            return nearest == null || nearest == player || nearest.IsChildOf(player);
+        }
+
+        // 높이를 제외한 월드 평면 거리를 계산해 부유 시각 높이가 탐지 반경에 영향을 주지 않게 합니다.
+        private static float PlanarDistance(Vector3 from, Vector3 to)
+        {
+            from.y = 0f;
+            to.y = 0f;
+            return Vector3.Distance(from, to);
         }
 
         // 플레이어 DamageReceiver에 근접 피해를 적용합니다.
