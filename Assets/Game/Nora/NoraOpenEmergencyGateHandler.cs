@@ -78,14 +78,36 @@ namespace CodexRemix1.Game
             return Task.CompletedTask;
         }
 
-        // M2 handoff에 고정된 비상문 Stable ID에서 실제 문 컴포넌트를 찾습니다.
+        // 대표 고정 ID 또는 Remix 동적 Content Key에서 플레이어와 가장 가까운 실제 비상문을 찾습니다.
         private bool TryGetEmergencyGate(
             out DungeonSpawnIdentity identity,
             out VaultDoor gate)
         {
-            identity = bootstrap != null && bootstrap.ContentBinder != null
-                ? bootstrap.ContentBinder.FindByStableId(EchoVaultStageContract.EmergencyGateStableId)
-                : null;
+            identity = null;
+            if (bootstrap != null && bootstrap.ContentBinder != null)
+            {
+                if (!bootstrap.IsRemixRun)
+                    identity = bootstrap.ContentBinder.FindByStableId(EchoVaultStageContract.EmergencyGateStableId);
+                else
+                {
+                    System.Collections.Generic.IReadOnlyList<DungeonSpawnIdentity> candidates =
+                        bootstrap.ContentBinder.FindByContentKey(EchoVaultStageContract.EmergencyGateKey);
+                    float nearestDistance = float.PositiveInfinity;
+                    for (int index = 0; index < candidates.Count; index++)
+                    {
+                        DungeonSpawnIdentity candidate = candidates[index];
+                        if (candidate == null)
+                            continue;
+                        float distance = player != null
+                            ? (candidate.transform.position - player.transform.position).sqrMagnitude
+                            : 0f;
+                        if (distance >= nearestDistance)
+                            continue;
+                        nearestDistance = distance;
+                        identity = candidate;
+                    }
+                }
+            }
             gate = identity != null ? identity.GetComponent<VaultDoor>() : null;
             return identity != null && gate != null;
         }

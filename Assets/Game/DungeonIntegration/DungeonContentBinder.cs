@@ -14,6 +14,7 @@ namespace CodexRemix1.Game
             new Dictionary<string, DungeonSpawnIdentity>(StringComparer.Ordinal);
         private readonly Dictionary<string, List<DungeonSpawnIdentity>> identitiesByContentKey =
             new Dictionary<string, List<DungeonSpawnIdentity>>(StringComparer.Ordinal);
+        private float threatHealthMultiplier = 1f;
 
         public DungeonContentBindingReport LastReport { get; private set; }
         public int StableIdentityCount { get { return identitiesByStableId.Count; } }
@@ -27,9 +28,19 @@ namespace CodexRemix1.Game
         // Baked Stage의 Stable ID와 Content Key를 검증하고 M1 게임플레이 컴포넌트로 연결합니다.
         public DungeonContentBindingReport Bind(DungeonStageInstance stageInstance)
         {
+            return Bind(stageInstance, EchoVaultStageContract.ExpectedContentCounts, 1f);
+        }
+
+        // 고정 대표 또는 Remix Tier의 명시적 수량·체력 계약으로 Stage 콘텐츠를 연결합니다.
+        public DungeonContentBindingReport Bind(
+            DungeonStageInstance stageInstance,
+            IReadOnlyDictionary<string, int> expectedCounts,
+            float healthMultiplier)
+        {
             identitiesByStableId.Clear();
             identitiesByContentKey.Clear();
             LastReport = new DungeonContentBindingReport();
+            threatHealthMultiplier = Mathf.Max(1f, healthMultiplier);
             if (stageInstance == null || stageInstance.Root == null)
             {
                 LastReport.AddError("Stage instance or root is missing.");
@@ -48,7 +59,7 @@ namespace CodexRemix1.Game
             Array.Sort(identities, CompareStableIds);
             for (int i = 0; i < identities.Length; i++)
                 BindIdentity(identities[i], LastReport);
-            ValidateExpectedCounts(LastReport);
+            ValidateExpectedCounts(LastReport, expectedCounts);
             return LastReport;
         }
 
@@ -97,7 +108,7 @@ namespace CodexRemix1.Game
 
             if (EchoVaultStageContract.IsBuiltInContentKey(identity.ContentKey))
                 return;
-            if (!EchoVaultStageContract.ExpectedContentCounts.ContainsKey(identity.ContentKey))
+            if (!EchoVaultStageContract.IsSupportedContentKey(identity.ContentKey))
             {
                 report.AddError("Unsupported Content Key: " + identity.ContentKey);
                 return;
@@ -123,9 +134,16 @@ namespace CodexRemix1.Game
         }
 
         // 제품 계약의 모든 Content Key가 정확한 수량으로 연결됐는지 확인합니다.
-        private static void ValidateExpectedCounts(DungeonContentBindingReport report)
+        private static void ValidateExpectedCounts(
+            DungeonContentBindingReport report,
+            IReadOnlyDictionary<string, int> expectedCounts)
         {
-            foreach (KeyValuePair<string, int> expected in EchoVaultStageContract.ExpectedContentCounts)
+            if (expectedCounts == null)
+            {
+                report.AddError("Expected Content Key counts are missing.");
+                return;
+            }
+            foreach (KeyValuePair<string, int> expected in expectedCounts)
             {
                 int actual = report.CountFor(expected.Key);
                 if (actual != expected.Value)
@@ -172,12 +190,12 @@ namespace CodexRemix1.Game
                     break;
                 case EchoVaultStageContract.TurretKey:
                     HeroVisualController turretVisual = HeroAssetLibrary.Attach(target, HeroAssetKind.SecurityTurret);
-                    BindDamageableEnemy(identity, 80f, true);
+                    BindDamageableEnemy(identity, 80f * threatHealthMultiplier, true);
                     EnsureAimLine(target);
                     EnsureComponent<SecurityTurret>(target).ConfigureVisual(turretVisual.RequirePart("Head"));
                     break;
                 case EchoVaultStageContract.PatrolOrbKey:
-                    BindDamageableEnemy(identity, 55f, true);
+                    BindDamageableEnemy(identity, 55f * threatHealthMultiplier, true);
                     PatrolOrb orb = EnsureComponent<PatrolOrb>(target);
                     orb.ConfigurePatrol(
                         identity.SpawnId.EndsWith("support", StringComparison.Ordinal)
@@ -187,7 +205,7 @@ namespace CodexRemix1.Game
                     break;
                 case EchoVaultStageContract.PowerCellKey:
                     HeroAssetLibrary.Attach(target, HeroAssetKind.PowerCell);
-                    BindDamageableEnemy(identity, 38f, false);
+                    BindDamageableEnemy(identity, 38f * threatHealthMultiplier, false);
                     EnsureComponent<ExplosivePowerCell>(target);
                     break;
                 case EchoVaultStageContract.DataCacheKey:

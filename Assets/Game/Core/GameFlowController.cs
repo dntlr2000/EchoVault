@@ -53,9 +53,28 @@ namespace CodexRemix1.Game
         public void RestartMission()
         {
             GameSessionController.Instance?.PrepareToLeave();
+            EchoVaultRunCoordinator.RequestCurrentRunRestart();
             Scene activeScene = SceneManager.GetActiveScene();
             if (activeScene.IsValid())
                 SceneManager.LoadScene(activeScene.buildIndex >= 0 ? activeScene.buildIndex : 0);
+        }
+
+        // 완료된 대표 또는 Remix 임무에서 다음 난이도의 새 RunSeed Stage를 예약하고 Scene을 초기화합니다.
+        public bool StartNextRemixRun()
+        {
+            ResolveMissionDirector();
+            if (missionDirector == null || missionDirector.HasFailed ||
+                missionDirector.Phase != MissionPhase.Completed ||
+                !EchoVaultRunProgression.IsRemixUnlocked)
+                return false;
+
+            GameSessionController.Instance?.PrepareToLeave();
+            EchoVaultRunCoordinator.RequestNextRemixRun();
+            Scene activeScene = SceneManager.GetActiveScene();
+            if (!activeScene.IsValid())
+                return false;
+            SceneManager.LoadScene(activeScene.buildIndex >= 0 ? activeScene.buildIndex : 0);
+            return true;
         }
 
         // 자동 검증이 브리핑 대기 없이 플레이 단계를 시작하게 합니다.

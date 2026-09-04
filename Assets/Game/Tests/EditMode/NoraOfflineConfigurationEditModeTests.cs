@@ -17,6 +17,8 @@ namespace CodexRemix1.Game.Tests.EditMode
             "Assets/Game/Content/Nora/NoraActionProfile.asset";
         private const string ContextProfilePath =
             "Assets/Game/Content/Nora/NoraMissionContextProfile.asset";
+        private const string GameKnowledgeProfilePath =
+            "Assets/Game/Content/Nora/NoraGameKnowledgeProfile.asset";
 
         // Player에 포함되는 패널 자산이 기본 테마와 ICU 텍스트 데이터 의존성을 보존하는지 검증합니다.
         [Test]
@@ -97,6 +99,71 @@ namespace CodexRemix1.Game.Tests.EditMode
             {
                 Assert.That(profile.GetGuidance(phase), Is.Not.Empty, phase.ToString());
             }
+        }
+
+        // 정적 지식과 질문별 Backend AI grounding이 실제 상태·조작법을 정확히 제한하는지 검증합니다.
+        [Test]
+        public void GameKnowledge_BuildsQuestionGroundingAndAccurateFallbackAnswers()
+        {
+            NoraGameKnowledgeProfile profile =
+                AssetDatabase.LoadAssetAtPath<NoraGameKnowledgeProfile>(GameKnowledgeProfilePath);
+            Assert.That(profile, Is.Not.Null);
+            var snapshot = new NoraGameContextSnapshot
+            {
+                snapshotId = "snapshot-test",
+                health = 42f,
+                maxHealth = 100f,
+                weaponHeatPercent = 25,
+                weaponReady = true,
+                dashReady = true,
+                scanReady = false,
+                missionPhase = MissionPhase.VaultUnlocked.ToString(),
+                relaysRestored = 2,
+                relaysRequired = 2,
+                nextObjective = "금고의 에코 코어 회수",
+                runKind = "Representative",
+                runSeed = EchoVaultStageContract.Seed
+            };
+
+            string context = profile.BuildTrustedContext(snapshot, "내 체력 상황 알려줘");
+            Assert.That(context, Does.Contain("trusted_game_runtime"));
+            Assert.That(context, Does.Contain("\"health\":42"));
+            Assert.That(context, Does.Contain("왼쪽 마우스 버튼"));
+            Assert.That(NoraGameContextSnapshot.TryReadSnapshotId(context, out string snapshotId), Is.True);
+            Assert.That(snapshotId, Is.EqualTo("snapshot-test"));
+            NoraTrustedGameContextEnvelope healthEnvelope =
+                JsonUtility.FromJson<NoraTrustedGameContextEnvelope>(context);
+            Assert.That(healthEnvelope.schema, Is.EqualTo(2));
+            Assert.That(healthEnvelope.responseGrounding.generationMode, Is.EqualTo("backend_ai"));
+            Assert.That(healthEnvelope.responseGrounding.topic, Is.EqualTo("current_player_status"));
+            Assert.That(healthEnvelope.responseGrounding.requiredFacts, Does.Contain("현재 체력=42"));
+            Assert.That(healthEnvelope.responseGrounding.requiredFacts, Does.Contain("최대 체력=100"));
+
+            string objectiveContext = profile.BuildTrustedContext(snapshot, "내 다음 목표는 뭐야?");
+            NoraTrustedGameContextEnvelope objectiveEnvelope =
+                JsonUtility.FromJson<NoraTrustedGameContextEnvelope>(objectiveContext);
+            Assert.That(objectiveEnvelope.responseGrounding.topic, Is.EqualTo("current_objective"));
+            Assert.That(objectiveEnvelope.responseGrounding.requiredFacts,
+                Does.Contain("중계기 진행=2/2"));
+            Assert.That(objectiveEnvelope.responseGrounding.requiredFacts,
+                Does.Contain("현재 다음 목표=금고의 에코 코어 회수"));
+
+            string combatContext = profile.BuildTrustedContext(snapshot, "적은 어떻게 공격해?");
+            NoraTrustedGameContextEnvelope combatEnvelope =
+                JsonUtility.FromJson<NoraTrustedGameContextEnvelope>(combatContext);
+            Assert.That(combatEnvelope.responseGrounding.topic, Is.EqualTo("combat_and_enemies"));
+            Assert.That(combatEnvelope.responseGrounding.requiredFacts,
+                Does.Contain("플레이어 공격 입력=왼쪽 마우스 버튼"));
+            Assert.That(combatEnvelope.responseGrounding.forbiddenClaims,
+                Has.Some.Contains("장비 장착"));
+
+            Assert.That(profile.TryCreateLocalAnswer("적은 어떻게 공격해?", snapshot, out string combat), Is.True);
+            Assert.That(combat, Does.Contain("왼쪽 마우스 버튼"));
+            Assert.That(combat, Does.Not.Contain("장비를 장착"));
+            Assert.That(profile.TryCreateLocalAnswer("내 체력 상황 알려줘", snapshot, out string health), Is.True);
+            Assert.That(health, Does.Contain("42/100"));
+            Assert.That(profile.TryCreateLocalAnswer("내 다음 목표는 뭐야?", snapshot, out string objective), Is.True);
+            Assert.That(objective, Does.Contain("에코 코어"));
         }
     }
 }

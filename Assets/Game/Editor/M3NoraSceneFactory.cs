@@ -14,6 +14,7 @@ namespace CodexRemix1.Game.Editor
         private const string CharacterProfilePath = NoraContentFolder + "/NoraCharacterProfile.asset";
         private const string ActionProfilePath = NoraContentFolder + "/NoraActionProfile.asset";
         private const string ContextProfilePath = NoraContentFolder + "/NoraMissionContextProfile.asset";
+        private const string GameKnowledgeProfilePath = NoraContentFolder + "/NoraGameKnowledgeProfile.asset";
 
         // M2 대표 장면에 NORA 오프라인 Mock, 표시 드라이버와 제한 행동 3종을 연결합니다.
         public static NoraPresentationDriver Create(
@@ -37,6 +38,7 @@ namespace CodexRemix1.Game.Editor
             ConfigureConversation(conversation, assets.CharacterProfile, presentation, coordinator);
             presentation.Configure(
                 assets.ContextProfile,
+                assets.GameKnowledgeProfile,
                 mission,
                 player,
                 conversation,
@@ -54,11 +56,13 @@ namespace CodexRemix1.Game.Editor
             CharacterProfile character = EnsureAsset<CharacterProfile>(CharacterProfilePath);
             NpcActionProfile action = EnsureAsset<NpcActionProfile>(ActionProfilePath);
             NoraMissionContextProfile context = EnsureAsset<NoraMissionContextProfile>(ContextProfilePath);
+            NoraGameKnowledgeProfile knowledge = EnsureAsset<NoraGameKnowledgeProfile>(GameKnowledgeProfilePath);
             ConfigureCharacterProfile(character);
             ConfigureActionProfile(action);
             ConfigureContextProfile(context);
+            ConfigureGameKnowledgeProfile(knowledge);
             AssetDatabase.SaveAssets();
-            return new NoraAssets(character, action, context);
+            return new NoraAssets(character, action, context, knowledge);
         }
 
         // Character Profile에 NORA의 고정 신원, 말투와 오프라인 기본 응답을 기록합니다.
@@ -139,6 +143,13 @@ namespace CodexRemix1.Game.Editor
             EditorUtility.SetDirty(profile);
         }
 
+        // NORA가 Backend와 오프라인 응답에 공통으로 사용할 프로토타입 게임 규칙을 기록합니다.
+        private static void ConfigureGameKnowledgeProfile(NoraGameKnowledgeProfile profile)
+        {
+            profile.ConfigurePrototypeV01();
+            EditorUtility.SetDirty(profile);
+        }
+
         // Coordinator에 프로파일과 명시적인 소비자 Handler 3종만 등록합니다.
         private static void ConfigureCoordinator(
             NpcActionCoordinator coordinator,
@@ -198,16 +209,19 @@ namespace CodexRemix1.Game.Editor
             public CharacterProfile CharacterProfile { get; }
             public NpcActionProfile ActionProfile { get; }
             public NoraMissionContextProfile ContextProfile { get; }
+            public NoraGameKnowledgeProfile GameKnowledgeProfile { get; }
 
             // 한 번 구성된 NORA 에셋 참조 세트를 Scene 생성 단계에 전달합니다.
             public NoraAssets(
                 CharacterProfile characterProfile,
                 NpcActionProfile actionProfile,
-                NoraMissionContextProfile contextProfile)
+                NoraMissionContextProfile contextProfile,
+                NoraGameKnowledgeProfile gameKnowledgeProfile)
             {
                 CharacterProfile = characterProfile;
                 ActionProfile = actionProfile;
                 ContextProfile = contextProfile;
+                GameKnowledgeProfile = gameKnowledgeProfile;
             }
         }
     }

@@ -10,6 +10,19 @@ using UnityEngine.UIElements;
 
 namespace CodexRemix1.Game
 {
+    public enum NoraBackendConnectionState
+    {
+        OfflineMock = 0,
+        Configured = 1,
+        Requesting = 2,
+        Online = 3,
+        Unreachable = 4,
+        TimedOut = 5,
+        Cancelled = 6,
+        ContextError = 7,
+        StaleResponseDiscarded = 8
+    }
+
     [DisallowMultipleComponent]
     public sealed class NoraPresentationDriver : MonoBehaviour, INpcPresentationDriver
     {
@@ -32,6 +45,7 @@ namespace CodexRemix1.Game
         private static readonly Color ButtonDisabledColor = new Color(0.055f, 0.09f, 0.11f, 1f);
 
         [SerializeField] private NoraMissionContextProfile missionContextProfile;
+        [SerializeField] private NoraGameKnowledgeProfile gameKnowledgeProfile;
         [SerializeField] private MissionDirector missionDirector;
         [SerializeField] private PlayerDroneController player;
         [SerializeField] private NpcConversationBehaviour conversation;
@@ -44,10 +58,18 @@ namespace CodexRemix1.Game
         private bool textEntryFocused;
         private bool submitScheduled;
         private bool inputUiInitializationFailed;
+        private bool ownsRuntimeKnowledgeProfile;
+        private bool expectingConversationPresentation;
+        private bool discardConversationPresentation;
         private int quickCommandInProgress;
         private string draftText = string.Empty;
         private string dialogueText = "NORA: 오프라인 안정 모드를 초기화하는 중입니다.";
         private string statusText = "오프라인 안정 모드 · 준비 중";
+        private string actionResultText = string.Empty;
+        private string lastTrustedGameContext = string.Empty;
+        private string lastSubmittedText = string.Empty;
+        private NoraGameContextSnapshot lastContextSnapshot;
+        private NoraBackendConnectionState backendConnectionState = NoraBackendConnectionState.OfflineMock;
         private NpcEmotion emotion = NpcEmotion.Neutral;
         private NpcGesture gesture = NpcGesture.None;
         private UIDocument chatInputDocument;
@@ -69,9 +91,20 @@ namespace CodexRemix1.Game
         public bool IsTextEntryFocused { get { return textEntryFocused; } }
         public string DialogueText { get { return dialogueText; } }
         public string StatusText { get { return statusText; } }
+        public string ActionResultText { get { return actionResultText; } }
         public string DraftText { get { return draftText; } }
         public string ImeCompositionText { get { return string.Empty; } }
-        public NpcConversationMode ConversationMode { get { return conversationMode; } }
+        public NpcConversationMode ConversationMode
+        {
+            get { return conversation != null ? conversation.ConversationMode : conversationMode; }
+        }
+        public NoraBackendConnectionState BackendConnectionState { get { return backendConnectionState; } }
+        public NoraGameContextSnapshot LastContextSnapshot { get { return lastContextSnapshot; } }
+        public string LastTrustedGameContext { get { return lastTrustedGameContext; } }
+        public string LastSubmittedText { get { return lastSubmittedText; } }
+        public NoraGameKnowledgeProfile GameKnowledgeProfile { get { return gameKnowledgeProfile; } }
+        public bool IsVoiceInputEnabled { get { return false; } }
+        public bool IsVoiceOutputEnabled { get { return false; } }
         public NpcEmotion CurrentEmotion { get { return emotion; } }
         public NpcGesture CurrentGesture { get { return gesture; } }
         public NpcActionResult LastActionResult { get; private set; }
@@ -96,10 +129,41 @@ namespace CodexRemix1.Game
             conversationMode = configuredMode;
         }
 
+        // Scene Builder가 정적 게임 지식까지 포함한 NORA 구성을 한 번에 연결하게 합니다.
+        public void Configure(
+            NoraMissionContextProfile contextProfile,
+            NoraGameKnowledgeProfile knowledgeProfile,
+            MissionDirector mission,
+            PlayerDroneController playerController,
+            NpcConversationBehaviour conversationBehaviour,
+            NpcActionCoordinator coordinator,
+            NpcConversationMode configuredMode)
+        {
+            Configure(
+                contextProfile,
+                mission,
+                playerController,
+                conversationBehaviour,
+                coordinator,
+                configuredMode);
+            if (ownsRuntimeKnowledgeProfile
+                && gameKnowledgeProfile != null
+                && gameKnowledgeProfile != knowledgeProfile)
+            {
+                if (Application.isPlaying)
+                    Destroy(gameKnowledgeProfile);
+                else
+                    DestroyImmediate(gameKnowledgeProfile);
+            }
+            gameKnowledgeProfile = knowledgeProfile;
+            ownsRuntimeKnowledgeProfile = false;
+        }
+
         // 직렬화되지 않은 장면 참조를 보강하고 현재 단계의 최초 안내를 준비합니다.
         private void Awake()
         {
             ResolveReferences();
+            InitializeBackendState();
             ApplyCurrentPhaseGuidance();
             EnsureChatInputUi();
         }
@@ -170,6 +234,8 @@ namespace CodexRemix1.Game
         {
             if (runtimePanelSettings != null)
                 Destroy(runtimePanelSettings);
+            if (ownsRuntimeKnowledgeProfile && gameKnowledgeProfile != null)
+                Destroy(gameKnowledgeProfile);
         }
 
         // 우측 상단에 최신 대화, 한글 IME 자유 입력과 세 빠른 명령을 표시합니다.
@@ -221,6 +287,13 @@ namespace CodexRemix1.Game
                 new Rect(panel.x + 18f, panel.y + 216f, width - 36f, 20f),
                 "감정 " + emotion + " · 제스처 " + gesture,
                 smallStyle);
+            if (!string.IsNullOrWhiteSpace(actionResultText))
+            {
+                GUI.Label(
+                    new Rect(panel.x + 18f, panel.y + 237f, width - 36f, 18f),
+                    actionResultText,
+                    smallStyle);
+            }
             DrawQuickCommands(panel);
             GUI.Label(
                 new Rect(panel.x + 18f, panel.y + 374f, width - 36f, 20f),
@@ -289,6 +362,12 @@ namespace CodexRemix1.Game
         // 실제 UI Toolkit TextField의 확정 문자열을 비우고 비동기 대화 제출 경로로 전달합니다.
         private async void SubmitChatFromInput()
         {
+            if (busy)
+            {
+                CancelActiveConversation();
+                return;
+            }
+
             string fieldText = chatInputField != null ? chatInputField.value : draftText;
             string submittedText = fieldText != null ? fieldText.Trim() : string.Empty;
             if (submittedText.Length == 0 || busy)
@@ -306,6 +385,15 @@ namespace CodexRemix1.Game
             {
                 PresentError("대화 처리에 실패했습니다: " + exception.Message);
             }
+        }
+
+        // 요청 중 전송 버튼을 명시적 취소로 전환해 입력창과 게임 진행을 즉시 복구합니다.
+        public void CancelActiveConversation()
+        {
+            if (!busy || conversation == null)
+                return;
+            statusText = "요청 취소 중";
+            conversation.CancelActiveRequest();
         }
 
         // 자유 문장을 현재 Conversation과 Action Router에 제출하고 성공 여부를 반환합니다.
@@ -369,7 +457,7 @@ namespace CodexRemix1.Game
                     destroyCancellationToken);
                 LastActionResult = actionCoordinator.LastResult;
                 SetBusy(false);
-                PresentActionResult(LastActionResult);
+                PresentActionResult(LastActionResult, true);
                 return LastActionResult;
             }
             catch (OperationCanceledException)
@@ -390,7 +478,7 @@ namespace CodexRemix1.Game
             }
         }
 
-        // 사용자 턴 기록, 대화 요청, 행동 결과 표시를 하나의 Backend 교체 가능 경로로 묶습니다.
+        // 매 턴의 신뢰 컨텍스트를 만들고 Backend/Mock 응답과 독립적인 행동 결과를 함께 처리합니다.
         private async Task<bool> SubmitConversationAsync(string userText)
         {
             ResolveReferences();
@@ -407,14 +495,168 @@ namespace CodexRemix1.Game
             }
 
             panelOpen = true;
+            actionResultText = string.Empty;
+            lastSubmittedText = trimmed;
             dialogueText = "DRONE: " + trimmed;
-            bool conversationSucceeded = await conversation.SubmitAsync(trimmed);
-            if (!conversationSucceeded)
+            if (!TryBuildTrustedGameContext(
+                    trimmed,
+                    out NoraGameContextSnapshot snapshot,
+                    out string trustedContext))
+            {
+                backendConnectionState = NoraBackendConnectionState.ContextError;
+                RestoreSubmittedDraft(trimmed);
+                PresentLocalFallback(trimmed, null, "게임 상태 변환 실패");
                 return false;
+            }
+
+            lastContextSnapshot = snapshot;
+            lastTrustedGameContext = trustedContext;
+            if (ConversationMode == NpcConversationMode.Mock
+                && gameKnowledgeProfile != null
+                && gameKnowledgeProfile.TryCreateLocalAnswer(trimmed, snapshot, out string localAnswer))
+            {
+                PresentDialogue(localAnswer);
+                backendConnectionState = NoraBackendConnectionState.OfflineMock;
+                statusText = "OFFLINE MOCK · 현재 상태 응답";
+                return true;
+            }
+
+            expectingConversationPresentation = true;
+            discardConversationPresentation = false;
+            if (ConversationMode != NpcConversationMode.Mock)
+                backendConnectionState = NoraBackendConnectionState.Requesting;
+            bool conversationSucceeded;
+            try
+            {
+                conversationSucceeded = await conversation.SubmitAsync(trimmed, trustedContext);
+            }
+            catch (Exception exception)
+            {
+                PresentError("대화 처리에 실패했습니다: " + exception.Message);
+                UpdateBackendFailureState();
+                RestoreSubmittedDraft(trimmed);
+                if (ConversationMode != NpcConversationMode.Mock)
+                    PresentLocalFallback(trimmed, snapshot, GetBackendFailureLabel());
+                return false;
+            }
+            finally
+            {
+                expectingConversationPresentation = false;
+            }
+            if (!conversationSucceeded)
+            {
+                UpdateBackendFailureState();
+                RestoreSubmittedDraft(trimmed);
+                if (ConversationMode != NpcConversationMode.Mock
+                    && backendConnectionState != NoraBackendConnectionState.Cancelled)
+                    PresentLocalFallback(trimmed, snapshot, GetBackendFailureLabel());
+                return false;
+            }
+
+            if (!discardConversationPresentation && ConversationMode != NpcConversationMode.Mock)
+            {
+                backendConnectionState = NoraBackendConnectionState.Online;
+            }
 
             LastActionResult = actionCoordinator != null ? actionCoordinator.LastResult : null;
-            PresentActionResult(LastActionResult);
+            PresentActionResult(LastActionResult, false);
+            if (discardConversationPresentation)
+            {
+                backendConnectionState = NoraBackendConnectionState.StaleResponseDiscarded;
+                statusText = "게임 상태 변경 · 오래된 응답 폐기";
+                actionResultText = "↻ 상태가 바뀌어 Backend 대사와 행동을 적용하지 않음";
+            }
             return true;
+        }
+
+        // 현재 권한 소유자에서 상태를 캡처하고 길이 제한이 있는 신뢰 JSON을 생성합니다.
+        private bool TryBuildTrustedGameContext(
+            string userText,
+            out NoraGameContextSnapshot snapshot,
+            out string trustedContext)
+        {
+            snapshot = null;
+            trustedContext = string.Empty;
+            if (gameKnowledgeProfile == null)
+                return false;
+            try
+            {
+                DungeonStageBootstrap stage = FindAnyObjectByType<DungeonStageBootstrap>();
+                snapshot = NoraGameContextSnapshot.Capture(missionDirector, player, stage);
+                trustedContext = gameKnowledgeProfile.BuildTrustedContext(snapshot, userText);
+                return !string.IsNullOrWhiteSpace(trustedContext);
+            }
+            catch (Exception exception)
+            {
+                Debug.LogWarning("NORA gameContext를 생성하지 못했습니다: " + exception.Message, this);
+                snapshot = null;
+                trustedContext = string.Empty;
+                return false;
+            }
+        }
+
+        // 실패한 자유 입력을 TextField와 내부 초안에 복구해 수정하거나 다시 보낼 수 있게 합니다.
+        private void RestoreSubmittedDraft(string submittedText)
+        {
+            draftText = submittedText ?? string.Empty;
+            if (chatInputField != null)
+                chatInputField.SetValueWithoutNotify(draftText);
+        }
+
+        // Backend 실패 시 행동을 재실행하지 않는 현재 상태 기반 오프라인 답변을 표시합니다.
+        private void PresentLocalFallback(
+            string userText,
+            NoraGameContextSnapshot snapshot,
+            string failureLabel)
+        {
+            string answer;
+            if (snapshot != null
+                && gameKnowledgeProfile != null
+                && gameKnowledgeProfile.TryCreateLocalAnswer(userText, snapshot, out answer))
+            {
+                SetDialogueImmediately("NORA: " + answer);
+            }
+            else if (snapshot != null)
+            {
+                SetDialogueImmediately(
+                    "NORA: 로컬 Backend 응답을 사용할 수 없습니다. 현재 목표는 " +
+                    snapshot.nextObjective + "입니다. 제한 행동은 빠른 명령으로 안전하게 요청할 수 있습니다.");
+            }
+            else
+            {
+                SetDialogueImmediately("SYSTEM: NORA 게임 상태를 읽지 못했습니다. 임무는 계속 진행할 수 있습니다.");
+            }
+            statusText = failureLabel + " · OFFLINE 안전 응답";
+        }
+
+        // Framework의 안정 오류 코드를 UI용 연결 상태로 변환합니다.
+        private void UpdateBackendFailureState()
+        {
+            string code = conversation != null ? conversation.LastFailureCode : string.Empty;
+            if (string.Equals(code, "backend_timeout", StringComparison.Ordinal))
+                backendConnectionState = NoraBackendConnectionState.TimedOut;
+            else if (string.Equals(code, "cancelled", StringComparison.Ordinal))
+                backendConnectionState = NoraBackendConnectionState.Cancelled;
+            else if (ConversationMode == NpcConversationMode.Mock)
+                backendConnectionState = NoraBackendConnectionState.OfflineMock;
+            else
+                backendConnectionState = NoraBackendConnectionState.Unreachable;
+        }
+
+        // 현재 연결 실패 상태를 사용자에게 보여 줄 짧은 원인으로 변환합니다.
+        private string GetBackendFailureLabel()
+        {
+            switch (backendConnectionState)
+            {
+                case NoraBackendConnectionState.TimedOut:
+                    return "BACKEND 시간 초과";
+                case NoraBackendConnectionState.Cancelled:
+                    return "요청 취소";
+                case NoraBackendConnectionState.ContextError:
+                    return "게임 상태 변환 실패";
+                default:
+                    return "BACKEND 연결 실패";
+            }
         }
 
         // 테스트와 통신 입력이 패널 표시 상태를 명시적으로 지정하게 합니다.
@@ -439,7 +681,13 @@ namespace CodexRemix1.Game
         public void SetBusy(bool isBusy)
         {
             busy = isBusy;
-            statusText = isBusy ? "응답 계산 중" : GetIdleStatusText();
+            if (isBusy && ConversationMode != NpcConversationMode.Mock)
+                backendConnectionState = NoraBackendConnectionState.Requesting;
+            statusText = isBusy
+                ? ConversationMode == NpcConversationMode.Mock
+                    ? "OFFLINE MOCK · 응답 계산 중"
+                    : "BACKEND 요청 중 · 제한 " + GetBackendTimeoutSeconds() + "초 · 취소 가능"
+                : GetIdleStatusText();
         }
 
         // AI Character Kit가 생성한 자막으로 화면의 최신 대화 한 건을 교체합니다.
@@ -448,22 +696,50 @@ namespace CodexRemix1.Game
             if (string.IsNullOrWhiteSpace(dialogue))
                 return;
 
+            if (expectingConversationPresentation && !IsActiveContextCurrent())
+            {
+                discardConversationPresentation = true;
+                return;
+            }
+
             string trimmed = dialogue.Trim();
-            dialogueText = trimmed.StartsWith("NORA:", StringComparison.OrdinalIgnoreCase)
+            SetDialogueImmediately(trimmed.StartsWith("NORA:", StringComparison.OrdinalIgnoreCase)
                 ? trimmed
-                : "NORA: " + trimmed;
+                : "NORA: " + trimmed);
             MissionFeedback.Emit(MissionCue.NoraMessage, Vector3.zero);
+        }
+
+        // 활성 요청의 snapshotId를 현재 주요 게임 상태와 비교해 오래된 표시를 차단합니다.
+        private bool IsActiveContextCurrent()
+        {
+            DungeonStageBootstrap stage = FindAnyObjectByType<DungeonStageBootstrap>();
+            return NoraGameContextSnapshot.MatchesCurrentState(
+                lastTrustedGameContext,
+                missionDirector,
+                player,
+                stage);
+        }
+
+        // Backend 신선도 필터를 거치지 않아야 하는 게임 이벤트·안전 대체 문구를 즉시 표시합니다.
+        private void SetDialogueImmediately(string dialogue)
+        {
+            if (!string.IsNullOrWhiteSpace(dialogue))
+                dialogueText = dialogue.Trim();
         }
 
         // AI Character Kit가 선택한 감정 상태를 진단 표시용으로 저장합니다.
         public void PresentEmotion(NpcEmotion nextEmotion)
         {
+            if (expectingConversationPresentation && discardConversationPresentation)
+                return;
             emotion = nextEmotion;
         }
 
         // AI Character Kit가 선택한 제스처 상태를 진단 표시용으로 저장합니다.
         public void PresentGesture(NpcGesture nextGesture)
         {
+            if (expectingConversationPresentation && discardConversationPresentation)
+                return;
             gesture = nextGesture;
         }
 
@@ -482,6 +758,7 @@ namespace CodexRemix1.Game
         public void PresentCancellation()
         {
             busy = false;
+            backendConnectionState = NoraBackendConnectionState.Cancelled;
             statusText = "요청 취소 · 임무 진행 가능";
             dialogueText = "SYSTEM: NORA 요청을 취소했습니다.";
         }
@@ -496,12 +773,13 @@ namespace CodexRemix1.Game
                 "Stable ID: " + stableId);
         }
 
-        // 라우터의 성공·거부·실패 결과를 소비자 권한과 분리된 최신 대화로 변환합니다.
-        private void PresentActionResult(NpcActionResult result)
+        // 라우터 결과를 별도 보조 문구로 저장하고 빠른 명령에서만 최신 대화를 교체합니다.
+        private void PresentActionResult(NpcActionResult result, bool replaceDialogue)
         {
             if (result == null || result.Status == NpcActionStatus.NoMatch)
             {
                 statusText = "대화 완료 · 행동 없음";
+                actionResultText = string.Empty;
                 return;
             }
 
@@ -509,20 +787,50 @@ namespace CodexRemix1.Game
             {
                 case NpcActionStatus.Succeeded:
                     statusText = "행동 승인 · " + result.ActionId;
-                    PresentDialogue(GetActionSuccessText(result.ActionId));
+                    actionResultText = "✓ " + GetActionLabel(result.ActionId) + " · 완료";
+                    if (replaceDialogue)
+                        PresentDialogue(GetActionSuccessText(result.ActionId));
                     break;
                 case NpcActionStatus.Rejected:
                     statusText = "행동 거부 · 부작용 없음";
-                    PresentSystemResult(result.Message);
+                    actionResultText = "✕ " + GetActionLabel(result.ActionId) + " · " + NormalizeActionMessage(result.Message);
+                    if (replaceDialogue)
+                        PresentSystemResult(result.Message);
                     break;
                 case NpcActionStatus.Busy:
                     statusText = "중복 요청 거부";
-                    PresentSystemResult(result.Message);
+                    actionResultText = "… 중복 행동 요청 거부";
+                    if (replaceDialogue)
+                        PresentSystemResult(result.Message);
                     break;
                 default:
                     statusText = "행동 미실행 · " + result.Status;
-                    PresentSystemResult(result.Message);
+                    actionResultText = "✕ " + GetActionLabel(result.ActionId) + " · " + NormalizeActionMessage(result.Message);
+                    if (replaceDialogue)
+                        PresentSystemResult(result.Message);
                     break;
+            }
+        }
+
+        // 비어 있거나 영문인 Framework 기본 문구를 짧은 소비자 표시로 안전하게 정규화합니다.
+        private static string NormalizeActionMessage(string message)
+        {
+            return string.IsNullOrWhiteSpace(message) ? "실행되지 않음" : message.Trim();
+        }
+
+        // 소비자 Action ID를 UI 배지에 사용할 한국어 이름으로 변환합니다.
+        private static string GetActionLabel(string actionId)
+        {
+            switch (actionId)
+            {
+                case NoraActionIds.RevealNearestRelay:
+                    return "목표 위치 표시";
+                case NoraActionIds.OpenEmergencyGate:
+                    return "비상문 우회";
+                case NoraActionIds.EmergencyRepair:
+                    return "긴급 수리";
+                default:
+                    return string.IsNullOrWhiteSpace(actionId) ? "제한 행동" : actionId;
             }
         }
 
@@ -539,7 +847,7 @@ namespace CodexRemix1.Game
             switch (actionId)
             {
                 case NoraActionIds.RevealNearestRelay:
-                    return "가장 가까운 미완료 중계기를 표시했습니다. 강조 신호를 따라가세요.";
+                    return "가장 가까운 미완료 중계기의 거리와 방향 표식을 잠시 표시했습니다.";
                 case NoraActionIds.OpenEmergencyGate:
                     return "가까운 비상문의 우회 회로를 한 번 개방했습니다.";
                 case NoraActionIds.EmergencyRepair:
@@ -555,7 +863,9 @@ namespace CodexRemix1.Game
             if (missionContextProfile == null)
                 return;
 
-            PresentDialogue(missionContextProfile.GetGuidance(phase));
+            if (expectingConversationPresentation)
+                discardConversationPresentation = true;
+            SetDialogueImmediately("NORA: " + missionContextProfile.GetGuidance(phase));
             if (phase == MissionPhase.AlarmEscape)
                 emotion = NpcEmotion.Concerned;
             else if (phase == MissionPhase.Completed)
@@ -574,7 +884,7 @@ namespace CodexRemix1.Game
         // 대화 모드별로 패널 헤더에 표시할 짧은 연결 상태를 반환합니다.
         private string GetConversationModeLabel()
         {
-            switch (conversationMode)
+            switch (ConversationMode)
             {
                 case NpcConversationMode.Backend:
                     return "BACKEND";
@@ -590,9 +900,44 @@ namespace CodexRemix1.Game
         // 대화 모드에 맞는 유휴 상태 문구를 반환합니다.
         private string GetIdleStatusText()
         {
-            return conversationMode == NpcConversationMode.Mock
-                ? "오프라인 안정 모드 · 대기"
-                : "대화 연결 · 대기";
+            if (ConversationMode == NpcConversationMode.Mock)
+                return "OFFLINE MOCK · 대기";
+
+            switch (backendConnectionState)
+            {
+                case NoraBackendConnectionState.Online:
+                    return "BACKEND 연결 확인 · 대기";
+                case NoraBackendConnectionState.Unreachable:
+                    return "BACKEND 연결 실패 · OFFLINE 안전 모드";
+                case NoraBackendConnectionState.TimedOut:
+                    return "BACKEND 시간 초과 · OFFLINE 안전 모드";
+                case NoraBackendConnectionState.Cancelled:
+                    return "BACKEND 요청 취소 · 재시도 가능";
+                case NoraBackendConnectionState.ContextError:
+                    return "게임 상태 변환 실패 · OFFLINE 안전 모드";
+                case NoraBackendConnectionState.StaleResponseDiscarded:
+                    return "게임 상태 변경 · 오래된 응답 폐기";
+                case NoraBackendConnectionState.Requesting:
+                    return "BACKEND 요청 중 · 취소 가능";
+                default:
+                    return "BACKEND ACTIONS 구성됨 · 최초 응답 대기";
+            }
+        }
+
+        // 직렬화된 실제 Conversation 모드에서 최초 연결 표시 상태를 초기화합니다.
+        private void InitializeBackendState()
+        {
+            conversationMode = ConversationMode;
+            backendConnectionState = ConversationMode == NpcConversationMode.Mock
+                ? NoraBackendConnectionState.OfflineMock
+                : NoraBackendConnectionState.Configured;
+            statusText = GetIdleStatusText();
+        }
+
+        // 표시용 요청 제한 시간을 초기화 전에도 안전한 양수로 반환합니다.
+        private int GetBackendTimeoutSeconds()
+        {
+            return conversation != null ? Mathf.Max(1, conversation.BackendTimeoutSeconds) : 35;
         }
 
         // 미션 단계의 짧은 한국어 상태 이름을 반환합니다.
@@ -846,8 +1191,8 @@ namespace CodexRemix1.Game
 
             SetChatInputVisible(panelOpen && isActiveAndEnabled);
             chatInputField.SetEnabled(true);
-            chatSendButton.SetEnabled(!busy);
-            chatSendButton.text = busy ? "응답 중" : "전송";
+            chatSendButton.SetEnabled(true);
+            chatSendButton.text = busy ? "취소" : "전송";
             Color border = textEntryFocused
                 ? PanelBorderColor
                 : new Color(0.35f, 0.55f, 0.62f, 1f);
@@ -1026,6 +1371,13 @@ namespace CodexRemix1.Game
                 conversation = GetComponent<NpcConversationBehaviour>();
             if (actionCoordinator == null)
                 actionCoordinator = GetComponent<NpcActionCoordinator>();
+            if (gameKnowledgeProfile == null)
+            {
+                gameKnowledgeProfile = ScriptableObject.CreateInstance<NoraGameKnowledgeProfile>();
+                gameKnowledgeProfile.name = "NORA Runtime Game Knowledge v0.1";
+                gameKnowledgeProfile.ConfigurePrototypeV01();
+                ownsRuntimeKnowledgeProfile = true;
+            }
         }
 
         // 현재 해상도에 맞는 고대비 NORA IMGUI 스타일을 한 번 생성합니다.

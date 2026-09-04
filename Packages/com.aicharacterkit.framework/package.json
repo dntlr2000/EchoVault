@@ -1,0 +1,37 @@
+{
+  "name": "com.aicharacterkit.framework",
+  "version": "0.4.0",
+  "displayName": "AI Character Kit",
+  "description": "Reusable Unity runtime boundaries, adapters, character authoring tools, and samples for structured AI NPC dialogue, trusted per-turn game context, short-term sessions, speech, transcription, and consumer-owned actions.",
+  "unity": "6000.5",
+  "author": {
+    "name": "dntlr2000",
+    "url": "https://github.com/dntlr2000"
+  },
+  "license": "MIT",
+  "documentationUrl": "https://github.com/dntlr2000/AI_NPC/blob/main/Packages/com.aicharacterkit.framework/Documentation~/index.md",
+  "changelogUrl": "https://github.com/dntlr2000/AI_NPC/blob/main/Packages/com.aicharacterkit.framework/CHANGELOG.md",
+  "licensesUrl": "https://github.com/dntlr2000/AI_NPC/blob/main/Packages/com.aicharacterkit.framework/LICENSE.md",
+  "dependencies": {
+    "com.unity.ugui": "2.5.0",
+    "com.unity.modules.audio": "1.0.0",
+    "com.unity.modules.jsonserialize": "1.0.0",
+    "com.unity.modules.unitywebrequest": "1.0.0"
+  },
+  "samples": [
+    {
+      "displayName": "AI NPC Prototypes",
+      "description": "Mock, multi-character, backend, bounded-memory, speech, push-to-talk, and conversation-action prototype scenes.",
+      "path": "Samples~/AI NPC Prototypes"
+    }
+  ],
+  "keywords": [
+    "ai",
+    "npc",
+    "dialogue",
+    "actions",
+    "speech",
+    "unity"
+  ],
+  "_fingerprint": "f01008ebfdef7b7173af0b397eab36971bce7f74"
+}

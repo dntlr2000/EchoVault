@@ -35,6 +35,10 @@ namespace RogueDungeonLab
         public DungeonBlueprintAsset savedBlueprint;
         public DungeonStageOverrides stageOverrides;
 
+        [Header("Procedural Blueprint Postprocess")]
+        [Tooltip("Optional ScriptableObject implementing IDungeonBlueprintPostprocessor.")]
+        public ScriptableObject blueprintPostprocessor;
+
         [Header("Procedural Seed")]
         public DungeonStageSeedPolicy seedPolicy = DungeonStageSeedPolicy.FixedSeed;
         public int fixedSeed = 12345;

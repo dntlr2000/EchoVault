@@ -16,9 +16,21 @@ namespace CodexRemix1.Game
         public override bool CanExecute(NpcActionContext context, out string rejectionReason)
         {
             if (!base.CanExecute(context, out rejectionReason)) return false;
+            ResolveReferences();
             if (GameSessionController.IsSimulationSuspended)
             {
                 rejectionReason = "게임이 일시정지되었거나 임무가 종료되어 행동을 실행하지 않습니다.";
+                return false;
+            }
+            if (context != null
+                && context.Request != null
+                && !NoraGameContextSnapshot.MatchesCurrentState(
+                    context.Request.GameContext,
+                    missionDirector,
+                    player,
+                    bootstrap))
+            {
+                rejectionReason = "요청 뒤 게임 상태가 변경되어 오래된 행동을 실행하지 않습니다. 다시 요청해 주세요.";
                 return false;
             }
             return true;

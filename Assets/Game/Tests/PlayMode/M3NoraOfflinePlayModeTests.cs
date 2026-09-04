@@ -64,6 +64,8 @@ namespace CodexRemix1.Game.Tests.PlayMode
             Assert.That(handler.ExecutionCount, Is.EqualTo(1));
             Assert.That(CountRelayReveals(bootstrap), Is.EqualTo(1));
             Assert.That(handler.LastRevealedRelayId, Is.Not.Empty);
+            Assert.That(presentation.DialogueText, Does.Contain("거리와 방향 표식"));
+            Assert.That(presentation.DialogueText, Does.Not.Contain("강조 신호"));
         }
 
         // 같은 프레임의 중복 빠른 명령이 로컬 제출 게이트에서 거부되고 소비자 행동은 정확히 한 번만 실행되는지 검증합니다.
@@ -311,7 +313,8 @@ namespace CodexRemix1.Game.Tests.PlayMode
             yield return null;
             Assert.That(field.enabledInHierarchy, Is.True);
             Assert.That(field.isReadOnly, Is.False);
-            Assert.That(send.enabledInHierarchy, Is.False);
+            Assert.That(send.enabledInHierarchy, Is.True);
+            Assert.That(send.text, Is.EqualTo("취소"));
             Assert.That(presentation.IsTextEntryFocused, Is.True);
             SendTextToFocusedEditor(field, "응답 중 초안");
             yield return null;
@@ -320,12 +323,14 @@ namespace CodexRemix1.Game.Tests.PlayMode
             presentation.PresentError("검증용 복구 가능한 오류");
             yield return null;
             Assert.That(send.enabledInHierarchy, Is.True);
+            Assert.That(send.text, Is.EqualTo("전송"));
             Assert.That(presentation.DraftText, Is.EqualTo("응답 중 초안"));
             presentation.SetBusy(true);
             yield return null;
             presentation.PresentCancellation();
             yield return null;
             Assert.That(send.enabledInHierarchy, Is.True);
+            Assert.That(send.text, Is.EqualTo("전송"));
             Assert.That(field.enabledInHierarchy, Is.True);
         }
 

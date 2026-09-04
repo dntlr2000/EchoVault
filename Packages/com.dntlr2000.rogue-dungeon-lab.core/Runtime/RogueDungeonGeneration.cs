@@ -624,6 +624,19 @@ namespace RogueDungeonLab
             LoadStageDefinitionInternal(seed);
         }
 
+        // RunSeed 정책의 값을 명시적으로 전달하고 요청 식별자·선택 후처리와 함께 StageDefinition을 로드합니다.
+        public void LoadStageDefinitionWithRunSeed(
+            int runSeed,
+            string requestId = "",
+            IDungeonBlueprintPostprocessor blueprintPostprocessorOverride = null)
+        {
+            LoadStageDefinitionInternal(
+                null,
+                runSeed: runSeed,
+                requestId: requestId,
+                blueprintPostprocessorOverride: blueprintPostprocessorOverride);
+        }
+
         // 저장 Blueprint를 기존 공개 시그니처로 재계산 없이 미리보기·구축합니다.
         public void LoadSavedBlueprint(
             DungeonBlueprintAsset blueprintAsset,
@@ -681,7 +694,10 @@ namespace RogueDungeonLab
             DungeonRunStateHashMismatchPolicy
                 runStateMismatchPolicy =
                     DungeonRunStateHashMismatchPolicy.Reject,
-            IDungeonRunStateMigrator runStateMigrator = null)
+            IDungeonRunStateMigrator runStateMigrator = null,
+            int? runSeed = null,
+            string requestId = "",
+            IDungeonBlueprintPostprocessor blueprintPostprocessorOverride = null)
         {
             if (stageDefinition == null)
             {
@@ -709,6 +725,9 @@ namespace RogueDungeonLab
             DungeonLoadContext context = new DungeonLoadContext(stageDefinition, transform, runtimeSettings)
             {
                 ExplicitSeed = explicitSeed,
+                RunSeed = runSeed,
+                RequestId = requestId ?? string.Empty,
+                BlueprintPostprocessorOverride = blueprintPostprocessorOverride,
                 ProceduralRecipeOverride =
                     proceduralRecipeOverride,
                 RunState = runState,

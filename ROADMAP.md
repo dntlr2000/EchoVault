@@ -51,11 +51,11 @@ M7은 위 P0 완료 정의를 변경하지 않는 확장 단계다. 대표 임�
 - [x] M1 회색 상자 장면, 게임플레이 Prefab과 전체 임무 흐름 구현
 - [x] M1 EditMode·PlayMode·Windows Player 자동 검증 구성
 - [x] Git 저장소와 Unity용 ignore 기준선 구성
-- [x] LevelMaker Core `0.12.0` 임베디드 패키지 및 ECHO VAULT modular Stage 통합
+- [x] LevelMaker Core `0.13.0` 임베디드 패키지 및 ECHO VAULT modular Stage 통합
 - [x] M2 Baked 대표 임무, Content Binder, 결정성·Clean Restart 검증 구성
 - [x] M2 EditMode·PlayMode·Windows Player 전체 흐름 자동 검증 구성
 - [x] 새 seed `1124437154`, 10방/446셀 Baked Stage 재통합 및 소비자 시드·해시·경보등 계약 갱신
-- [x] AI Character Kit `0.3.0`과 NORA 오프라인 Mock 프로파일 통합
+- [x] AI Character Kit 공개 `0.3.0` 기반 임베디드 호환 포크 `0.4.0`과 NORA 오프라인 Mock 프로파일 통합
 - [x] M3 제한 행동 3종, 통신 패널, 선택 data cache와 안전 경로 구현
 - [x] M3 Mono Windows Test Player 전체 PlayMode 검증 구성
 - [x] M3 비상문 실물 차단·독립 셔터·NORA 없는 실제 우회 이동 및 채팅 포커스 소유권 보완
@@ -66,20 +66,25 @@ M7은 위 P0 완료 정의를 변경하지 않는 확장 단계다. 대표 임�
 - [x] 하네스 없는 Windows RC2 빌드, ZIP 전수 해시 검증 및 알려진 시야 문제를 포함한 수동 검수 자료 준비
 - [x] 사용자 수동 검수 `H-01`~`H-07` 전체 통과 — 무설명 완주, 실제 한글 IME, 창 전환, 전투, 음향, 대상 장비 포함
 - [x] 수동 BackendActions 연결에서 NORA 의미 기반 행동 선택과 소비자 Handler 실행 확인
+- [x] `M6-10` 벽 가림 보완과 `M6-11` 거리·화면 가장자리 방향 표식/안내 문구 일치
+- [x] `M7` 대표 Bake 1개 보존, 결정적 Runtime Remix Tier 진행과 상황 인식 NORA 구현·Mono Player 검증
+- [ ] `M7-H08` 호환 Backend 재시작 후 AI 생성 대사의 체력·목표·전투 grounding 수동 재검증
 
-### 남은 작업
+### 현재 상태
 
-- [ ] `M6-10` 새 비상문 가로 통로에서 앞쪽 벽이 드론을 가리는 현상 보완 — 카메라/벽 표현 수정 범위 확인 필요
-- [ ] `M6-11` 중계기 위치 표시의 거리 UI와 “강조 신호” 안내 불일치 보완 — 정확한 문구와 벽을 관통하지 않는 방향/경로 표시 적용
-- [ ] `M7` 대표 Bake 하나를 보존한 런타임 절차 생성 Remix Run, 단계별 난이도, NORA 실시간 게임 컨텍스트 구현
+- [x] 고정/절차 생성 벽 모두에 안전 시야 클램프와 실제 가림 시 오버헤드 보조 시점 적용
+- [x] 중계기 표시를 거리+8방향 화면 가장자리 표식으로 구현하고 NORA 안내를 실제 기능과 일치시킴
+- [x] 대표 완료 후 해금되는 Remix Run, Tier 0~2, Run Descriptor, Clean Restart와 fail-closed 대체 구현
+- [x] 매 턴 실제 게임 컨텍스트, 신뢰된 Backend 계약, 응답 신선도와 오프라인 안전 응답 구현
+- [ ] 실제 Backend AI가 질문별 필수 사실을 자연스럽고 정확하게 사용하는지 `M7-H08` 승인
 
-H-05 수동 피드백에 따른 재배치 `M6-09`와 사용자 수동 검수 `H-01`~`H-07`은 완료했다. 새 위치의
-동선·충돌·NORA 권한 검사는 통과했지만 화면 검수에서 드론의 벽 가림을 확인해 `M6-10`으로 열어 두었다.
-중계기 위치 표시는 거리 표식만 만들면서 강조 신호를 따라가라고 안내하므로 `M6-11`로 분리했다.
-현재 수동 승인 자체는 완료됐으며, 두 시각 보완과 새 범위로 승인된 M7 구현이 남아 있다.
+H-05 재배치와 사용자 수동 검수 `H-01`~`H-07`은 완료했다. 이후 발견한 드론 벽 가림과 목표 안내 불일치도
+고정·랜덤 Stage 공통 런타임 보완으로 닫았다. M7 자동 완료 게이트는 Mono 비개발 Player의 대표 해금,
+Remix 재시작·연속 클리어, Tier 상한과 NORA 컨텍스트를 포함한 `32/32` 단언으로 통과했다.
 최신 증거는 [H05_EMERGENCY_GATE_RELOCATION.md](H05_EMERGENCY_GATE_RELOCATION.md), RC1 이력은
 [M5_M6_COMPLETION.md](M5_M6_COMPLETION.md), 수동 승인 항목은
-[M6_MANUAL_ACCEPTANCE.md](M6_MANUAL_ACCEPTANCE.md)를 따른다. M3/M4 이력은 기존 완료 보고서에 보존한다.
+[M6_MANUAL_ACCEPTANCE.md](M6_MANUAL_ACCEPTANCE.md), M7 결과와 남은 사람 확인은
+[M7_COMPLETION.md](M7_COMPLETION.md)를 따른다. M3/M4 이력은 기존 완료 보고서에 보존한다.
 
 ## 3. 범위와 우선순위
 
@@ -317,7 +322,7 @@ Assets/Game
 
 ### 산출물
 
-- 임베디드 Runtime Core: `Packages/com.dntlr2000.rogue-dungeon-lab.core` (`0.12.0`)
+- 임베디드 Runtime Core: `Packages/com.dntlr2000.rogue-dungeon-lab.core` (`0.13.0`)
 - 대표 Stage Definition: `Assets/EchoVaultAuthoring/Stages/EchoVault_M2_BakedStage.asset`
 - 대표 Baked Prefab: `Assets/EchoVaultAuthoring/Stages/EchoVault_M2_BakedStage_Bake/Version_2daf03ebd0d444d09d9f434f4352a70b/Stage.prefab`
 - 통합 씬: `Assets/Game/Scenes/M2_EchoVault.unity`
@@ -582,13 +587,13 @@ Assets/Game
 - [x] `M6-07` 두 엔딩과 재시작 회귀 테스트 — 각 24초 전체 연출, 일시정지, 상태·풀 소유권 초기화
 - [x] `M6-08` NORA 클릭 포커스·직접 편집 규칙 회귀 — 최신 PlayMode 37/37과 Mono Player 대응 경로 통과
 - [x] `M6-09` H-05 비상문 위치 보완 — 허브 동쪽 `(20,9)`, yaw 90° 반영, LevelMaker Override 재Bake·재Import 및 물리/Player 재검증 완료
-- [ ] `M6-10` 가로 통로 앞쪽 벽의 드론 가림 보완 — H-05 화면에서 발견, 카메라/벽 표현 수정 범위 확인 후 구현·화면 재검증
-- [ ] `M6-11` NORA 중계기 표시 안내 보완 — 거리 표식만 표시되는 현재 동작에 맞춰 문구를 수정하고, 화면 가장자리 방향 화살표와 Blueprint 바닥 경로 중 적용 범위를 확정
+- [x] `M6-10` 가로 통로 앞쪽 벽의 드론 가림 보완 — Stage 셀·벽 높이 기반 안전 시야와 실제 가림 시 오버헤드 보조 시점을 고정/랜덤 맵에 공통 적용
+- [x] `M6-11` NORA 중계기 표시 안내 보완 — 거리와 화면 가장자리 8방향 표식을 적용하고 안내 문구를 실제 동작과 일치시킴; 벽 관통 직선·바닥 경로는 추가하지 않음
 
 H-05의 평행 통로 피드백을 반영해 기존 맵·시드·다른 15개 배치를 유지하면서 비상문만 이동했다.
 단축 이득은 바닥 그래프상 6m에서 48m가 됐고, 양방향 폐쇄/개방 물리와 NORA 없는 하단 우회를 검증했다.
-사용자 수동 검수에서 H-05를 포함한 기존 승인 항목은 통과했다. 다만 새 가로 통로의 앞쪽 벽이
-드론을 가리는 문제는 별도 시각 결함 `M6-10`으로 남기며, 런타임 랜덤 맵에도 적용 가능한 방식으로 보완한다.
+사용자 수동 검수에서 H-05를 포함한 기존 승인 항목은 통과했다. 이후 확인한 벽 가림과 목표 안내 불일치는
+`M6-10`/`M6-11`에서 런타임 랜덤 맵에도 적용되는 방식으로 보완했고 M7 Mono Player에서 동작과 캡처를 검증했다.
 [재배치 결과와 화면 근거](H05_EMERGENCY_GATE_RELOCATION.md)를 따른다.
 
 ### 검증 결과와 모드 결정
@@ -621,8 +626,8 @@ H-05의 평행 통로 피드백을 반영해 기존 맵·시드·다른 15개 �
 
 구체적인 실행 절차와 `H-01`~`H-07` 기록 양식은 [M6_MANUAL_ACCEPTANCE.md](M6_MANUAL_ACCEPTANCE.md)에 있다.
 자동 API/확정 문자열/창 모드 검증이 실제 OS IME·Alt+Tab·전체 화면·무설명 전투 완주를 대체하지 않는다.
-사용자가 `H-01`~`H-07`을 모두 통과로 확인했다. 이 승인은 기존 대표 Stage 기준이며, 이후 발견한
-`M6-10` 벽 가림과 `M6-11` 목표 안내 불일치는 별도 후속 시각 보완으로 추적한다.
+사용자가 `H-01`~`H-07`을 모두 통과로 확인했다. 이 승인은 기존 대표 Stage 기준이다. 이후 구현한
+`M6-10`/`M6-11`의 최종 화면 체감과 새 Remix 난이도 곡선은 [M7 완료 보고](M7_COMPLETION.md)의 사람 확인 항목으로 분리한다.
 
 ### 완료 게이트
 
@@ -645,7 +650,7 @@ LevelMaker Runtime Core가 매 런 새 Stage를 생성하고, 연속 클리어�
 - 소비자 프로젝트의 Baked Stage는 현재 `Version_2daf03ebd0d444d09d9f434f4352a70b` 하나만 남긴다.
   이전 두 Bake는 외부 참조와 `.meta` 쌍을 검사한 뒤 제거하며, 대표 Definition의 seed/hash/Stable ID는 유지한다.
 - Remix는 추가 `SavedBlueprint`나 `BakedPrefab`을 만들지 않고 `Procedural + RuntimeBuild + StableV2 + RunSeed`를 사용한다.
-- Player에 필요한 LevelMaker 의존성은 이미 임베드된 `com.dntlr2000.rogue-dungeon-lab.core@0.12.0` 하나다.
+- Player에 필요한 LevelMaker 의존성은 이미 임베드된 `com.dntlr2000.rogue-dungeon-lab.core@0.13.0` 하나다.
   Lab은 샘플 HUD·카메라·플레이어가 중복되고 Baking은 Editor 전용이므로 소비자 Player에 Import하지 않는다.
 - 현재 M2 Recipe는 임무 Content 수가 모두 0이고 16개 배치는 Saved Blueprint 전용 Override에 있다.
   따라서 모드 전환만으로 Remix를 만들지 않고, 절차 생성 Blueprint에 필수 임무 Content를 넣는 결정적 Planner를 추가한다.
@@ -653,47 +658,52 @@ LevelMaker Runtime Core가 매 런 새 Stage를 생성하고, 연속 클리어�
   필수 Content 수량, 고유 Stable ID, 도달 가능성, 실제 RunSeed와 생성된 final hash를 검사하는 별도 계약을 사용한다.
 - 공유 Recipe 자산을 런타임에 직접 변경하지 않는다. 난이도별 불변 프리셋이나 런타임 복사본을 사용한다.
 
-### 선행 시각 보완
+### 선행 시각 보완 — 완료
 
-- `M6-10`: 카메라와 플레이어 사이의 벽을 감쇠·절개하거나 벽 메시를 시야 단위로 분리해 고정/랜덤 맵 모두의 드론 가림을 해결한다.
-- `M6-11`: 중계기 표시 문구를 실제 거리 표식과 일치시키고, 화면 가장자리 방향 화살표를 우선 적용한 뒤
-  `FinalBlueprint` 이동 가능 셀을 따르는 바닥 경로 표시를 추가 검토 — 벽을 관통하는 단순 직선은 사용하지 않음
+- [x] `M6-10`: 셀 크기·벽 높이로 기본 시야를 제한하고 실제 Walls Collider가 가리면 오버헤드 보조 시점으로 전환한다.
+- [x] `M6-11`: 중계기 표시 문구를 실제 거리 표식과 일치시키고 화면 가장자리 8방향 화살표를 적용했다.
+  벽을 관통하는 단순 직선이나 경로 오인이 가능한 바닥 선은 사용하지 않는다.
 
 ### 런타임 리믹스 작업
 
-- [ ] `M7-01` 최신 대표 Bake의 Prefab·Manifest 참조를 확인하고 과거 `Version_d7aa...` / `Version_3f354...` 자산과 `.meta` 제거
-- [ ] `M7-02` Remix 전용 Stage Definition과 상한 있는 난이도 Tier 프리셋 구성 — 초기 8~10방, 이후 10~12방과 적·위험물 압력 증가
-- [ ] `M7-03` LevelMaker Runtime Core에 절차 생성 후 검증·Build 전에 실행되는 결정적 Blueprint 후처리/임무 배치 확장점을 추가하고
+- [x] `M7-01` 최신 대표 Bake의 Prefab·Manifest 참조를 확인하고 과거 `Version_d7aa...` / `Version_3f354...` 자산과 `.meta` 제거
+- [x] `M7-02` Remix 전용 Stage Definition과 상한 있는 난이도 Tier 프리셋 구성 — Tier 0/1/2에서 8/10/12방과 적·위험물 압력 증가
+- [x] `M7-03` LevelMaker Runtime Core에 절차 생성 후 검증·Build 전에 실행되는 결정적 Blueprint 후처리/임무 배치 확장점을 추가하고
   package 버전 상승·UPM 동기화·소비자 호환성 검증 수행
-- [ ] `M7-04` `EchoVaultRemixMissionPlanner` 구현 — 중계기 2개, 코어, 추출구와 Tier별 문·레이저·적·파괴물·보상을
+- [x] `M7-04` `EchoVaultRemixMissionPlanner` 구현 — 중계기 2개, 코어, 추출구와 Tier별 문·레이저·적·파괴물·보상을
   방 분리, 최소 거리, 진행 순서, 우회 가능성 조건에 맞춰 배치하고 생성 Stable ID와 final hash에 포함
-- [ ] `M7-05` `DungeonStageBootstrap`, `DungeonContentBinder`, NORA 대상 검색을 대표 고정 계약과 Remix 동적 계약으로 분리하고
+- [x] `M7-05` `DungeonStageBootstrap`, `DungeonContentBinder`, NORA 대상 검색을 대표 고정 계약과 Remix 동적 계약으로 분리하고
   런타임 Floor/Wall에 ECHO VAULT 재질·충돌·카메라 규칙 적용
-- [ ] `M7-06` 대표 임무 최초 완료 뒤 Remix Run을 해금하고 `remixClearCount → difficultyTier` 진행을 저장 — 임무 핵심 순서는 고정
-- [ ] `M7-07` `{schema, runIndex, tier, seed, recipeHash, catalogHash, finalBlueprintHash}` Run Descriptor 기록,
+- [x] `M7-06` 대표 임무 최초 완료 뒤 Remix Run을 해금하고 `remixClearCount → difficultyTier` 진행을 저장 — 임무 핵심 순서는 고정
+- [x] `M7-07` `{schema, runIndex, tier, seed, recipeHash, catalogHash, finalBlueprintHash}` Run Descriptor 기록,
   조건 불충족 Seed의 제한적 결정 재시도와 마지막 유효 Seed/대표 Stage fail-closed 대체 구현
-- [ ] `M7-08` 같은 Tier+RunSeed의 Blueprint/hash/Stable ID 결정성, 필수 목표 도달 가능성, Clean Restart, 연속 클리어와
+- [x] `M7-08` 같은 Tier+RunSeed의 Blueprint/hash/Stable ID 결정성, 필수 목표 도달 가능성, Clean Restart, 연속 클리어와
   대표 Stage 무회귀를 Editor 및 `unity-player-verification` Mono Player로 검증; 최소 영수증·로그만 보존하고 임시 프로젝트·Build·Library 제거
 
 ### 선택형 AI 확인 기준선
 
 - [x] `M7-09` 사용자가 수동 연결한 BackendActions 모드에서 자유 문장의 의도 분류와 제한 행동 실행 확인
-- 현재 Backend 요청에는 정적 Character Profile과 사용자 문장만 있고 체력, Mission Phase, 중계기 진행도와 다음 목표가 없다.
-- Backend 대화 뒤 소비자 `PresentActionResult`가 성공/거부 결과를 고정 NORA 또는 `SYSTEM:` 문구로 덮어쓴다.
-  이는 Mock 전환이 아니라 후처리 표시 정책이며, 실제 행동 권한은 기존 `CanExecute`에 계속 둔다.
+- Backend 요청은 정적 Character Profile·사용자 문장과 분리된 신뢰 `gameContext`에 체력, Mission Phase,
+  중계기 진행도, 다음 목표와 Run Descriptor를 담는다.
+- Backend 대사는 유지하고 소비자 행동 성공/거부는 별도 결과 배지에 표시한다. 실제 행동 권한은 기존 `CanExecute`와
+  요청 시점 `snapshotId` 재검증에 계속 둔다.
 
 ### 상황 인식 NORA 작업
 
-- [ ] `M7-10` Backend 탐지, 연결 모드, 요청 중 상태, 시간 제한과 취소를 표시하고 명시적인 Mock/BackendActions 전환 경계 유지
-- [ ] `M7-11` 공격·대시·스캔·상호작용과 적 대응법, 존재하지 않는 장비·엄폐·인벤토리 금지를 담은 `NoraGameKnowledgeProfile` 작성
-- [ ] `M7-12` 매 사용자 턴 직전에 체력/최대 체력, 생존·과열·능력 준비 상태, Mission Phase, 중계기 수,
+- [x] `M7-10` Backend 탐지, 연결 모드, 요청 중 상태, 시간 제한과 취소를 표시하고 명시적인 Mock/BackendActions 전환 경계 유지
+- [x] `M7-11` 공격·대시·스캔·상호작용과 적 대응법, 존재하지 않는 장비·엄폐·인벤토리 금지를 담은 `NoraGameKnowledgeProfile` 작성
+- [x] `M7-12` 매 사용자 턴 직전에 체력/최대 체력, 생존·과열·능력 준비 상태, Mission Phase, 중계기 수,
   다음 목표·거리, 비상문·코어 상태, Run 종류·Tier·Seed를 수집하는 `NoraGameContextSnapshot` 구현
-- [ ] `M7-13` AI Character Kit 요청과 reference Backend에 신뢰된 `gameContext` 계약을 추가하고 사용자 발화·세션 기억과 분리
-- [ ] `M7-14` Backend가 생성한 대사를 행동 결과가 덮어쓰지 않게 하고 결정적 결과 배지/보조 문구를 분리;
+- [x] `M7-13` AI Character Kit 요청과 reference Backend에 신뢰된 `gameContext` 계약을 추가하고 사용자 발화·세션 기억과 분리
+- [x] `M7-14` Backend가 생성한 대사를 행동 결과가 덮어쓰지 않게 하고 결정적 결과 배지/보조 문구를 분리;
   실제 결과의 AI 후속 대사는 재실행 Trigger가 없는 두 번째 outcome 턴으로 선택 구현
-- [ ] `M7-15` 연결·응답·컨텍스트 변환 실패 시 Mock 안정 모드로 복귀하고, 오래된 응답이 변경된 게임 상태를 덮지 않도록 재검증
-- [ ] `M7-16` 자유 문장 한 턴 최대 한 행동, 거리·단계·횟수 `CanExecute`, 거부 시 무부작용과 Backend 실패 후 입력 복구 회귀 검증
-- [ ] `M7-17` TTS/STT는 Remix와 상황 컨텍스트 완료 뒤 선택 적용하며 음성 없이도 모든 기능과 임무가 동작하도록 유지
+- [x] `M7-15` 연결·응답 실패 시 명시적으로 선택한 BackendActions 모드는 유지하되 현재 상태 기반 OFFLINE 안전 응답과 원문 초안을 복구하고,
+  오래된 응답·행동이 변경된 게임 상태를 덮지 않도록 재검증
+- [x] `M7-16` 자유 문장 한 턴 최대 한 행동, 거리·단계·횟수 `CanExecute`, 거부 시 무부작용과 Backend 실패 후 입력 복구 회귀 검증
+- [x] `M7-17` TTS/STT를 선택 기능으로 분리하고 음성 입출력을 비활성화한 상태에서도 모든 대화·행동·임무가 동작하도록 유지
+- [x] `M7-18` 질문별 `responseGrounding`에 현재 체력·목표·실제 조작·적 대응의 필수 사실을 선별하고,
+  Backend AI가 이를 근거로 새 NORA 대사를 생성하도록 프롬프트·추론 강도를 보강; 성공한 BackendActions 응답에 Mock 문구를 사용하지 않음
+- [ ] `M7-H08` 임베디드 `ReferenceBackend~`를 재시작한 뒤 체력·목표·전투 질문의 실제 AI grounding 수동 재검증
 
 ### 완료 게이트
 
@@ -701,9 +711,22 @@ LevelMaker Runtime Core가 매 런 새 Stage를 생성하고, 연속 클리어�
 - 모든 Remix Stage에 중계기 2개, 코어와 추출구가 존재하며 진행 순서대로 도달할 수 있다.
 - 같은 Tier와 RunSeed는 같은 Blueprint hash, Content 배치와 Stable ID를 만들고 다른 Seed는 유효한 변형을 만든다.
 - 연속 클리어가 난이도를 단계적으로 높이되 상한을 넘거나 진행 불가 Stage를 확정하지 않는다.
-- NORA가 실제 조작법, 현재 체력, 중계기 진행도와 다음 목표를 현재 게임 상태와 일치하게 답한다.
+- NORA가 실제 조작법, 현재 체력, 중계기 진행도와 다음 목표를 현재 게임 상태와 일치하게 답한다. 자동 grounding 계약은 통과했으며
+  실제 모델 대화는 `M7-H08`에서 다시 승인한다.
 - Backend 응답이나 행동 결과 표현이 한 턴에 둘 이상의 행동, 상태 건너뛰기 또는 입력 잠금을 만들지 않는다.
-- 로컬 Backend가 없거나 실패해도 Mock 모드, 재시작, 두 엔딩과 대표 임무 검증이 손상되지 않는다.
+- 로컬 Backend가 없거나 실패해도 명시된 대화 모드, OFFLINE 안전 응답, 재시작, 두 엔딩과 대표 임무 검증이 손상되지 않는다.
+
+### 구현·검증 결과
+
+- 소비자 게임 EditMode `50/50`, PlayMode `45/45`; M7 NORA 상황 컨텍스트 PlayMode `4/4`.
+- 임베디드 AI Character Kit `0.4.0` 변경 계약 EditMode `23/23`; reference Backend Vitest `87/87`.
+- LevelMaker Core 후처리 EditMode `7/7`, UPM 패키지 경계 `4/4`; 생성 Core와 소비자 Core 130파일 SHA-256 동일.
+- 지정 `unity-player-verification`의 `INSTRUMENTED_STANDALONE` / Mono / 비개발 빌드:
+  **`32/32`, PNG `3/3`, 오류 `0`, 경고 `0`, `PLAYER_VERIFIED`**. 대표 해금, Remix 재시작 결정성,
+  연속 4회 클리어, Tier 0→1→2→2 상한, NORA 컨텍스트와 시각 보완을 실제 Player에서 확인했다.
+- 최종 영수증은 `E:\CodexValidation\EchoVaultM7_PlayerVerification\result.json`에 보존했다.
+  검증 후 세 격리 프로젝트·Library·Player Build 약 6.0GiB를 제거하고 최소 증거 11.03MiB만 남겼다.
+- 주관적 화면 체감, 실제 연결 Backend 대화 품질과 장기 난이도 체감만 [M7 완료 보고](M7_COMPLETION.md)의 사람 확인으로 남긴다.
 
 ## 6. 시스템 의존성
 
@@ -756,7 +779,7 @@ Briefing
 
 | Action ID | 효과 | 핵심 제한 |
 |---|---|---|
-| `reveal_nearest_relay` | 다음 목표의 거리 표식을 잠시 표시 — 방향 안내는 `M6-11` | 유효한 미완료 목표가 있어야 함 |
+| `reveal_nearest_relay` | 다음 목표의 거리와 화면 가장자리 8방향 표식을 잠시 표시 | 유효한 미완료 목표가 있어야 함 |
 | `open_emergency_gate` | 가까운 비상문 개방 | 거리·잠금·진행 건너뛰기·사용 횟수 검사 |
 | `emergency_repair` | 체력 일부 회복 | 임무당 1회, 실제로 회복이 필요한 상태 |
 
@@ -787,18 +810,16 @@ Briefing
 - 각 마일스톤은 해당 완료 게이트가 통과되기 전 다음 단계의 대규모 작업을 시작하지 않는다.
 - 시각 자산 교체는 게임플레이 Prefab 계약을 유지하며, 회귀 테스트를 함께 실행한다.
 
-## 10. 바로 시작할 작업
+## 10. M7 완료 후 사람 확인
 
-H-05 재배치와 `H-01`~`H-07` 수동 승인은 완료했다. 다음 작업은 고정 대표 임무의 두 시각 결함을
-먼저 닫고, 같은 회귀 기준 위에 M7 런타임 Remix와 상황 인식 NORA를 올리는 것이다.
+M7-01~18과 선행 `M6-10`/`M6-11`의 구현·자동 완료 게이트는 닫혔다. 기존 실제 Backend 대화 검수는
+`gameContext`가 없는 다른 저장소의 서버를 실행할 수 있던 잘못된 안내와 약한 grounding 때문에 실패했다.
+호환 Backend와 질문별 AI grounding을 보완했으며 다음 사람 확인을 남긴다.
 
-1. `M6-10`에서 맵 구조·충돌·식별자를 바꾸지 않고 고정/랜덤 벽 모두에 적용되는 드론 시야 보완을 구현한다.
-2. `M6-11`에서 중계기 안내 문구를 즉시 정확하게 바꾸고 화면 가장자리 방향 표식을 구현한 뒤 바닥 경로의 필요성을 검수한다.
-3. `M7-01`에서 과거 Bake 두 버전을 참조 검사 후 제거하고 최신 대표 Baked Stage 하나를 회귀 기준으로 고정한다.
-4. `M7-02`~`M7-08`에서 Runtime Core 후처리 계약, Mission Planner, Tier/RunSeed, 해금·재시도·동적 Binder와 검증을 구현한다.
-5. `M7-10`~`M7-16`에서 NORA 게임 지식과 실시간 Snapshot을 Backend 계약에 연결하고 행동 결과 표시·실패 복귀를 보완한다.
-6. 각 Unity 검증은 `unity-player-verification`의 Mono Player로 마무리하고 최소 영수증·로그만 남긴 뒤
-   검증이 끝난 임시 프로젝트·Build·Library 산출물을 제거한다.
+1. 대표와 여러 Remix 배치에서 오버헤드 보조 시점 전환이 자연스럽고, 방향 표식이 해상도별로 충분히 읽히는지 육안 확인한다.
+2. 이 프로젝트의 임베디드 `ReferenceBackend~`를 재시작해 체력 저하, 중계기 0/2·2/2, 코어 회수 전후 질문이
+   매 턴의 현재 상태와 맞는지 확인한다. 성공 응답은 AI 생성 문장이어야 하며 `OFFLINE 안전 응답`이면 통과가 아니다.
+3. Tier 0→1→2를 실제 전투로 연속 플레이해 7~10분 목표, 적·레이저·전력 셀 증가와 최종 Tier 반복의 재미를 평가한다.
 
-`M7-09`의 Backend 의미 분류·행동 실행 기준선은 사용자 수동 확인으로 통과했지만, 상황 인식과 제품형 실패 처리는 아직 미완료다.
-최신 인계는 [H05_EMERGENCY_GATE_RELOCATION.md](H05_EMERGENCY_GATE_RELOCATION.md)를 따른다.
+이 항목들은 조작감·실제 AI grounding·난이도 체감의 제품 판단이다. 절차와 기대 결과는
+[M7_COMPLETION.md](M7_COMPLETION.md), H-05 이력은 [H05_EMERGENCY_GATE_RELOCATION.md](H05_EMERGENCY_GATE_RELOCATION.md)를 따른다.

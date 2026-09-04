@@ -1,0 +1,20 @@
+{
+    "name": "AiCharacterKit.Unity",
+    "rootNamespace": "AiCharacterKit.Unity",
+    "references": [
+        "AiCharacterKit.Core",
+        "AiCharacterKit.Speech",
+        "AiCharacterKit.Transcription",
+        "AiCharacterKit.Transport",
+        "UnityEngine.UI"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

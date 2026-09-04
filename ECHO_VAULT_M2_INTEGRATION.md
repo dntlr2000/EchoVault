@@ -4,17 +4,17 @@
 - H-05 비상문 재배치 반영일: 2026-09-04
 - 소비자 프로젝트: `E:\Unity\Codex_Remix1`
 - 제작 프로젝트: `E:\Unity\LevelMaker`
-- 통합 상태: seed `1124437154`와 기존 Blueprint를 보존한 비상문 재배치·물리·Player 검증 통과. M6-10 시야 보완과 수동 승인은 미완료.
+- 통합 상태: seed `1124437154`와 기존 Blueprint를 보존한 비상문 재배치·물리·Player 검증, H-05 수동 승인과 M6-10 시야 보완 완료.
 
 ## 1. 반영 결과
 
 2026-09-04 H-05 후속으로 기존 비상문 Override 하나를 `(20,9)`, yaw 90°로 옮기고 재Bake·재Import했다.
 Blueprint 바이트·seed·recipe/catalog/source hash·다른 15개 배치·모든 식별자·재질·설정을 보존했다.
-새 Bake version은 `Version_2daf03ebd0d444d09d9f434f4352a70b`다. 원본 이전 Bake는 삭제하지 않았다.
-소비자 Stage Definition/Override/새 Bake와 고정 hash 기대값만 갱신했으며 M2 Scene과 런타임 Binder/NORA/카메라는 보존했다.
-최신 검증과 남은 시야 문제는 [H-05 보고서](H05_EMERGENCY_GATE_RELOCATION.md)를 따른다. 아래 초기 통합 설명은 이력이다.
+현재 대표 Bake version은 `Version_2daf03ebd0d444d09d9f434f4352a70b` 하나다. 이전 두 Bake는 M7 참조 검사 뒤 제거했다.
+대표 Stage Definition/Override/고정 hash는 유지하고, 런타임 Binder/NORA/카메라는 대표와 절차 생성 Remix를 함께 지원하도록 확장했다.
+최신 결과는 [M7 완료 보고](M7_COMPLETION.md), 재배치 이력은 [H-05 보고서](H05_EMERGENCY_GATE_RELOCATION.md)를 따른다.
 
-LevelMaker Core `0.12.0`을 `Packages/com.dntlr2000.rogue-dungeon-lab.core`에 임베디드 패키지로 설치하고,
+LevelMaker Core `0.13.0`을 `Packages/com.dntlr2000.rogue-dungeon-lab.core`에 임베디드 패키지로 설치하고,
 modular unitypackage의 ECHO VAULT Stage 자산만 `Assets/EchoVaultAuthoring`에 가져왔다. modular 배포물에는
 Core, Editor, Tests assembly가 포함되지 않으므로 소비자 프로젝트의 런타임·에디터 경계를 유지한다.
 
@@ -142,7 +142,7 @@ NORA 제거 후 하단 방을 통한 실제 CharacterController 88셀/264m 이�
 
 LevelMaker EditMode 112/112, PlayMode 11/11; 소비자 EditMode 33/33, PlayMode 37/37;
 지정 Mono `INSTRUMENTED_STANDALONE` 111/111, `PLAYER_VERIFIED`, 캡처 41/41, 빌드 오류/경고 0이다.
-새 가로 통로에서 앞쪽 벽이 드론을 가리는 문제가 남아 **M6-10 시야 보완과 H-05 사람 승인은 미완료**다.
+새 가로 통로의 벽 가림은 M7의 `M6-10` 카메라 보완으로 해결했고 H-05 사용자 승인도 완료했다.
 
 ### 이전 M3/M4 배치·검증 (재배치 전 이력)
 
@@ -177,6 +177,6 @@ CharacterController로 이동하고 실제 추출 Trigger에 진입했다. 이 �
 - seed `42448`, hash `a3caaff7f4ec9a3858c39ef94e7c12c33fee9da4cd6f3233ec98e06d378b74d4`
 - seed `43318`, hash `5e67cf51db978e9d900cd3609b99d9b2b34fb5144362969b8c16a14f3b5ee7d8`
 
-M3/M4, M5/M6 자동 검증과 H-05 재배치는 완료했다. 다음은 M6-10 시야 보완과 실제 키보드·마우스 전투 완주·
-OS IME·난이도·음향·성능 승인이다. 비상문의 48m 단축 이득은 실제 명령 사용/미사용 런에서 체감 효용을 재검수한다.
-M7 리믹스 후보는 현재 10방 설정으로 다시 선별·검증한다.
+M3/M4, M5/M6, H-05 사용자 승인과 M7 구현·자동 검증까지 완료했다. 대표 Bake는 이 문서의 고정 계약으로 남고,
+추가 런은 Core `0.13.0`의 Runtime Remix가 생성한다. 현재 사람 확인은 변경된 카메라·방향 표식 체감,
+실제 Backend 상황 대화와 Tier 난이도 곡선뿐이며 [M7 완료 보고](M7_COMPLETION.md)를 따른다.

@@ -1,17 +1,17 @@
-# ECHO VAULT M5·M6 완료 보고 — 수동 승인 대기
+# ECHO VAULT M5·M6 완료 보고 — RC1 이력과 후속 승인
 
 기준일: 2026-09-03의 RC1 완료 이력. 당시 요청한 범위의 구현·자동 검증·Windows 후보 패키지를 준비하고
 M5-13과 M6 최종 수동 승인을 남겼다. M7 리믹스·선택형 Backend 확장은 해당 goal 밖이다.
 
-2026-09-04 후속: **H-05 비상문 재배치 M6-09를 완료**했다. 최신 소비자 검증은 EditMode 33/33,
-PlayMode 37/37, Mono Player 111/111이며 새 RC2를 제공한다. 다만 가로 통로 앞쪽 벽이 드론을 가려
-`M6-10` 시야 보완과 수동 승인이 남았다. [재배치 결과](H05_EMERGENCY_GATE_RELOCATION.md)와
-[최신 체크리스트](M6_MANUAL_ACCEPTANCE.md)를 따른다. 아래 수치·해시·정리량은 변경하지 않은 RC1 이력이다.
+2026-09-04 후속: **H-05 비상문 재배치 M6-09와 사용자 H-01~H-07 승인을 완료**했다. 당시 최신
+소비자 검증은 EditMode 33/33, PlayMode 37/37, Mono Player 111/111이며 RC2를 제공했다.
+이후 `M6-10` 벽 가림과 `M6-11` 목표 안내도 M7에서 보완했다. [재배치 결과](H05_EMERGENCY_GATE_RELOCATION.md),
+[승인 기록](M6_MANUAL_ACCEPTANCE.md), [M7 완료 보고](M7_COMPLETION.md)를 따른다. 아래 수치·해시·정리량은 RC1 이력이다.
 
 ## 산출물
 
 - Windows RC1 `EchoVault_M6_Windows_RC1.zip` · [manifest](Distribution/M6/EchoVault_M6_Windows_RC1.manifest.json)
-- [실행 안내](Distribution/M6/README_KO.md) · [남은 수동 검수 H-01~H-07](M6_MANUAL_ACCEPTANCE.md)
+- [실행 안내](Distribution/M6/README_KO.md) · [사용자 수동 승인 H-01~H-07](M6_MANUAL_ACCEPTANCE.md)
 - [갱신한 로드맵](ROADMAP.md) · [연출 자산·재생성 계약](M5_PRESENTATION_ASSETS.md) · [프로젝트 관례](PROJECT_CONVENTIONS.md)
 
 ZIP 전체를 E:의 새 폴더에 풀고 동봉 `Start-EchoVault.cmd`로 직접 실행한다.
@@ -31,7 +31,7 @@ ZIP 전체를 E:의 새 폴더에 풀고 동봉 `Start-EchoVault.cmd`로 직접 
 | M5-11 | 고대비 수치 HUD, 목표 안내, NORA 공통 배율, 정지·옵션·화면 설정 복원·결과 UI |
 | M5-12 | 해방/폐기 각 24초, 세 구간 자막·신호 도형·음향, 건너뛰기·결과·재시작 |
 | M6-01~08 | 공개 Verification Facade, fail-closed 검사, 기존 진행/입력 회귀, 최종 Mono Player와 비계측 후보 빌드 |
-| M5-13 / M6 사람 승인 | 미완료. 무설명 완주와 실제 장비 검수는 아래 수동 체크리스트에 남김 |
+| M5-13 / M6 사람 승인 | 후속 사용자 검수 H-01~H-07 전체 통과 |
 
 `MissionDirector`의 상태 소유권은 유지했다. 성공한 게임 사건을 Scene 소유 `MissionFeedback`로 전달하고,
 `MissionPresentationBootstrap`이 연출 서비스를 런타임 연결한다. 연출 재생 종료가 임무 진행의 필수 조건이 되지 않는다.
@@ -143,15 +143,9 @@ skill 실행 전후 원본 copy set **661파일**과 Git 메타데이터는 모�
 재생성할 수 있다. [정리 영수증](E:/CodexValidation/EchoVaultM5M6_20260903/CLEANUP_RECEIPT.json)에
 경로별 수량·크기·삭제 완료와 보존 해시 검사를 기록했다.
 
-## 사람에게 남은 일
+## 후속 사람 승인 결과
 
-[M6_MANUAL_ACCEPTANCE.md](M6_MANUAL_ACCEPTANCE.md)의 H-01~H-07을 실제 실행하고 결과를 기록한다.
-
-1. 처음 보는 사람의 무설명 완주와 7~10분 목표 시간·난이도.
-2. 실제 Windows IME 조합, Alt+Tab/Win+D, 마우스 메뉴·전체 화면·해상도 복귀.
-3. 적 AI가 동작하는 두 엔딩 완주, 사격·카메라·위험 인지, 사망·재시작, NORA 선택성·비상문 효용.
-4. 스피커/헤드폰 청취, 접근성 옵션과 엔딩·대사의 전달력.
-5. 목표 PC에서 전투 성능·진행 불가·크래시 등 P0 문제 확인 후 후보 승인.
-
-위 사람 검수와 M5-13을 자동 통과로 처리하지 않았다. 수동 P0 문제가 없다고 확인될 때만
-M5·M6의 최종 승인 게이트를 닫는다.
+사용자가 [M6_MANUAL_ACCEPTANCE.md](M6_MANUAL_ACCEPTANCE.md)의 H-01~H-07을 모두 통과로 확인했다.
+무설명 완주, 실제 Windows IME와 창 전환, 적 AI가 동작하는 두 엔딩, 조작·음향·접근성 및 목표 PC 성능을
+자동 결과와 별도로 검수했으므로 M5-13과 M6 사람 승인 게이트도 닫혔다. 이후 구현한 M7의 새 시각 보완과
+Remix 난이도에 대한 사람 확인은 [M7_COMPLETION.md](M7_COMPLETION.md)에 분리한다.

@@ -1,16 +1,15 @@
 {
   "dependencies": {
     "com.aicharacterkit.framework": {
-      "version": "https://github.com/dntlr2000/AI_NPC.git?path=/Packages/com.aicharacterkit.framework#v0.3.0",
+      "version": "file:com.aicharacterkit.framework",
       "depth": 0,
-      "source": "git",
+      "source": "embedded",
       "dependencies": {
         "com.unity.ugui": "2.5.0",
         "com.unity.modules.audio": "1.0.0",
         "com.unity.modules.jsonserialize": "1.0.0",
         "com.unity.modules.unitywebrequest": "1.0.0"
-      },
-      "hash": "42f5c5916f5e8fb20cfcec742b91a7451e062a0e"
+      }
     },
     "com.dntlr2000.rogue-dungeon-lab.core": {
       "version": "file:com.dntlr2000.rogue-dungeon-lab.core",

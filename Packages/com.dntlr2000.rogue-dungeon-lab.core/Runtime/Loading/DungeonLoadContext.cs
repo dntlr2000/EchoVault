@@ -9,6 +9,7 @@ namespace RogueDungeonLab
         public Transform Parent { get; private set; }
         public RogueDungeonSettings RuntimeSettings { get; set; }
         public RogueDungeonSettings ProceduralRecipeOverride { get; set; }
+        public IDungeonBlueprintPostprocessor BlueprintPostprocessorOverride { get; set; }
         public int? ExplicitSeed { get; set; }
         public int? RunSeed { get; set; }
         public Func<int> RandomSeedProvider { get; set; }

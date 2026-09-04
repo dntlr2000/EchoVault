@@ -15,7 +15,7 @@ MonoBehaviour:
   stageId: echo-vault-representative-v1
   sourceMode: 1
   buildMode: 1
-  recipe: {fileID: 0}
+  recipe: {fileID: 11400000, guid: 4e7f8109a8ddf4449901f128dc62b434, type: 2}
   savedBlueprint: {fileID: 11400000, guid: ddf6691147845e34a8f56fb44a3c92c4, type: 2}
   stageOverrides: {fileID: 11400000, guid: 69c1a83e7a937664fa5d2a8553948ef4, type: 2}
   seedPolicy: 2

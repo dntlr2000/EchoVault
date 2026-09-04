@@ -23,6 +23,9 @@ namespace RogueDungeonLab
         public const string OverridesRequireSavedBlueprint = "RDL-STAGE-014";
         public const string OverrideBaseMismatch = "RDL-STAGE-015";
         public const string BakeOverrideMismatch = "RDL-STAGE-016";
+        public const string InvalidBlueprintPostprocessor = "RDL-STAGE-017";
+        public const string PostprocessorRequiresProcedural = "RDL-STAGE-018";
+        public const string BlueprintPostprocessFailed = "RDL-STAGE-019";
     }
 
     public static class DungeonStageDefinitionValidator
@@ -71,6 +74,22 @@ namespace RogueDungeonLab
                     DungeonStageDefinitionValidationCodes.OverridesRequireSavedBlueprint,
                     DungeonValidationSeverity.Error,
                     "Stage Overrides are supported only with a SavedBlueprint source.");
+            }
+            if (definition.blueprintPostprocessor != null &&
+                definition.sourceMode != DungeonStageSourceMode.Procedural)
+            {
+                report.Add(
+                    DungeonStageDefinitionValidationCodes.PostprocessorRequiresProcedural,
+                    DungeonValidationSeverity.Error,
+                    "Blueprint postprocessors are supported only with a Procedural source.");
+            }
+            if (definition.blueprintPostprocessor != null &&
+                !(definition.blueprintPostprocessor is IDungeonBlueprintPostprocessor))
+            {
+                report.Add(
+                    DungeonStageDefinitionValidationCodes.InvalidBlueprintPostprocessor,
+                    DungeonValidationSeverity.Error,
+                    "Blueprint postprocessor must implement IDungeonBlueprintPostprocessor.");
             }
             if (definition.stageOverrides != null &&
                 definition.sourceMode == DungeonStageSourceMode.SavedBlueprint)
@@ -246,8 +265,13 @@ namespace RogueDungeonLab
                         DungeonBuiltInContentKeys.LegacyCatalogPlanningHash,
                         context.RequestId);
                 DungeonBlueprintGenerationResult generated = DungeonBlueprintGenerator.Generate(request);
-                blueprint = generated.Blueprint;
-                layout = generated.Layout;
+                blueprint = ApplyBlueprintPostprocessor(
+                    context,
+                    generated.Blueprint,
+                    seed,
+                    request.RecipeHash,
+                    request.catalogPlanningHash);
+                layout = DungeonBlueprintLayoutConverter.ToLayout(blueprint);
             }
             else
             {
@@ -301,6 +325,65 @@ namespace RogueDungeonLab
                 context.RunState,
                 context.RunStateMismatchPolicy,
                 context.RunStateMigrator);
+        }
+
+        // 절차 Blueprint 복사본에 선택된 후처리를 적용하고 생성 메타데이터 불변식과 새 hash를 확정합니다.
+        private static DungeonBlueprint ApplyBlueprintPostprocessor(
+            DungeonLoadContext context,
+            DungeonBlueprint generated,
+            int seed,
+            string recipeHash,
+            string catalogPlanningHash)
+        {
+            IDungeonBlueprintPostprocessor postprocessor = context.BlueprintPostprocessorOverride;
+            if (postprocessor == null && context.Definition.blueprintPostprocessor != null)
+                postprocessor = context.Definition.blueprintPostprocessor as IDungeonBlueprintPostprocessor;
+            if (postprocessor == null)
+                return generated;
+
+            DungeonBlueprint working = generated != null ? generated.DeepClone() : null;
+            DungeonBlueprint processed;
+            try
+            {
+                processed = postprocessor.Process(
+                    working,
+                    new DungeonBlueprintPostprocessContext(
+                        context.Definition.stageId,
+                        seed,
+                        context.Definition.generatorVersion,
+                        context.RequestId,
+                        recipeHash,
+                        catalogPlanningHash));
+            }
+            catch (Exception exception)
+            {
+                throw CreatePostprocessException("Blueprint postprocessor failed: " + exception.Message);
+            }
+
+            if (processed == null)
+                throw CreatePostprocessException("Blueprint postprocessor returned null.");
+            if (processed.seed != seed ||
+                processed.generatorVersion != context.Definition.generatorVersion ||
+                !string.Equals(processed.recipeHash, recipeHash ?? string.Empty, StringComparison.Ordinal) ||
+                !string.Equals(processed.catalogPlanningHash, catalogPlanningHash ?? string.Empty, StringComparison.Ordinal))
+            {
+                throw CreatePostprocessException("Blueprint postprocessor changed immutable generation metadata.");
+            }
+
+            processed.blueprintHash = string.Empty;
+            processed.RefreshHash();
+            return processed;
+        }
+
+        // 후처리 계약 위반을 안정적인 검증 코드가 포함된 로드 예외로 변환합니다.
+        private static DungeonStageLoadException CreatePostprocessException(string message)
+        {
+            DungeonValidationReport report = new DungeonValidationReport();
+            report.Add(
+                DungeonStageDefinitionValidationCodes.BlueprintPostprocessFailed,
+                DungeonValidationSeverity.Error,
+                message);
+            return new DungeonStageLoadException(message, report);
         }
 
         // 기존 settings 기반 facade가 StageDefinition 자산 없이 같은 Loader 구축 경로를 사용하게 합니다.

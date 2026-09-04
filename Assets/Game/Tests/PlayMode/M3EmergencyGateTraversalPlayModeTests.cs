@@ -179,6 +179,42 @@ namespace CodexRemix1.Game.Tests.PlayMode
                 ", isTrigger=" + trigger.isTrigger + ", active=" + trigger.enabled + ", failed=" + MissionDirector.Instance.HasFailed);
         }
 
+        // H-05 비상문 양쪽과 인접 통로에서 최종 카메라 시선이 실제 Walls 충돌체에 가려지지 않는지 검사합니다.
+        [UnityTest]
+        public IEnumerator EmergencyGateApproaches_KeepDroneSightlineClearOfWalls()
+        {
+            DungeonStageBootstrap bootstrap = Object.FindAnyObjectByType<DungeonStageBootstrap>();
+            PlayerDroneController player = Object.FindAnyObjectByType<PlayerDroneController>();
+            TopDownCameraController cameraController = Object.FindAnyObjectByType<TopDownCameraController>();
+            DungeonSpawnIdentity gateIdentity =
+                bootstrap.ContentBinder.FindByStableId(EchoVaultStageContract.EmergencyGateStableId);
+            Vector3 passageForward = gateIdentity.transform.forward;
+            Vector3 passageRight = gateIdentity.transform.right;
+            Vector3[] approachOffsets =
+            {
+                -passageForward * 1.8f,
+                passageForward * 1.8f,
+                -passageForward * 4.5f,
+                passageForward * 4.5f,
+                -passageForward * 1.8f + passageRight * 2.2f,
+                passageForward * 1.8f - passageRight * 2.2f
+            };
+
+            Assert.That(cameraController, Is.Not.Null);
+            foreach (Vector3 approachOffset in approachOffsets)
+            {
+                player.TeleportTo(gateIdentity.transform.position + approachOffset + Vector3.up * 0.2f);
+                Physics.SyncTransforms();
+                cameraController.SnapToTarget();
+                yield return null;
+                yield return null;
+                Assert.That(cameraController.IsEffectiveViewOccluded, Is.False,
+                    "Wall still occludes the drone at approach offset " + approachOffset +
+                    "; camera offset=" + cameraController.EffectiveOffset +
+                    ", blend=" + cameraController.OcclusionBlend);
+            }
+        }
+
         // 회전된 문 통로의 월드 축과 일치하는 실제 Gameplay 이동 키를 선택합니다.
         private static Key MovementKey(Vector3 direction)
         {

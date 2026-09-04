@@ -1,0 +1,21 @@
+{
+    "name": "AiCharacterKit.Core.Tests.EditMode",
+    "rootNamespace": "AiCharacterKit.Core.Tests",
+    "references": [
+        "AiCharacterKit.Core",
+        "AiCharacterKit.Speech",
+        "AiCharacterKit.Transcription",
+        "AiCharacterKit.Transport",
+        "AiCharacterKit.Unity",
+        "AiCharacterKit.Unity.Speech",
+        "AiCharacterKit.Editor",
+        "UnityEngine.UI"
+    ],
+    "optionalUnityReferences": [
+        "TestAssemblies"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": []
+}

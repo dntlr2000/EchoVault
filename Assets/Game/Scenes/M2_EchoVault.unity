@@ -397,6 +397,9 @@ MonoBehaviour:
   offset: {x: 0, y: 18, z: -14}
   positionSmoothTime: 0.12
   lookOffset: {x: 0, y: 0.5, z: 2}
+  visibilityProbeHeight: 1.1
+  wallClearance: 0.4
+  occlusionTransitionSpeed: 8
 --- !u!81 &1149504068
 AudioListener:
   m_ObjectHideFlags: 0
@@ -908,13 +911,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: CodexRemix1.Game.Runtime::CodexRemix1.Game.NoraPresentationDriver
   missionContextProfile: {fileID: 11400000, guid: c847b774892b1dd48920f518a7ee7de2, type: 2}
+  gameKnowledgeProfile: {fileID: 11400000, guid: a38b917672f34c447867ff15dfb1d2e5, type: 2}
   missionDirector: {fileID: 1444289952}
   player: {fileID: 657293991}
   conversation: {fileID: 1773222009}
   actionCoordinator: {fileID: 1773222010}
   conversationMode: 0
   panelOpen: 1
-  maxTranscriptEntries: 8
 --- !u!4 &1773222015
 Transform:
   m_ObjectHideFlags: 0

@@ -146,7 +146,11 @@ namespace CodexRemix1.Game
             float bottom = MissionUiLayout.Height - 68f;
             DrawPanelBackground(new Rect(18f, bottom, MissionUiLayout.Width - 36f, 50f));
             bool showHelp = session == null || session.Options.showControls;
-            string text = showHelp ? "WASD 이동  ·  마우스 조준 / 클릭 발사  ·  SPACE 대시  ·  Q 스캔  ·  E 상호작용  ·  T NORA" : "ECHO VAULT · 대표 임무";
+            DungeonStageBootstrap bootstrap = FindAnyObjectByType<DungeonStageBootstrap>();
+            string runLabel = bootstrap != null && bootstrap.IsRemixRun
+                ? "REMIX · TIER " + bootstrap.ActiveDifficultyTier
+                : "대표 임무";
+            string text = showHelp ? "WASD 이동  ·  마우스 조준 / 클릭 발사  ·  SPACE 대시  ·  Q 스캔  ·  E 상호작용  ·  T NORA" : "ECHO VAULT · " + runLabel;
             GUI.Label(new Rect(34f, bottom + 8f, MissionUiLayout.Width - 320f, 34f), text, bodyStyle);
             GUI.Label(new Rect(MissionUiLayout.Width - 264f, bottom + 12f, 80f, 24f), FormatTime(session != null ? session.RunSeconds : 0f), valueStyle);
             if (DrawButton(new Rect(MissionUiLayout.Width - 164f, bottom + 8f, 130f, 34f), "ESC · 메뉴")) session?.SetPaused(true);
@@ -160,21 +164,53 @@ namespace CodexRemix1.Game
             }
         }
 
-        // 탐지된 목표만 화면 가장자리 안에 표시해 NORA의 임시 강조 행동을 대체하지 않습니다.
+        // 탐지된 목표의 거리와 8방향을 화면 가장자리 안에 표시해 벽 밖 목표도 추적할 수 있게 합니다.
         private void DrawObjectiveMarker()
         {
             if (objective == null || !objective.HasVisibleMarker || GameSessionController.IsSimulationSuspended || Camera.main == null) return;
             Vector3 screen = Camera.main.WorldToScreenPoint(objective.TargetPosition + Vector3.up * 3.2f);
-            if (screen.z <= 0f) return;
-            float x = Mathf.Clamp(screen.x / MissionUiLayout.Scale - 85f, 24f, MissionUiLayout.Width - 194f);
-            float y = Mathf.Clamp((Screen.height - screen.y) / MissionUiLayout.Scale - 36f, 30f, MissionUiLayout.ObjectiveMarkerMaximumY);
+            Vector2 virtualPoint = new Vector2(
+                screen.x / MissionUiLayout.Scale,
+                (Screen.height - screen.y) / MissionUiLayout.Scale);
+            Vector2 center = new Vector2(MissionUiLayout.Width * 0.5f, MissionUiLayout.Height * 0.5f);
+            if (screen.z <= 0f)
+                virtualPoint = center - (virtualPoint - center);
+            Vector2 direction = virtualPoint - center;
+            float x = Mathf.Clamp(virtualPoint.x - 85f, 24f, MissionUiLayout.Width - 194f);
+            float y = Mathf.Clamp(virtualPoint.y - 36f, 30f, MissionUiLayout.ObjectiveMarkerMaximumY);
             if (x < 426f && y < 278f) y = 280f;
             NoraPresentationDriver nora = FindAnyObjectByType<NoraPresentationDriver>();
             if (nora != null && nora.IsPanelOpen && x + 170f > MissionUiLayout.Width - 500f && y < 432f) y = 434f;
             Rect marker = new Rect(x, y, 170f, 36f);
             DrawSolidRect(marker, PanelColor);
             DrawOutline(marker, BorderColor, 1f);
-            GUI.Label(Inset(marker, 3f), objective.Label + " · " + Mathf.CeilToInt(objective.Distance) + "m", smallStyle);
+            GUI.Label(
+                Inset(marker, 3f),
+                GetDirectionGlyph(direction) + "  " + objective.Label + " · " + Mathf.CeilToInt(objective.Distance) + "m",
+                smallStyle);
+        }
+
+        // 화면 중심에서 목표로 향하는 벡터를 읽기 쉬운 8방향 문자로 양자화합니다.
+        public static string GetDirectionGlyph(Vector2 direction)
+        {
+            if (direction.sqrMagnitude <= 0.0001f)
+                return "◎";
+
+            float angle = Mathf.Atan2(-direction.y, direction.x) * Mathf.Rad2Deg;
+            int sector = Mathf.RoundToInt(angle / 45f);
+            if (sector < 0)
+                sector += 8;
+            switch (sector % 8)
+            {
+                case 0: return "→";
+                case 1: return "↗";
+                case 2: return "↑";
+                case 3: return "↖";
+                case 4: return "←";
+                case 5: return "↙";
+                case 6: return "↓";
+                default: return "↘";
+            }
         }
 
         // 두 결과의 의미를 설명하고 각 버튼을 기존 최종 선택 API에 연결합니다.
@@ -252,10 +288,10 @@ namespace CodexRemix1.Game
                 ? "NORA가 시설 밖으로 전송되었습니다." : "에코 코어를 폐기해 위험을 차단했습니다.", centeredStyle, 42f);
             GameSessionController session = GameSessionController.Instance;
             if (session != null)
-                Label(panel, 136f, "작전 시간 " + FormatTime(session.RunSeconds) + "  ·  중계기 " + missionDirector.ActivatedRelayCount + "/2\n" +
+                Label(panel, 136f, "작전 시간 " + FormatTime(session.RunSeconds) + "  ·  중계기 " + missionDirector.ActivatedRelayCount + "/" + missionDirector.RequiredRelayCount + "\n" +
                     "펄스 " + session.ShotsFired + "회  ·  스캔 " + session.ScansUsed + "회  ·  대시 " + session.DashesUsed + "회", centeredStyle, 62f);
             if (DrawButton(new Rect(panel.x + 35f, panel.y + 232f, 250f, 44f), "같은 임무 다시 시작")) gameFlowController?.RestartMission();
-            if (DrawButton(new Rect(panel.x + 305f, panel.y + 232f, 250f, 44f), "메뉴 / 종료")) GameSessionController.Instance?.SetPaused(true);
+            if (DrawButton(new Rect(panel.x + 305f, panel.y + 232f, 250f, 44f), "다음 Remix Run")) gameFlowController?.StartNextRemixRun();
         }
 
         // 일시정지에서 재개·옵션·재시작·종료를 제공하고 파괴적 선택은 한 번 더 확인합니다.

@@ -1,7 +1,15 @@
 ﻿<Solution>
+  <Project Path="AiCharacterKit.Unity.csproj" />
   <Project Path="RogueDungeonLab.Runtime.csproj" />
+  <Project Path="AiCharacterKit.Transcription.csproj" />
+  <Project Path="AiCharacterKit.Core.Tests.EditMode.csproj" />
   <Project Path="CodexRemix1.Game.Runtime.csproj" />
+  <Project Path="AiCharacterKit.Editor.csproj" />
+  <Project Path="AiCharacterKit.Transport.csproj" />
+  <Project Path="AiCharacterKit.Unity.Speech.csproj" />
+  <Project Path="AiCharacterKit.Core.csproj" />
   <Project Path="CodexRemix1.Game.PlayModeTests.csproj" />
   <Project Path="CodexRemix1.Game.Editor.csproj" />
   <Project Path="CodexRemix1.Game.EditModeTests.csproj" />
+  <Project Path="AiCharacterKit.Speech.csproj" />
 </Solution>

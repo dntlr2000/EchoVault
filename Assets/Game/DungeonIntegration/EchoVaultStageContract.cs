@@ -6,6 +6,7 @@ namespace CodexRemix1.Game
     public static class EchoVaultStageContract
     {
         public const string StageId = "echo-vault-representative-v1";
+        public const string RemixStageId = "echo-vault-remix-v1";
         public const int Seed = 1124437154;
         public const int GeneratorVersion = 2;
         public const string SourceBlueprintHash = "b9bdb97495d4106c65166cfe3e2edab8531eff8f5c937957739aac7aca25240f";
@@ -46,6 +47,12 @@ namespace CodexRemix1.Game
         public static IReadOnlyDictionary<string, int> ExpectedContentCounts
         {
             get { return ExpectedCounts; }
+        }
+
+        // 대표와 Remix가 공통으로 지원하는 제품 Content Key인지 확인합니다.
+        public static bool IsSupportedContentKey(string contentKey)
+        {
+            return !string.IsNullOrEmpty(contentKey) && ExpectedCounts.ContainsKey(contentKey);
         }
 
         // LevelMaker 자체 입구·출구 marker를 제품 Content Key 검증에서 제외할지 확인합니다.
