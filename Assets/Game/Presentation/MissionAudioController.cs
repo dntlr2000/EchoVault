@@ -9,6 +9,7 @@ namespace CodexRemix1.Game
         private MissionPresentationProfile profile;
         private AudioSource exploration;
         private AudioSource alarm;
+        private AudioClip escapePulseClip;
         private AudioSource[] voices;
         private float[] voiceGains;
         private float[] voiceEndsAt;
@@ -40,6 +41,7 @@ namespace CodexRemix1.Game
         {
             if (profile != null) throw new InvalidOperationException("Audio pool is already configured.");
             profile = value != null ? value : throw new ArgumentNullException(nameof(value));
+            escapePulseClip = CreateEscapePulse();
             exploration = CreateSource("M5_Music_Exploration", false);
             alarm = CreateSource("M5_Music_Alarm", false);
             exploration.loop = alarm.loop = true;
@@ -76,6 +78,7 @@ namespace CodexRemix1.Game
         {
             if (MissionFeedback.Instance != null) MissionFeedback.Instance.Presented -= PlayCue;
             if (GameSessionController.Instance != null) GameSessionController.Instance.OptionsChanged -= ApplyOptions;
+            if (escapePulseClip != null) Destroy(escapePulseClip);
         }
 
         // 경보는 1.5초 교차 전환하고 엔딩에서는 음악 밀도를 낮춰 자막의 여운을 남깁니다.
@@ -86,8 +89,10 @@ namespace CodexRemix1.Game
             alarmBlend = Mathf.MoveTowards(alarmBlend, alert ? 1f : 0f, Time.deltaTime / 1.5f);
             endingBlend = Mathf.MoveTowards(endingBlend, mission != null && mission.Phase == MissionPhase.Completed ? 1f : 0f, Time.deltaTime / 3f);
             float music = options.masterVolume * options.musicVolume * 0.55f * Mathf.Lerp(1f, 0.45f, endingBlend);
-            exploration.volume = music * Mathf.Lerp(1f, 0.6f, alarmBlend);
-            alarm.volume = music * alarmBlend * 0.8f;
+            EscapeUrgency urgency = mission != null && mission.Escape != null ? mission.Escape.Snapshot.Urgency : EscapeUrgency.None;
+            float tension = urgency == EscapeUrgency.Critical ? 0.25f : urgency == EscapeUrgency.Warning ? 0.15f : 0f;
+            exploration.volume = music * Mathf.Lerp(1f, 0.6f - tension, alarmBlend);
+            alarm.volume = music * alarmBlend * (0.8f + tension);
             UpdateVoiceHeadroom();
         }
 
@@ -96,22 +101,46 @@ namespace CodexRemix1.Game
         {
             if (!IsReady) return;
             MissionPresentationProfile.CueSound sound = profile.FindSound(feedback.Cue);
-            if (sound == null || sound.clip == null) return;
+            bool escapeSignal = IsSynthesizedCue(feedback.Cue);
+            if (!escapeSignal && (sound == null || sound.clip == null)) return;
             int index = FindAvailableVoice();
             AudioSource voice = voices[index];
             voice.Stop();
-            voice.clip = sound.clip;
+            voice.clip = escapeSignal ? escapePulseClip : sound.clip;
+            voice.pitch = feedback.Cue == MissionCue.EscapeWarning ? 0.85f : 1f;
             bool isUi = feedback.Cue == MissionCue.UiConfirm || feedback.Cue == MissionCue.NoraMessage ||
                 feedback.Cue == MissionCue.ReleaseEnding || feedback.Cue == MissionCue.DestroyEnding || feedback.Cue == MissionCue.Failure;
-            voice.spatialBlend = isUi ? 0f : 1f;
+            voice.spatialBlend = isUi || escapeSignal ? 0f : 1f;
             voice.ignoreListenerPause = isUi;
             voice.transform.position = feedback.Position;
-            voiceGains[index] = Mathf.Clamp01(sound.gain);
-            voiceEndsAt[index] = Time.time + sound.clip.length;
+            voiceGains[index] = escapeSignal ? 0.55f * Mathf.Clamp(feedback.Strength, 0.25f, 1f) : Mathf.Clamp01(sound.gain);
+            voiceEndsAt[index] = Time.time + voice.clip.length / voice.pitch;
             voice.volume = 0f;
             voice.Play();
             UpdateVoiceHeadroom();
             CueCount++;
+        }
+
+        // 저작 음원과 런타임 합성 신호를 제작 도구·회귀 테스트에서도 같은 기준으로 구분합니다.
+        public static bool IsSynthesizedCue(MissionCue cue)
+        {
+            return cue == MissionCue.EscapeWarning || cue == MissionCue.EscapeTick;
+        }
+
+        // 짧고 클릭 없는 시설 경고음을 합성합니다. 반환 클립의 수명은 호출자가 소유합니다.
+        public static AudioClip CreateEscapePulse()
+        {
+            const int sampleRate = 24000;
+            var samples = new float[5280];
+            for (int i = 0; i < samples.Length; i++)
+            {
+                float t = (float)i / sampleRate;
+                float envelope = Mathf.Min(1f, t / 0.015f) * Mathf.Min(1f, (0.22f - t) / 0.045f);
+                samples[i] = Mathf.Sin(2f * Mathf.PI * 880f * t) * envelope * 0.55f;
+            }
+            AudioClip clip = AudioClip.Create("M9_FacilityPulse", samples.Length, 1, sampleRate, false);
+            clip.SetData(samples, 0);
+            return clip;
         }
 
         // 빈 효과음 음원을 우선 사용하고 풀이 가득 찬 경우 순환 교체해 할당량을 지킵니다.

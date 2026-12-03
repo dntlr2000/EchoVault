@@ -44,6 +44,7 @@ namespace CodexRemix1.Game
         public static float Scale => Mathf.Clamp(Mathf.Min(Screen.width / 1280f, Screen.height / 720f), 0.4f, 1.5f);
         public static float Width => Screen.width / Scale;
         public static float Height => Screen.height / Scale;
+        public static Rect EscapeStatus => new Rect(434f, 18f, Mathf.Max(250f, Width - 948f), 106f);
         // 일시 알림과 상호작용 안내가 동시에 떠도 서로 가리지 않는 공통 영역입니다.
         public static Rect FeedbackBanner => new Rect((Width - 500f) * 0.5f, Height - 184f, 500f, 48f);
         public static Rect InteractionPrompt => new Rect((Width - 360f) * 0.5f, Height - 122f, 360f, 40f);

@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4b2d2e557280cd645a98dd187a65496b, type: 3}
   m_Name: NoraGameKnowledgeProfile
   m_EditorClassIdentifier: CodexRemix1.Game.Runtime::CodexRemix1.Game.NoraGameKnowledgeProfile
+  escape: "코어 회수 시 봉쇄 타이머 시작(대표 90초, Remix는 닫힌 문 복귀 거리로 산정). 청록 탈출 경로는 자동 안내다. 0초는 체력 무관 즉시 실패·동일 임무 재시작. 추출 후 최종 선택은 무제한. 통신 중 시간 진행, 메뉴·포커스 정지는 중단. 추가 증원은 없다."
   controls: "WASD \uC774\uB3D9, \uB9C8\uC6B0\uC2A4 \uC870\uC900, \uC67C\uCABD \uB9C8\uC6B0\uC2A4
     \uBC84\uD2BC \uD384\uC2A4 \uACF5\uACA9, Space \uB300\uC2DC, Q \uC2A4\uCE94, E
     \uC0C1\uD638\uC791\uC6A9, T NORA \uD1B5\uC2E0, Esc \uC77C\uC2DC\uC815\uC9C0."

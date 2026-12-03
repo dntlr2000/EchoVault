@@ -24,6 +24,7 @@ namespace CodexRemix1.Game
         private MissionEndingDirector ending;
         private MissionObjectivePresenter objective;
         private GUIStyle titleStyle;
+        private GUIStyle escapeTimerStyle;
         private GUIStyle bodyStyle;
         private GUIStyle centeredStyle;
         private GUIStyle smallStyle;
@@ -66,6 +67,7 @@ namespace CodexRemix1.Game
             try
             {
                 DrawStatusPanel();
+                DrawEscapeStatus();
                 DrawControlsAndPrompt();
                 DrawObjectiveMarker();
                 GameSessionController session = GameSessionController.Instance;
@@ -100,7 +102,35 @@ namespace CodexRemix1.Game
         {
             if (GameSessionController.IsSimulationSuspended) return true;
             Vector2 point = new Vector2(screenPosition.x, Screen.height - screenPosition.y) / MissionUiLayout.Scale;
-            return StatusRect.Contains(point) || new Rect(18f, MissionUiLayout.Height - 68f, MissionUiLayout.Width - 36f, 50f).Contains(point);
+            bool escapeActive = MissionDirector.Instance != null && MissionDirector.Instance.Escape != null && MissionDirector.Instance.Escape.IsActive;
+            return StatusRect.Contains(point) || (escapeActive && MissionUiLayout.EscapeStatus.Contains(point)) ||
+                new Rect(18f, MissionUiLayout.Height - 68f, MissionUiLayout.Width - 36f, 50f).Contains(point);
+        }
+
+        // 전용 영역의 카운트다운과 절제된 최종 경고를 표시하며 기존 상태 막대는 어둡게 하지 않습니다.
+        private void DrawEscapeStatus()
+        {
+            MissionEscapeController escape = missionDirector != null ? missionDirector.Escape : null;
+            if (escape == null || !escape.IsActive) return;
+            MissionEscapeSnapshot state = escape.Snapshot;
+            Rect rect = MissionUiLayout.EscapeStatus;
+            Color accent = state.Urgency == EscapeUrgency.Critical ? DangerColor :
+                state.Urgency == EscapeUrgency.Warning ? new Color(1f, 0.8f, 0.2f) : BorderColor;
+            DrawPanelBackground(rect); DrawOutline(rect, accent, 2f);
+            GUI.Label(new Rect(rect.x + 14f, rect.y + 8f, rect.width - 28f, 24f), "시설 봉쇄까지", bodyStyle);
+            escapeTimerStyle.normal.textColor = accent;
+            GUI.Label(new Rect(rect.x + 14f, rect.y + 30f, rect.width - 28f, 43f),
+                FormatTime(Mathf.Ceil(state.RemainingSeconds)), escapeTimerStyle);
+            string status = state.Urgency == EscapeUrgency.Critical ? "최종 경고 · 즉시 추출" :
+                state.Urgency == EscapeUrgency.Warning ? "봉쇄 임박 · 복귀 서두르기" : "청록 경로를 따라 입구로 복귀";
+            GUI.Label(new Rect(rect.x + 14f, rect.y + 74f, rect.width - 28f, 24f),
+                state.RouteValid ? status : "경로 재계산 중 · 출구 방향 확인", smallStyle);
+            GameSessionController session = GameSessionController.Instance;
+            if (state.Urgency != EscapeUrgency.Critical || session == null || session.IsPaused) return;
+            PresentationOptions options = session.Options;
+            float pulse = options.reduceFlashes ? 0.12f : 0.1f + 0.07f * (0.5f + 0.5f * Mathf.Sin(Time.time * 3f));
+            Color edge = new Color(1f, 0.15f, 0.05f, pulse * options.effectIntensity);
+            DrawOutline(new Rect(0f, 0f, MissionUiLayout.Width, MissionUiLayout.Height), edge, 7f);
         }
 
         // 현재 단계·실제 체력·과열 잠금·대시·스캔을 밝은 막대와 수치로 함께 표시합니다.
@@ -179,6 +209,7 @@ namespace CodexRemix1.Game
             float x = Mathf.Clamp(virtualPoint.x - 85f, 24f, MissionUiLayout.Width - 194f);
             float y = Mathf.Clamp(virtualPoint.y - 36f, 30f, MissionUiLayout.ObjectiveMarkerMaximumY);
             if (x < 426f && y < 278f) y = 280f;
+            if (objective.IsEscapeRoute && new Rect(x, y, 170f, 36f).Overlaps(MissionUiLayout.EscapeStatus)) y = 134f;
             NoraPresentationDriver nora = FindAnyObjectByType<NoraPresentationDriver>();
             if (nora != null && nora.IsPanelOpen && x + 170f > MissionUiLayout.Width - 500f && y < 432f) y = 434f;
             Rect marker = new Rect(x, y, 170f, 36f);
@@ -186,7 +217,8 @@ namespace CodexRemix1.Game
             DrawOutline(marker, BorderColor, 1f);
             GUI.Label(
                 Inset(marker, 3f),
-                GetDirectionGlyph(direction) + "  " + objective.Label + " · " + Mathf.CeilToInt(objective.Distance) + "m",
+                GetDirectionGlyph(direction) + "  " + (objective.IsEscapeRoute ? "탈출 경로" : objective.Label) + " · " +
+                    (objective.IsEscapeRoute && !missionDirector.Escape.HasValidRoute ? "확인 중" : Mathf.CeilToInt(objective.Distance) + "m"),
                 smallStyle);
         }
 
@@ -272,8 +304,10 @@ namespace CodexRemix1.Game
         {
             Rect panel = CenteredPanel(550f, 250f);
             DrawPanelBackground(panel);
-            Label(panel, 26f, "드론 신호 소실", centeredStyle, 40f);
-            Label(panel, 80f, "기체가 파괴되었습니다.\n스캔으로 위협을 확인하고 대시로 레이저를 통과해 보세요.", centeredStyle, 70f);
+            bool timeout = missionDirector.FailureReason == MissionFailureReason.EscapeTimeout;
+            Label(panel, 26f, timeout ? "시설 봉쇄 — 추출 연결 차단" : "드론 신호 소실", centeredStyle, 40f);
+            Label(panel, 80f, timeout ? "제한 시간 안에 추출 구역에 도달하지 못했습니다.\n같은 임무를 처음부터 다시 시작할 수 있습니다." :
+                "기체가 파괴되었습니다.\n스캔으로 위협을 확인하고 대시로 레이저를 통과해 보세요.", centeredStyle, 70f);
             if (DrawButton(new Rect(panel.x + 40f, panel.y + 172f, 230f, 44f), "임무 재시작")) gameFlowController?.RestartMission();
             if (DrawButton(new Rect(panel.x + 286f, panel.y + 172f, 224f, 44f), "옵션 / 조작 안내")) GameSessionController.Instance?.SetOptionsOpen(true);
         }
@@ -385,6 +419,9 @@ namespace CodexRemix1.Game
                 case MissionCue.GateOpen: banner = "비상문 개방 · 가까운 단축 통로를 사용할 수 있습니다"; break;
                 case MissionCue.CacheRecovered: banner = "선택 데이터 캐시 복구 · NORA의 기록을 확인하세요"; break;
                 case MissionCue.Repair: banner = "응급 수리 완료 · 이번 임무의 수리 기회를 사용했습니다"; break;
+                case MissionCue.EscapeWarning: banner = feedback.Strength >= (float)EscapeUrgency.Critical
+                    ? "시설 시스템: 봉쇄 임박 · 즉시 추출하세요"
+                    : "시설 시스템: 절반 경과 · 복귀를 서두르세요"; break;
                 default: return;
             }
             bannerDeadline = Time.time + 3.5f;
@@ -481,6 +518,7 @@ namespace CodexRemix1.Game
             if (titleStyle != null) return;
             titleStyle = new GUIStyle(GUI.skin.label) { fontSize = 18, fontStyle = FontStyle.Bold };
             titleStyle.normal.textColor = new Color(0.48f, 0.92f, 1f);
+            escapeTimerStyle = new GUIStyle(titleStyle) { fontSize = 28, wordWrap = false };
             bodyStyle = new GUIStyle(GUI.skin.label) { fontSize = 14, wordWrap = true };
             bodyStyle.normal.textColor = new Color(0.94f, 0.98f, 1f);
             smallStyle = new GUIStyle(bodyStyle) { fontSize = 12, alignment = TextAnchor.MiddleCenter };

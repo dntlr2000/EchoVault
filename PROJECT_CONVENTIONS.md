@@ -206,8 +206,21 @@ PanelSettings만 조정하며 원본 설정 자산을 덮어쓰지 않는다. �
   C: 중복 출력 문제와 후속 실행 제한은 `NORA_M3_OFFLINE_MODE.md`의 출력 경로 주의를 따른다.
 - `INSTRUMENTED_STANDALONE`의 E: Player 로그 지원을 확인한 경우 해당 모드를 사용할 수 있다.
   Editor 배치 UI 테스트의 실패는 실제 Player의 대응 시나리오 통과와 별도로 기록하고 숨기거나 skip으로 바꾸지 않는다.
-- 검증 루트는 `E:/CodexValidation`, 임시 루트와 `TEMP`/`TMP`는 `E:/CodexTemp`다. 실행 종료 뒤 소유권과
-  경로를 검증한 이번 작업의 복제 프로젝트·Player build·캐시만 정리하고, 원본 소스·로그·결과·캡처·rollback은 보존한다.
+- 검증 루트는 `E:/CodexValidation`, 임시 루트와 `TEMP`/`TMP`는 `E:/CodexTemp`다. C:에 검증 복제본·빌드·캐시·로그를 만들지 않는다.
+- 작업 종료 시 **이번 작업이 소유한** 복제 프로젝트·Player build·Library/Intermediate·임시 컴파일·중간 산출물을 제거한다.
+  삭제 전 절대 경로·소유권·실행 중 프로세스/참조가 없음을 확인하며 루트나 다른 작업 폴더를 재귀 정리하지 않는다.
+- 원본 판정 JSON, 필수 Editor/Player 로그·XML, 선별 캡처와 재현에 필요한 시나리오/영수증을 먼저 보존한다.
+  실패 시도도 최종 성공과 구분해 남기며, 제거 경로·바이트 수·보존 파일·판정 해시를 정리 영수증에 기록한다.
+- 원본 소스·저작 자산·기존 배포물·사용자 파일·rollback 자료는 임시 산출물로 취급하지 않는다. skill 원본 판정은 수정하지 않는다.
+- 지정 Player skill이 다른 Unity 프로세스 실행을 거부하면 Editor 테스트와 순차 실행한다. Windows PowerShell 호스트 등
+  검증기의 실행 전제를 따르며, 실행 환경 차단을 다른 모드의 성공으로 덮어쓰지 않는다.
+
+### M9 탈출 상태 계약
+
+`MissionEscapeController`만 제한 시간·경보 단계를 소유한다. UI·음향·NORA·검증기는 같은 읽기 전용 snapshot을 쓴다.
+실제 바닥 경로로 예산을 계산하고 문 완전 개방 뒤 안내만 단축한다. 시간 초과는 기체 파괴와 별도 원인이며 체력을 변경하지 않는다.
+NORA의 연속 시간·거리 값은 요청 당시 관찰이지 응답 폐기용 권한 해시가 아니다. 종료/실패/Stage 상태 변경은 계속 검사한다.
+설계값·검증·수동 승인은 [M9_ESCAPE_PRESSURE.md](M9_ESCAPE_PRESSURE.md)를 따른다.
 
 ## 9. 규칙 변경 절차
 

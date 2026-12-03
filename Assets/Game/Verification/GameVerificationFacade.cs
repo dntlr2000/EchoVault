@@ -24,6 +24,15 @@ namespace CodexRemix1.Game
         public MissionFinalChoice choice;
         public int relays;
         public bool failed;
+        public string failureReason;
+        public bool escapePrepared;
+        public bool escapeActive;
+        public float escapeTotalSeconds;
+        public float escapeRemainingSeconds;
+        public string escapeUrgency;
+        public bool escapeRouteValid;
+        public float escapeRouteDistanceMeters;
+        public int escapeRenderedSegments;
         public bool paused;
         public string environment;
         public int effectCapacity;
@@ -91,6 +100,14 @@ namespace CodexRemix1.Game
                 endingPlaying = Ending.IsPlaying, endingSeconds = Ending.Elapsed,
                 width = Screen.width, height = Screen.height, uiScale = MissionUiLayout.Scale
             };
+            MissionEscapeSnapshot escape = mission.Escape != null ? mission.Escape.Snapshot : default;
+            snapshot.failureReason = mission.FailureReason.ToString();
+            snapshot.escapePrepared = escape.Prepared; snapshot.escapeActive = escape.Active;
+            snapshot.escapeTotalSeconds = escape.TotalSeconds; snapshot.escapeRemainingSeconds = escape.RemainingSeconds;
+            snapshot.escapeUrgency = escape.Urgency.ToString(); snapshot.escapeRouteValid = escape.RouteValid;
+            snapshot.escapeRouteDistanceMeters = escape.RouteDistanceMeters;
+            EscapeRoutePresenter routePresenter = GetComponent<EscapeRoutePresenter>();
+            snapshot.escapeRenderedSegments = routePresenter != null && routePresenter.IsVisible ? routePresenter.RenderedSegmentCount : 0;
             Require(snapshot.stableIds.Distinct(StringComparer.Ordinal).Count() == snapshot.stableIds.Length, "Duplicate live Stable ID.");
             return snapshot;
         }

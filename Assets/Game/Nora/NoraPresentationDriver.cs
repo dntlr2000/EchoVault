@@ -303,7 +303,9 @@ namespace CodexRemix1.Game
             DrawQuickCommands(panel);
             GUI.Label(
                 new Rect(panel.x + 18f, panel.y + 374f, width - 36f, 20f),
-                "입력칸 클릭: 편집 · ENTER 전송 · ESC 편집 종료 · T 통신",
+                missionDirector != null && missionDirector.Phase == MissionPhase.AlarmEscape
+                    ? "통신 중에도 탈출 시간 진행 · ENTER 전송 · ESC 편집 종료"
+                    : "입력칸 클릭: 편집 · ENTER 전송 · ESC 편집 종료 · T 통신",
                 smallStyle);
         }
 

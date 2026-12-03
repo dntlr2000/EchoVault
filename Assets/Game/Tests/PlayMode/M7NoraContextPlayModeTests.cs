@@ -68,7 +68,9 @@ namespace CodexRemix1.Game.Tests.PlayMode
             Assert.That(snapshot.voiceInputEnabled, Is.False);
             Assert.That(snapshot.voiceOutputEnabled, Is.False);
             Assert.That(grounding.Revision, Does.StartWith("ctx-"));
-            Assert.That(grounding.Facts.Count, Is.EqualTo(29));
+            Assert.That(grounding.Facts.Count, Is.EqualTo(31));
+            Assert.That(grounding.Facts.Any(fact => fact.FactId == "escape_status"), Is.True);
+            Assert.That(grounding.Facts.Any(fact => fact.FactId == "escape_lockdown"), Is.True);
             Assert.That(omittedIds, Is.Empty);
             Assert.That(grounding.Background, Does.Contain("생존 오퍼레이터 AI"));
             Assert.That(grounding.BehavioralRules, Has.Some.Contains("observation"));

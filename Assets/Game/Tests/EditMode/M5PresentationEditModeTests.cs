@@ -16,9 +16,11 @@ namespace CodexRemix1.Game.Tests.EditMode
             Assert.That(profile.effectPoolSize, Is.EqualTo(32));
             Assert.That(profile.voicePoolSize, Is.EqualTo(16));
             Assert.That(profile.endingDuration, Is.EqualTo(24f));
-            Assert.That(profile.sounds.Length, Is.EqualTo(Enum.GetValues(typeof(MissionCue)).Length));
+            MissionCue[] authoredCues = ((MissionCue[])Enum.GetValues(typeof(MissionCue)))
+                .Where(cue => !MissionAudioController.IsSynthesizedCue(cue)).ToArray();
+            Assert.That(profile.sounds.Length, Is.EqualTo(authoredCues.Length));
             Assert.That(profile.sounds.Select(sound => sound.cue).Distinct().Count(), Is.EqualTo(profile.sounds.Length));
-            foreach (MissionCue cue in Enum.GetValues(typeof(MissionCue)))
+            foreach (MissionCue cue in authoredCues)
             {
                 MissionPresentationProfile.CueSound sound = profile.FindSound(cue);
                 Assert.That(sound, Is.Not.Null, cue.ToString());

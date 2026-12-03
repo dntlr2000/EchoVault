@@ -138,7 +138,8 @@ namespace CodexRemix1.Game.Editor
                 new LoreEntry("turret_tactics", "보안 포탑은 시야 안에서 조준선을 예고한 뒤 공격한다. 조준선에서 벗어나거나 펄스로 경직시켜 대응한다.", 86),
                 new LoreEntry("orb_tactics", "순찰 오브는 가까이 오면 추적해 근접 공격한다. 거리를 벌리고 펄스로 파괴한다.", 84),
                 new LoreEntry("power_cell_tactics", "전력 셀은 파괴될 때 주변 대상에게 폭발 피해를 준다.", 80),
-                new LoreEntry("objective_marker", "목표 위치 표시는 남은 중계기의 거리와 화면 가장자리 8방향 표식을 잠시 공개한다. 벽을 관통하는 바닥 경로선은 제공하지 않는다.", 90),
+                new LoreEntry("objective_marker", "중계기 목표 위치 표시는 거리와 화면 가장자리 8방향 표식을 잠시 공개한다. 코어 회수 후 탈출에서는 청록색 통로 경로와 출구 표식을 자동 표시한다. 닫힌 비상문을 우회하며 완전히 열린 뒤에는 단축 경로를 반영한다.", 90),
+                new LoreEntry("escape_lockdown", NoraGameKnowledgeProfile.EscapeRules, 100),
                 new LoreEntry("emergency_gate", "비상문 우회는 코어 회수 후 경보 탈출 중 가까운 선택 통로 문을 임무당 한 번 여는 제한 행동이다.", 90),
                 new LoreEntry("absent_systems", "이 게임에는 장비 장착, 총기 교체, 탄약, 인벤토리, 엄폐 명령, 점프가 없다. 벽은 통과할 수 없다.", 100),
                 new LoreEntry("runtime_authority", "현재 체력, 능력 준비, Mission Phase, 중계기 진행, 다음 목표, 문과 코어 상태, 런 정보는 매 요청의 observation이 유일한 최신 근거다.", 100)

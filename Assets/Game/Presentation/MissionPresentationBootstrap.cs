@@ -17,6 +17,7 @@ namespace CodexRemix1.Game
             gameObject.AddComponent<MissionAudioController>().Configure(Profile);
             gameObject.AddComponent<MissionEndingDirector>().Configure(Profile.endingDuration);
             gameObject.AddComponent<MissionObjectivePresenter>();
+            gameObject.AddComponent<EscapeRoutePresenter>();
             gameObject.AddComponent<GameVerificationFacade>();
         }
     }

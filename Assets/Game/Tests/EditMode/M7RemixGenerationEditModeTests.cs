@@ -108,6 +108,41 @@ namespace CodexRemix1.Game.Tests.EditMode
             }
         }
 
+        // Tier별 10개 고정 런을 실제로 두 번 생성해 닫힌 문 경로와 탈출 시간의 결정성을 검사합니다.
+        [TestCase(0)]
+        [TestCase(1)]
+        [TestCase(2)]
+        public void M9_TenRunsPerTier_ReproduceClosedGateRouteAndBudget(int tier)
+        {
+            for (int run = 0; run < 10; run++)
+            {
+                DungeonStageInstance first = LoadFirstValid(tier, run, out RuntimeFixture firstFixture);
+                RuntimeFixture secondFixture = null;
+                try
+                {
+                    DungeonStageInstance second = Load(tier, first.ActiveSeed, out secondFixture);
+                    var routes = new EscapeRouteService(first.Blueprint);
+                    var repeated = new EscapeRouteService(second.Blueprint);
+                    var blocked = new HashSet<Vector2Int>(routes.GateCells.Values);
+                    var path = new List<Vector2Int>();
+                    var again = new List<Vector2Int>();
+                    Assert.That(routes.TryFindPath(routes.CoreCell, blocked, path), Is.True);
+                    Assert.That(repeated.TryFindPath(repeated.CoreCell, blocked, again), Is.True);
+                    CollectionAssert.AreEqual(path, again);
+                    Assert.That(path.All(cell => !blocked.Contains(cell)), Is.True);
+                    for (int index = 1; index < path.Count; index++)
+                        Assert.That(Mathf.Abs(path[index].x - path[index - 1].x) +
+                            Mathf.Abs(path[index].y - path[index - 1].y), Is.EqualTo(1));
+                    float duration = EscapeCountdown.CalculateDuration(routes.BaselineDistanceMeters, 6f);
+                    Assert.That(duration, Is.EqualTo(EscapeCountdown.CalculateDuration(repeated.BaselineDistanceMeters, 6f)));
+                    Assert.That(duration, Is.GreaterThanOrEqualTo(45f));
+                    TestContext.WriteLine("M9 tier=" + tier + " run=" + run + " seed=" + first.ActiveSeed +
+                        " meters=" + routes.BaselineDistanceMeters + " seconds=" + duration);
+                }
+                finally { secondFixture?.Dispose(); firstFixture.Dispose(); }
+            }
+        }
+
         // 고정 기준 seed에서 한 Tier의 첫 유효 후보를 실제 RuntimeBuild로 찾습니다.
         private static DungeonStageInstance LoadFirstValid(
             int tier,

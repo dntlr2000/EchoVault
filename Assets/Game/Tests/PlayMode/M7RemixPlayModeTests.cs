@@ -90,6 +90,29 @@ namespace CodexRemix1.Game.Tests.PlayMode
             CollectionAssert.AreEqual(decorationIds, CollectDecorationIds(restarted));
         }
 
+        // Remix 시간 초과 뒤 실제 재시작도 동일 seed·난이도·시간 예산을 보존합니다.
+        [UnityTest]
+        public IEnumerator M9_TimeoutRestart_PreservesRemixSeedAndResetsEscape()
+        {
+            var stage = Object.FindAnyObjectByType<DungeonStageBootstrap>();
+            var mission = MissionDirector.Instance;
+            var before = stage.ActiveRunDescriptor.DeepClone();
+            float budget = mission.Escape.Snapshot.TotalSeconds;
+            Assert.That(mission.Escape.IsPrepared, Is.True);
+            Assert.That(budget, Is.GreaterThanOrEqualTo(45f));
+            Assert.That(mission.FailMission(MissionFailureReason.EscapeTimeout), Is.True);
+            Object.FindAnyObjectByType<GameFlowController>().RestartMission();
+            yield return null;
+            yield return WaitForReadyBootstrap();
+            var restarted = Object.FindAnyObjectByType<DungeonStageBootstrap>();
+            Assert.That(restarted.ActiveRunDescriptor.seed, Is.EqualTo(before.seed));
+            Assert.That(restarted.ActiveRunDescriptor.tier, Is.EqualTo(before.tier));
+            Assert.That(restarted.CurrentStage.FinalBlueprintHash, Is.EqualTo(before.finalBlueprintHash));
+            Assert.That(MissionDirector.Instance.Escape.Snapshot.TotalSeconds, Is.EqualTo(budget));
+            Assert.That(MissionDirector.Instance.Escape.IsActive, Is.False);
+            Assert.That(MissionDirector.Instance.FailureReason, Is.EqualTo(MissionFailureReason.None));
+        }
+
         // 연속 클리어가 runIndex와 Tier를 올리고 마지막 Tier에서 상한을 유지하는지 검사합니다.
         [UnityTest]
         public IEnumerator ConsecutiveClears_AdvanceDifficultyAndRespectTierCap()

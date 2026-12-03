@@ -13,7 +13,17 @@ namespace CodexRemix1.Game
 
         public bool IsAcquired { get { return acquired; } }
         public Transform VisualRoot { get { return visualRoot; } }
-        public string InteractionPrompt { get { return acquired ? "에코 코어 회수 완료" : "E: 에코 코어 회수"; } }
+        public string InteractionPrompt
+        {
+            get
+            {
+                if (acquired) return "에코 코어 회수 완료";
+                MissionEscapeController escape = missionDirector != null ? missionDirector.Escape : null;
+                return escape != null && escape.IsPrepared
+                    ? "E: 코어 회수 · " + Mathf.CeilToInt(escape.Snapshot.TotalSeconds) + "초 뒤 봉쇄"
+                    : "E: 에코 코어 회수";
+            }
+        }
 
         // 미션 참조와 회전시킬 시각 루트를 찾습니다.
         private void Awake()
@@ -46,7 +56,7 @@ namespace CodexRemix1.Game
         {
             return !acquired && missionDirector != null &&
                    missionDirector.Phase == MissionPhase.VaultUnlocked &&
-                   !missionDirector.HasFailed;
+                   !missionDirector.HasFailed && (missionDirector.Escape == null || missionDirector.Escape.CanAcquireCore());
         }
 
         // 유효한 상호작용 요청으로 코어 회수를 시도합니다.

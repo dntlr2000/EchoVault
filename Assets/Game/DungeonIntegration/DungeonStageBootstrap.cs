@@ -125,6 +125,7 @@ namespace CodexRemix1.Game
         // 테스트와 재시작 흐름이 동일한 Saved Baked Stage를 다시 로드하게 합니다.
         public void ReloadStage()
         {
+            FindAnyObjectByType<MissionEscapeController>()?.ClearStage();
             IsReady = false;
             FailureMessage = string.Empty;
             currentStage = null;
@@ -171,6 +172,9 @@ namespace CodexRemix1.Game
                 currentStage = stageInstance;
                 ApplyRuntimeStagePresentation();
                 PlacePlayerAtEntrance();
+                MissionEscapeController escape = FindAnyObjectByType<MissionEscapeController>();
+                if (escape == null) throw new InvalidOperationException("M9 escape authority is missing.");
+                escape.Prepare(stageInstance, player);
                 IsReady = true;
                 FailureMessage = string.Empty;
                 if (IsRemixRun)

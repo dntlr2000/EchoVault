@@ -14,7 +14,8 @@ namespace CodexRemix1.Game
         {
             get
             {
-                return missionDirector != null && missionDirector.Phase == MissionPhase.AlarmEscape;
+                return missionDirector != null && !missionDirector.HasFailed && missionDirector.Phase == MissionPhase.AlarmEscape &&
+                    (missionDirector.Escape == null || !missionDirector.Escape.IsPrepared || missionDirector.Escape.Snapshot.RemainingSeconds > 0f);
             }
         }
 

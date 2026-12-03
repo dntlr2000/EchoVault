@@ -22,6 +22,15 @@ namespace CodexRemix1.Game
         public bool scanReady;
         public string missionPhase = string.Empty;
         public bool missionFailed;
+        public string failureReason = string.Empty;
+        public bool escapePrepared;
+        public bool escapeActive;
+        public float escapeTotalSeconds;
+        public float escapeRemainingSeconds;
+        public string escapeUrgency = string.Empty;
+        public bool escapeRouteValid;
+        public float escapeRouteDistanceMeters;
+        public bool nextObjectiveDistanceIsRoute;
         public int relaysRestored;
         public int relaysRequired;
         public string nextObjective = string.Empty;
@@ -51,8 +60,29 @@ namespace CodexRemix1.Game
             CaptureMissionState(snapshot, mission, player);
             CaptureWorldState(snapshot, player);
             CaptureRunState(snapshot, bootstrap);
+            CaptureEscapeState(snapshot, mission);
             snapshot.snapshotId = ComputeSnapshotId(snapshot);
             return snapshot;
+        }
+
+        // 매 요청 직전 탈출 권한에서 관찰 시간을 읽고 활성 경로의 거리를 목표 거리와 일치시킵니다.
+        private static void CaptureEscapeState(NoraGameContextSnapshot snapshot, MissionDirector mission)
+        {
+            snapshot.failureReason = mission != null ? mission.FailureReason.ToString() : "None";
+            if (mission == null || mission.Escape == null) return;
+            MissionEscapeSnapshot escape = mission.Escape.Snapshot;
+            snapshot.escapePrepared = escape.Prepared;
+            snapshot.escapeActive = escape.Active;
+            snapshot.escapeTotalSeconds = escape.TotalSeconds;
+            snapshot.escapeRemainingSeconds = Mathf.Ceil(escape.RemainingSeconds);
+            snapshot.escapeUrgency = escape.Urgency.ToString();
+            snapshot.escapeRouteValid = escape.RouteValid;
+            snapshot.escapeRouteDistanceMeters = RoundOneDecimal(escape.RouteDistanceMeters);
+            if (escape.Active && escape.RouteValid)
+            {
+                snapshot.nextObjectiveDistanceIsRoute = true;
+                snapshot.nextObjectiveDistanceMeters = snapshot.escapeRouteDistanceMeters;
+            }
         }
 
         // 드론 체력, 무기 열과 대시·스캔 준비 상태를 읽습니다.
@@ -232,6 +262,9 @@ namespace CodexRemix1.Game
                 .Append(snapshot.scanReady).Append('|')
                 .Append(snapshot.missionPhase).Append('|')
                 .Append(snapshot.missionFailed).Append('|')
+                .Append(snapshot.failureReason).Append('|')
+                .Append(snapshot.escapePrepared).Append('|')
+                .Append(snapshot.escapeActive).Append('|')
                 .Append(snapshot.relaysRestored).Append('|')
                 .Append(snapshot.relaysRequired).Append('|')
                 .Append(snapshot.nextObjectiveStableId).Append('|')

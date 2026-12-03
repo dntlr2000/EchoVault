@@ -120,7 +120,8 @@ namespace CodexRemix1.Game.Tests.EditMode
             NpcLoreProfile lore = AssetDatabase.LoadAssetAtPath<NpcLoreProfile>(LoreProfilePath);
             Assert.That(lore, Is.Not.Null);
             Assert.That(lore.TryCreateFacts(out var loreFacts, out string loreError), Is.True, loreError);
-            Assert.That(loreFacts.Count, Is.EqualTo(17));
+            Assert.That(loreFacts.Count, Is.EqualTo(18));
+            Assert.That(loreFacts.Any(fact => fact.FactId == "escape_lockdown"), Is.True);
             Assert.That(loreFacts.Any(fact =>
                 fact.FactId == "absent_systems" && fact.Statement.Contains("장비 장착")), Is.True);
             Assert.That(loreFacts.Any(fact =>
@@ -157,7 +158,8 @@ namespace CodexRemix1.Game.Tests.EditMode
                 combinedFacts,
                 out var omittedIds);
             Assert.That(grounding.Revision, Does.StartWith("ctx-"));
-            Assert.That(grounding.Facts.Count, Is.EqualTo(29));
+            Assert.That(grounding.Facts.Count, Is.EqualTo(31));
+            Assert.That(grounding.Facts.Any(fact => fact.FactId == "escape_status"), Is.True);
             Assert.That(omittedIds, Is.Empty);
             Assert.That(grounding.Facts.Any(fact =>
                 fact.FactId == "player_health" && fact.Statement.Contains("42/100")), Is.True);

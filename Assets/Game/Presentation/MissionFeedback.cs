@@ -7,7 +7,8 @@ namespace CodexRemix1.Game
     {
         Pulse, Impact, Dash, Scan, TurretWarning, TurretShot, PowerCellBurst,
         RelayRestored, CoreAcquired, Extraction, PlayerHit, Repair, GateOpen,
-        CacheRecovered, UiConfirm, NoraMessage, Failure, ReleaseEnding, DestroyEnding
+        CacheRecovered, UiConfirm, NoraMessage, Failure, ReleaseEnding, DestroyEnding,
+        EscapeWarning, EscapeTick
     }
 
     public readonly struct MissionFeedbackEvent

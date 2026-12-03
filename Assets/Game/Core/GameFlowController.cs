@@ -18,6 +18,8 @@ namespace CodexRemix1.Game
         private void Awake()
         {
             ResolveMissionDirector();
+            if (Application.isPlaying && GetComponent<MissionEscapeController>() == null)
+                gameObject.AddComponent<MissionEscapeController>();
             if (Application.isPlaying && GetComponent<MissionPresentationBootstrap>() == null)
                 gameObject.AddComponent<MissionPresentationBootstrap>();
         }

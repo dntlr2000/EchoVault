@@ -14,7 +14,8 @@ namespace CodexRemix1.Game
         public string Label { get; private set; } = "시설 진입";
         public float Distance { get; private set; }
         public Vector3 TargetPosition => target != null ? target.position : Vector3.zero;
-        public bool HasVisibleMarker => target != null && (Distance <= 10f || (targetScan != null && targetScan.IsRevealed));
+        public bool IsEscapeRoute => mission != null && mission.Phase == MissionPhase.AlarmEscape && mission.Escape != null && mission.Escape.IsPrepared;
+        public bool HasVisibleMarker => target != null && (IsEscapeRoute || Distance <= 10f || (targetScan != null && targetScan.IsRevealed));
 
         // 목표 표시가 임무 권한을 가지지 않도록 기존 상태와 플레이어 위치만 읽습니다.
         private void Start()
@@ -46,7 +47,7 @@ namespace CodexRemix1.Game
                 feedback.Cue == MissionCue.Extraction) RefreshTarget();
         }
 
-        // 먼 미탐지 목표를 자동 공개하지 않고 가까운 목표나 NORA·스캔이 강조한 대상만 표시합니다.
+        // 중계기는 탐지된 목표만 표시하고 탈출은 자동 공개된 실제 통로 경로 거리를 사용합니다.
         private void Update()
         {
             if (Time.time >= nextRefresh)
@@ -55,7 +56,8 @@ namespace CodexRemix1.Game
                 RefreshTarget();
             }
             if (target != null && player != null)
-                Distance = Vector3.Distance(player.transform.position, target.position);
+                Distance = IsEscapeRoute && mission.Escape.HasValidRoute ? mission.Escape.Snapshot.RouteDistanceMeters :
+                    Vector3.Distance(player.transform.position, target.position);
         }
 
         // 현재 단계의 미완료 목표 중 가장 가까운 대상을 찾고 완료·실패 시 표시를 제거합니다.

@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Linq;
 using System.Text;
 using UnityEditor;
 using UnityEngine;
@@ -29,8 +30,11 @@ namespace CodexRemix1.Game.Editor
             WriteWave(ArtRoot + "/Audio/M5_Exploration.wav", LoopSeconds, 2, ExplorationSample);
             WriteWave(ArtRoot + "/Audio/M5_Alarm.wav", LoopSeconds, 2, AlarmSample);
             foreach (MissionCue cue in Enum.GetValues(typeof(MissionCue)))
+            {
+                if (MissionAudioController.IsSynthesizedCue(cue)) continue;
                 WriteWave(ArtRoot + "/Audio/M5_" + cue + ".wav", CueDuration(cue), 1,
                     (time, channel) => CueSample(cue, time));
+            }
             CreateParticleTexture();
             AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
             foreach (string path in Directory.GetFiles(ArtRoot + "/Audio", "*.wav")) ConfigureAudio(path.Replace('\\', '/'));
@@ -48,7 +52,8 @@ namespace CodexRemix1.Game.Editor
             profile.particleMaterial = particle;
             profile.explorationLoop = AssetDatabase.LoadAssetAtPath<AudioClip>(ArtRoot + "/Audio/M5_Exploration.wav");
             profile.alarmLoop = AssetDatabase.LoadAssetAtPath<AudioClip>(ArtRoot + "/Audio/M5_Alarm.wav");
-            MissionCue[] cues = (MissionCue[])Enum.GetValues(typeof(MissionCue));
+            MissionCue[] cues = ((MissionCue[])Enum.GetValues(typeof(MissionCue)))
+                .Where(cue => !MissionAudioController.IsSynthesizedCue(cue)).ToArray();
             profile.sounds = new MissionPresentationProfile.CueSound[cues.Length];
             for (int index = 0; index < cues.Length; index++)
             {

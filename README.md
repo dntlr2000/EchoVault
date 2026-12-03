@@ -13,9 +13,16 @@ ECHO VAULT: 마지막 회수 — 3D 탑다운 마이크로 익스트랙션 액�
 - H-05 비상문 재배치 이력: [H05_EMERGENCY_GATE_RELOCATION.md](H05_EMERGENCY_GATE_RELOCATION.md)
 - M7 Runtime Remix·상황 인식 NORA 완료 보고: [M7_COMPLETION.md](M7_COMPLETION.md)
 - M8 결정적 환경 아트 완료 보고: [M8_ENVIRONMENT_ART.md](M8_ENVIRONMENT_ART.md) · [환경 아트 방향](ArtSource/M8/ART_DIRECTION.md)
+- M9 제한 시간 탈출: [설계·검증·수동 승인](M9_ESCAPE_PRESSURE.md)
 - 최종 Windows 프로토타입 [ZIP](Distribution/Final/EchoVault_Windows_Prototype_v0.1.0.zip) · [manifest](Distribution/Final/EchoVault_Windows_Prototype_v0.1.0.manifest.json) · [실행 안내](Distribution/Final/README_KO.md)
 - 이전 H-05 재배치 검수용 RC2는 `Distribution/M6`에 이력으로 보존
 - M6 사용자 승인 기록: [M6_MANUAL_ACCEPTANCE.md](M6_MANUAL_ACCEPTANCE.md)
+
+M9에서는 코어 회수 후 제한 시간·자동 탈출 경로·단계별 경보·NORA 상황 정보를 추가했다.
+전체 게임 EditMode 77/77, PlayMode 56/56, Mono Player `PLAYER_VERIFIED`(37/37)이며 수동 승인은 남아 있다.
+상세 이력과 수동 검수는 위 문서·로드맵을 따른다. 기존 `v0.1.0` ZIP·릴리즈는 갱신하지 않았다.
+
+아래 검증·승인 기록은 배포된 M0~M8 기준선이다.
 
 M5/M6와 H-05 사용자 수동 검수 `H-01`~`H-07`을 완료했다. 이어서 `M6-10` 벽 가림과 `M6-11`
 목표 안내, M7 Runtime Remix·상황 인식 NORA를 구현했다. M8에서는 3m 모듈형 환경 자산 7종,

@@ -82,10 +82,7 @@ MonoBehaviour:
       \uB300\uC0C1\uC5D0\uAC8C \uD3ED\uBC1C \uD53C\uD574\uB97C \uC900\uB2E4."
     priority: 80
   - factId: objective_marker
-    statement: "\uBAA9\uD45C \uC704\uCE58 \uD45C\uC2DC\uB294 \uB0A8\uC740 \uC911\uACC4\uAE30\uC758
-      \uAC70\uB9AC\uC640 \uD654\uBA74 \uAC00\uC7A5\uC790\uB9AC 8\uBC29\uD5A5 \uD45C\uC2DD\uC744
-      \uC7A0\uC2DC \uACF5\uAC1C\uD55C\uB2E4. \uBCBD\uC744 \uAD00\uD1B5\uD558\uB294
-      \uBC14\uB2E5 \uACBD\uB85C\uC120\uC740 \uC81C\uACF5\uD558\uC9C0 \uC54A\uB294\uB2E4."
+    statement: "중계기 목표 위치 표시는 거리와 화면 가장자리 8방향 표식을 잠시 공개한다. 코어 회수 후 탈출에서는 청록색 통로 경로와 출구 표식을 자동 표시한다. 닫힌 비상문을 우회하며 완전히 열린 뒤에는 단축 경로를 반영한다."
     priority: 90
   - factId: emergency_gate
     statement: "\uBE44\uC0C1\uBB38 \uC6B0\uD68C\uB294 \uCF54\uC5B4 \uD68C\uC218 \uD6C4
@@ -102,5 +99,8 @@ MonoBehaviour:
       \uC911\uACC4\uAE30 \uC9C4\uD589, \uB2E4\uC74C \uBAA9\uD45C, \uBB38\uACFC \uCF54\uC5B4
       \uC0C1\uD0DC, \uB7F0 \uC815\uBCF4\uB294 \uB9E4 \uC694\uCCAD\uC758 observation\uC774
       \uC720\uC77C\uD55C \uCD5C\uC2E0 \uADFC\uAC70\uB2E4."
+    priority: 100
+  - factId: escape_lockdown
+    statement: "코어 회수 시 봉쇄 타이머 시작(대표 90초, Remix는 닫힌 문 복귀 거리로 산정). 청록 탈출 경로는 자동 안내다. 0초는 체력 무관 즉시 실패·동일 임무 재시작. 추출 후 최종 선택은 무제한. 통신 중 시간 진행, 메뉴·포커스 정지는 중단. 추가 증원은 없다."
     priority: 100
   beliefs: []

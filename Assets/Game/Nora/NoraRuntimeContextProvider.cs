@@ -79,6 +79,7 @@ namespace CodexRemix1.Game
                         snapshot.relaysRestored,
                         snapshot.relaysRequired),
                     100),
+                Observation("escape_status", CreateEscapeStatement(snapshot), 100),
                 Observation(
                     "next_objective",
                     CreateObjectiveStatement(snapshot),
@@ -183,10 +184,23 @@ namespace CodexRemix1.Game
 
             return string.Format(
                 CultureInfo.InvariantCulture,
-                "{0} 목표 Stable ID는 {1}이고 드론에서 약 {2:0.#}m 떨어져 있다.",
+                "{0} 목표 Stable ID는 {1}이고 드론에서 {3} 약 {2:0.#}m 떨어져 있다.",
                 statement,
                 snapshot.nextObjectiveStableId,
-                snapshot.nextObjectiveDistanceMeters);
+                snapshot.nextObjectiveDistanceMeters,
+                snapshot.nextObjectiveDistanceIsRoute ? "이동 경로 기준" : "직선 거리 기준");
+        }
+
+        // 계속 변하는 시간은 요청 당시 관찰로 전달하고 실제 실패 원인과 자동 경로를 함께 설명합니다.
+        private static string CreateEscapeStatement(NoraGameContextSnapshot snapshot)
+        {
+            if (!snapshot.escapePrepared) return "현재 장면에는 제한 시간 탈출이 준비되지 않았다.";
+            return string.Format(CultureInfo.InvariantCulture,
+                "탈출 활성={0}, 총 {1:0}초, 질문 시점 잔여 약 {2:0}초. 경보={3}, 실패 원인={4}. " +
+                "자동 경로 유효={5}, 이동 경로 거리 약 {6:0.#}m. 통신·응답 대기 중에도 시간이 흐른다. " +
+                "시간·거리는 질문 시점 기준임을 밝히고 짧게 답한다. 추가 증원은 없다.",
+                KoreanBoolean(snapshot.escapeActive), snapshot.escapeTotalSeconds, snapshot.escapeRemainingSeconds,
+                snapshot.escapeUrgency, snapshot.failureReason, KoreanBoolean(snapshot.escapeRouteValid), snapshot.escapeRouteDistanceMeters);
         }
 
         // 현재 Stage의 비상문 존재·개방·거리 값을 하나의 관찰 사실로 만듭니다.

@@ -20,6 +20,8 @@ namespace CodexRemix1.Game
         public int ActivatedRelayCount { get { return activatedRelayIds.Count; } }
         public int RequiredRelayCount { get { return requiredRelayCount; } }
         public bool HasFailed { get { return failed; } }
+        public MissionFailureReason FailureReason { get; private set; }
+        public MissionEscapeController Escape { get; private set; }
 
         public event Action<MissionPhase> PhaseChanged;
         public event Action<int, int> RelayProgressChanged;
@@ -52,6 +54,7 @@ namespace CodexRemix1.Game
             activatedRelayIds.Clear();
             finalChoice = MissionFinalChoice.None;
             failed = false;
+            FailureReason = MissionFailureReason.None;
             SetPhase(MissionPhase.Briefing, true);
             RelayProgressChanged?.Invoke(0, requiredRelayCount);
         }
@@ -95,7 +98,7 @@ namespace CodexRemix1.Game
         // 금고가 해제된 상태에서 코어 회수를 기록하고 경보 탈출을 시작합니다.
         public bool AcquireCore()
         {
-            if (failed || phase != MissionPhase.VaultUnlocked)
+            if (failed || phase != MissionPhase.VaultUnlocked || (Escape != null && !Escape.CanAcquireCore()))
                 return false;
 
             SetPhase(MissionPhase.CoreAcquired);
@@ -108,6 +111,7 @@ namespace CodexRemix1.Game
         {
             if (failed || phase != MissionPhase.AlarmEscape)
                 return false;
+            if (Escape != null && !Escape.CanExtractNow()) return false;
 
             SetPhase(MissionPhase.FinalChoice);
             return true;
@@ -125,15 +129,30 @@ namespace CodexRemix1.Game
             return true;
         }
 
-        // 완료 전 플레이어 파괴를 기록하고 실패 이벤트를 발행합니다.
+        // 기존 사망 호출자의 인자 없는 API를 유지합니다.
         public bool FailMission()
         {
-            if (failed || phase == MissionPhase.Completed)
+            return FailMission(MissionFailureReason.DroneDestroyed);
+        }
+
+        // 첫 실패 원인만 기록하며 반복 실패와 완료 이후 요청을 거부합니다.
+        public bool FailMission(MissionFailureReason reason)
+        {
+            if (failed || phase == MissionPhase.Completed || reason == MissionFailureReason.None)
                 return false;
 
             failed = true;
+            FailureReason = reason;
             MissionFailed?.Invoke();
             return true;
+        }
+
+        // 동일 미션에 중복 탈출 권한이 설치되지 않도록 수명 소유자를 연결합니다.
+        internal void RegisterEscapeController(MissionEscapeController controller)
+        {
+            if (controller != null && Escape != null && Escape != controller)
+                throw new InvalidOperationException("The mission already owns an escape controller.");
+            Escape = controller;
         }
 
         // 테스트와 제작 도구가 목표 릴레이 수를 안전하게 지정할 수 있게 합니다.

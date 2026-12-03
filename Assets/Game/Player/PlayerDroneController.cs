@@ -38,6 +38,7 @@ namespace CodexRemix1.Game
         private int inputReleasedFrame = -1;
 
         public Vector3 AimDirection { get { return aimDirection; } }
+        public float BaseMoveSpeed => moveSpeed;
         public Vector3 MovementDirection { get { return movementDirection; } }
         public DroneDash Dash { get { return dash; } }
         public DronePulseWeapon Weapon { get { return weapon; } }

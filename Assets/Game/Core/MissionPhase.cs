@@ -1,5 +1,12 @@
 namespace CodexRemix1.Game
 {
+    public enum MissionFailureReason
+    {
+        None = 0,
+        DroneDestroyed = 1,
+        EscapeTimeout = 2
+    }
+
     public enum MissionPhase
     {
         Briefing = 0,
